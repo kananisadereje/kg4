@@ -1,0 +1,217 @@
+
+
+/* carousel */
+
+.carousel{
+    width: 100%;/*100vw*/
+    height: 100vh;
+    margin-top: -50px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel .list .item{
+    width: 180px;
+    height: 250px;
+    position: absolute;
+    top: 80%;
+    transform: translateY(-70%);
+    left: 70%;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    background-position: 50% 50%;
+    background-size: cover;
+    z-index: 10;
+    transition: 1s;
+}
+
+.carousel .list .item:nth-child(1),
+.carousel .list .item:nth-child(2){
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel .list .item:nth-child(3){
+    left: 67%;
+}
+
+.carousel .list .item:nth-child(4){
+    left: calc(67% + 200px);
+}
+/*
+.carousel .list .item:nth-child(5){
+    left: calc(67% + 400px);
+}
+
+.carousel .list .item:nth-child(6){
+    left: calc(67% + 600px);
+}
+*/
+.carousel .list .item:nth-child(n+4){
+    left: calc(67% + 400px);
+    opacity: 0;
+}
+.list .item .content{
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-30%);
+    width: 400px;
+    text-align: left;
+    color: #fff;
+    display: none;
+}
+
+.list .item:nth-child(2) .content{
+    display: block;
+}
+
+.content .title{
+    font-size: 100px;
+    text-transform: uppercase;
+    /*color: #14ff72cb;*/
+    color: red;
+    font-weight: bold;
+    line-height: 1;
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.3s 1 forwards;
+}
+
+.content .name{
+    font-size: 80px;
+    text-transform: uppercase;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 3px 4px 4px rgba(4, 99, 36, 0.8);
+color:  #14ff72cb;
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.6s 1 forwards;
+}
+
+.content .des{
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 30px;
+    margin-left: 5px;
+    text-shadow:3px 4px 4px rgb(1, 2, 17);
+    color:  rgb(253, 6, 18);
+
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.9s 1 forwards;
+}
+
+@keyframes animate {
+    
+    from{
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translate(0);
+        filter: blur(0);
+    }
+}
+
+/* next prev arrows */
+
+.arrows{
+    position: absolute;
+    top: 80%;
+    right: 52%;
+    z-index: 100;
+    width: 300px;
+    max-width: 30%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.arrows button{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #14ff72cb;
+    color: #fff;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: monospace;
+    font-weight: bold;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.arrows button:hover{
+    background: #fff;
+    color: #000;
+}
+
+
+/* time running */
+.carousel .timeRunning{
+    position: absolute;
+    z-index: 10;
+    width: 0%;
+    height: 4px;
+    background-color: #14ff72cb;
+    left: 0;
+    top: 0;
+    animation: runningTime 3s linear 1 forwards;
+}
+
+@keyframes runningTime {
+    
+    from{width: 0%;}
+    to{width: 100%;}
+
+}
+
+/* ---- Responsive: hero carousel ----
+   The carousel above uses large fixed px values (100px/80px/30px text,
+   a 400px-wide content box) that were designed for desktop and overflow
+   on tablets/phones. These breakpoints scale it down instead. */
+@media (max-width: 900px) {
+  .carousel .list .item {
+    width: 140px;
+    height: 190px;
+  }
+  .list .item .content {
+    left: 40px;
+    width: min(400px, 80vw);
+  }
+  .content .title { font-size: 56px; }
+  .content .name { font-size: 42px; }
+  .content .des { font-size: 20px; }
+  .arrows {
+    right: 5%;
+    width: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel { height: 70vh; margin-top: 0; }
+  .list .item .content {
+    left: 20px;
+    width: min(320px, 88vw);
+    top: 55%;
+  }
+  .content .title { font-size: 34px; }
+  .content .name { font-size: 26px; }
+  .content .des { font-size: 15px; margin-bottom: 12px; }
+  .arrows {
+    top: auto;
+    bottom: 6%;
+    right: 50%;
+    transform: translateX(50%);
+    width: 160px;
+  }
+  .arrows button { width: 40px; height: 40px; font-size: 13px; }
+}

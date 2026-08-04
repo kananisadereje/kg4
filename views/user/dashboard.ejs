@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h1>My Posts</h1>
+    <a href="/user/posts/new" class="btn btn-primary">+ New Post</a>
+  </div>
+</div>
+
+<% if (posts.length === 0) { %>
+  <div class="card empty-state">
+    <p>You haven't submitted any posts yet.</p>
+  </div>
+<% } else { %>
+  <% posts.forEach(post => { %>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <span class="badge badge-<%= post.status %>"><%= post.status %></span>
+           <h2 style="margin-top:8px;"> <%= post.title || 'user' %></h2>
+          <p style="color:#6b7280; font-size:0.85rem;">Submitted: <%= new Date(post.created_at).toLocaleString() %></p>
+        </div>
+      </div>
+
+      <% if (post.content) { %>
+        <p style="margin-top:10px;"><%= post.content %></p>
+      <% } %>
+
+      <% if (post.media && post.media.length > 0) { %>
+        <div class="media-grid <%= post.media.length === 1 ? 'single' : '' %>">
+          <% post.media.forEach(m => { %>
+            <% if (m.media_type === 'photo') { %>
+              <img src="<%= m.file_path %>" alt="post photo">
+            <% } else { %>
+              <video controls src="<%= m.file_path %>"></video>
+            <% } %>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (post.status === 'rejected' && post.admin_note) { %>
+        <p style="margin-top:10px; color:#991b1b;"><strong>Admin note:</strong> <%= post.admin_note %></p>
+      <% } %>
+
+      <% if (post.status === 'pending') { %>
+        <div class="actions" style="margin-top:14px;">
+          <a href="/user/posts/<%= post.id %>/edit" class="btn btn-secondary btn-small">Edit</a>
+          <form action="/user/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');">
+            <button type="submit" class="btn btn-danger btn-small">Delete</button>
+          </form>
+        </div>
+      <% } else if (post.status === 'rejected') { %>
+        <div class="actions" style="margin-top:14px;">
+          <a href="/user/posts/<%= post.id %>/edit" class="btn btn-primary btn-small">Edit &amp; Resubmit</a>
+          <form action="/user/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');">
+            <button type="submit" class="btn btn-danger btn-small">Delete</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  <% }) %>
+<% } %>
+
+<%- include('../partials/footer') %>

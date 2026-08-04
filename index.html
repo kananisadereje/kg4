@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Sh.jpg" sizes="any" type="image/svg+xml">
+    <title>Gefersa Guje Sub-City</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome (v6) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR26rZg8rA/LP8B3mD8i70529dWb+6R6pQY958E4P9M5eW4W1pC/w4F1yQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="new.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all.css">
+
+    <style type="text/css">
+        /* animation sentence */
+        #container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+            background: linear-gradient(to bottom, black, red, white);
+            padding: 8px 0;
+        }
+
+        #senten {
+            overflow: hidden;
+            animation: slide 15s linear infinite;
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 2rem;
+            color: skyblue;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* All your breakpoints set the same font-size for #senten,
+     so one rule is enough. */
+
+        /* ====== Hero Slider Styles ====== */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .banner {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .banner.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .imga {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            filter: brightness(0.6);
+        }
+
+        .banner.active .imga {
+            animation: zoom-out 6s linear forwards;
+        }
+
+        @keyframes zoom-out {
+            0% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .text-box {
+            width: 90%;
+            max-width: 700px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .text-box h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .text-box p {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #e2e8f0;
+            font-weight: 400;
+        }
+
+        .text-box span {
+            display: block;
+            background: #10b981;
+            width: 80px;
+            height: 4px;
+            margin: 0 auto;
+        }
+
+        /* List styles */
+        .text-box ul {
+            list-style-type: none;
+            padding: 0;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .text-box li {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .banner.active .text-box li {
+            animation: appear 0.5s forwards;
+            animation-delay: var(--animation-delay);
+        }
+
+        @keyframes appear {
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            margin-right: 10px;
+            color: #10b981;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Slider Nav Arrows */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 20;
+
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero-container:hover .slider-nav {
+            opacity: 1;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 1.5rem;
+            transition: background 0.3s;
+
+            pointer-events: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background: #10b981;
+        }
+
+        /* Newsletter Section Styling (merged: you had this twice) */
+        .newsletter-section {
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            font-family: sans-serif;
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-container p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-input {
+            flex: 1;
+            max-width: 350px;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .subscribe-input:focus {
+            border-color: #10b981;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .cta-button {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            background: #10b981;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        #form-status {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        .status-success {
+            color: #10b981;
+        }
+
+        .status-error {
+            color: #ef4444;
+        }
+
+        /* ====== Consolidated media query for <=768px (merged duplicates) ====== */
+        @media (max-width: 768px) {
+            .hero-container {
+                height: 70vh;
+            }
+
+            .text-box {
+                width: 85%;
+            }
+
+            .text-box h1 {
+                font-size: 1.8em;
+            }
+
+            .text-box p {
+                font-size: 0.95rem;
+            }
+
+            .slider-nav {
+                opacity: 1;
+                padding: 0 10px;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                background: rgba(0, 0, 0, 0.3);
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .subscribe-input,
+            .cta-button {
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text-box h1 {
+                font-size: 1.5em;
+            }
+
+            .hero-container {
+                height: 60vh;
+            }
+
+            .nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            /* top-bar sizing rules you had below are kept further down in original form */
+        }
+
+        /* Adjustable breakpoints */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .text-box h1 {
+                font-size: 1.7em;
+            }
+
+            .text-box p {
+                font-size: 1.05rem;
+            }
+
+            .hero-container {
+                height: 75vh;
+            }
+
+            .nav-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .text-box h1 {
+                font-size: 2.2em;
+            }
+
+            .text-box p {
+                font-size: 1.15rem;
+            }
+
+            .hero-container {
+                height: 78vh;
+            }
+
+            .nav-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+
+            /* default desktop */
+            .text-box h1 {
+                font-size: 2.5em;
+            }
+
+            .text-box p {
+                font-size: 1.2rem;
+            }
+
+            .hero-container {
+                height: 80vh;
+            }
+        }
+
+        /* ====== ANIMATIONS ====== */
+
+        /* Top bar responsive rules */
+        @media (max-width: 768px) {
+            .top-bar-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .top-bar-container img {
+                margin-bottom: 0.5rem;
+            }
+
+            .top-bar-container p {
+                font-size: 0.75rem;
+            }
+
+            .top-bar-container select {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar-container p {
+                font-size: 0.65rem;
+            }
+
+            .top-bar-container img {
+                height: 3rem;
+                width: 3rem;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .top-bar-container p {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .top-bar-container p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .top-bar-container p {
+                font-size: 1rem;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ====== IMAGE BORDERS (Red & Blue) ====== */
+        .image-frame {
+            position: relative;
+            border-radius: 2rem;
+            padding: 12px;
+            background: linear-gradient(135deg, #ef4444 0%, #3b82f6 100%);
+            display: inline-block;
+        }
+
+        .image-frame img {
+            border-radius: 1.5rem;
+            display: block;
+        }
+
+        .location {
+            width: 100%;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        .location iframe {
+            width: 100%;
+            height: 80vh;
+            border-radius: 0.5rem;
+        }
+
+        /* faq section */
+        .faq-answer {
+            max-height: 5px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+
+        .faq-item {
+            height: 100%;
+            width: 100%;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            opacity: 1;
+            padding-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .faq-item {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .faq-answer {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: #fbbf24;
+            background-color: #fffdf5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: #d97706;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #1e3a8a, #1e1b4b);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .gold-accent {
+            color: #fbbf24;
+        }
+
+        /* Transform Idea Section */
+        .cta-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: #fff;
+            position: relative;
+            z-index: 10;
+
+        }
+
+        .cta-card {
+
+            margin: 0 auto;
+            background: rgba(42, 62, 64, 0.89);
+            border: 1px solid rgba(41, 43, 42, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(24, 23, 23, 0.5);
+            width: 100%;
+        }
+
+        .cta-card h2 {
+            color: #f20606;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-card p {
+            color: #ffffff;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* keep your CTA button styling for that section; it will be overridden by later .cta-button
+     if needed. If you want both different, rename classes to avoid conflicts. */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #10b981;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        /* ====== Gallery section ====== */
+        #nprogress {
+            pointer-events: none;
+        }
+
+        #nprogress .bar {
+            background: #29d;
+            position: fixed;
+            z-index: 1031;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            grid-auto-rows: 200px;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .img-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .img-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .img-card:hover .img-overlay {
+            opacity: 1;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-photo {
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1.8s ease-in-out, transform 1.8s ease-out;
+        }
+
+        .reveal-photo.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .message-card-outer {
+            transition: transform 0.3s ease;
+        }
+
+        .message-card-outer:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+        <!--<div class="header-top container mx-auto max-w-9xl flex items-center justify-between p-4 flex justify-between items-center">
+           <img src="os.jpg" alt="Oromia Admin State Logo" class=" h-14 w-14 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-emerald-700 text-center flex-grow mx-2 h-10 w-10">Oromia Administration State</p>
+          <div id="datetime" class="text-xs sm:text-sm text-gray-500">
+            <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span id="year"></span>,
+            <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span> <span id="period"></span>
+          </div>
+          <select name="language" id="language-selector" onchange="translatePage()" class="p-1 border border-gray-300 rounded-md text-sm">
+            <option value="en">English</option>
+            <option value="om">Afaan Oromo</option>
+            <option value="am">Amharic</option>
+            </select>
+      </div>-->
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- animation video-->
+    <!-- ======= Hero Section ======= -->
+    <br>
+    <!-- Language Slider -->
+    <div id="container">
+        <div id="senten">
+            <span class="lang-item">Welcome to Shaggar City Administration Gefarsa Guje sub-city!</span>
+            <span class="lang-item" style="display:none;">Baga gara Bulchiinsa Magaalaa Shaggarr kutaa Magaalaa Gafarsaa
+                Gujeetti nagaan dhuftan!</span>
+            <span class="lang-item" style="display:none;">እንኳን ወደ ሽገር ከተማ አስተዳደር ገፋርሳ ጉጄ ክፍለ ከተማ በደህና መጡ!</span>
+        </div>
+    </div>
+    <!---- <section id="hero" class="hero d-flex align-items-end">
+        <div class="background-video-container">
+            <video autoplay="" muted="" loop="" class="background-video">
+                <source src="https://www.shaggarcity.et/assets/img/video.mp4" type="video/mp4">
+
+            </video>
+        </div>
+    </section>-->
+
+    <!-- Animated Hero Section --
+   <div id="container">
+
+            <div data-key="tra" id="senten" class="animated-sentence mb-8 text-center text-emerald-800 font-extrabold">
+                Wel come to the Shaggar Administrative City, Gefersa Guje Sub-City!
+     </div>
+    </div>-->
+    <section class="hero-container">
+        <!-- Slider Nav -->
+        <div class="slider-nav">
+            <button class="nav-btn" id="prevBtn"><i class="fas fa-arrow-left"></i></button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Banners -->
+        <div class="banner active">
+            <img src="uuu.jpg" alt="Cityscape" class="imga">
+            <div class="text-box">
+                <h1 data-key="herh">Our Service</h1>
+                <span></span>
+                <p data-key="herp">We provide efficient, transparent, and citizen-centered public services, including
+                    land administration and community support.</p>
+            </div>
+        </div>
+
+        <div class="banner">
+            <img src="vvv.jpg" alt="Development" class="imga">
+            <div class="text-box">
+                <h1 data-key="herh1">Our Goal</h1>
+                <span></span>
+                <p data-key="herp1">To ensure quality service delivery, strengthen good governance, and promote
+                    sustainable urban development.</p>
+            </div>
+        </div>
+
+        <div class="banner">
+            <img src="www.jpg" alt="Construction" class="imga">
+            <div class="text-box">
+                <h1 data-key="herh2">Our Vision</h1>
+                <span></span>
+                <p data-key="herp2">To become a model sub-city with inclusive development, effective governance, and
+                    high standards of living.</p>
+            </div>
+        </div>
+
+        <div class="banner">
+            <img src="xxx.jpg" alt="Sustainability" class="imga">
+            <div class="text-box">
+                <h1 data-key="herh3">Our Mission</h1>
+                <span></span>
+                <p data-key="herp3">Delivering accessible and accountable public services through professionalism and
+                    community participation.</p>
+            </div>
+        </div>
+
+        <div class="banner">
+            <img src="yyy.jpg" alt="Features" class="imga">
+            <div class="text-box">
+                <h1 data-key="herh4">Focused Features</h1>
+                <ul>
+                    <li style="--animation-delay: 0.2s;"><i class="icon fas fa-arrow-right"></i><strong>Digital public
+                            services</strong></li>
+                    <li style="--animation-delay: 0.4s;"><i class="icon fas fa-arrow-right"></i><strong>Accountable
+                            governance</strong></li>
+                    <li style="--animation-delay: 0.6s;"><i class="icon fas fa-arrow-right"></i><strong>Urban
+                            planning</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="banner">
+            <img src="zzz.jpg" alt="Values" class="imga">
+            <div class="text-box">
+                <h1 data-key="herh5">Our Core Values</h1>
+                <span></span>
+                <ul>
+                    <li style="--animation-delay: 0.1s;"><i
+                            class="icon fas fa-check-circle"></i><strong>Integrity</strong></li>
+                    <li style="--animation-delay: 0.2s;"><i
+                            class="icon fas fa-check-circle"></i><strong>Transparency</strong></li>
+                    <li style="--animation-delay: 0.3s;"><i class="icon fas fa-check-circle"></i><strong>Equity</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mayor's Welcome Message Section -->
+    <section id="about" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative fade-in order-2 lg:order-2 reveal-photo">
+                    <img src="adminstration subcity.jpg" class="rounded-3xl shadow-2xl" alt="Historic Gudu">
+
+                </div>
+                <div class="fade-in order-1 lg:order-1">
+                    <h1 data-key="may_h1"
+                        class=" fade-in text-2xl md:text-4xl font-black text-emerald-800 mb-6 md:mb-8 leading-tight uppercase">
+                        Welcome Message from the Administration of Gefersa Guje Sub-City
+                    </h1>
+                    <h2 data-key="may_h2"
+                        class=" fade-in uppercase text-base md:text-lg font-bold text-slate-700 mb-6 leading-relaxed italic border-l-4 border-emerald-500 pl-4">
+                        "A Warm Welcome to the Residents and Visitors of Gefersa Guje Sub-City."
+                    </h2>
+                    <div class="text-gray-600 text-sm md:text-base leading-relaxed space-y-6">
+                        <p class=" fade-in text-gray-800 text-sm md:text-base leading-7 md:leading-8 text-justify mb-6">
+                            <span data-key="may_p1"> As the administration of Shaggar City within Gefersa Guje Sub-City,
+                                I am excited to share my ambitious vision for the future of our community. We are
+                                working to transforming Gefersa Guje Sub-City into a model smart city one that is
+                                competitive and responsive to the diverse needs of all residents.
+                            </span>
+                            <br><br>
+                            <span data-key="may_p4">Our goal is to establish Gefersa Guje Sub-City as a multi-economic
+                                hub. We aim to enhance connectivity and promote environmental sustainability through
+                                strategic spatial planning and targeted investments in innovative infrastructure.
+                            </span>
+                            <br><br>
+                            <span data-key="may_p5">Together, we can build a vibrant community that thrives in the
+                                future. Join us on this exciting journey toward a brighter and more sustainable
+                                tomorrow.</span>
+                        </p>
+                    </div>
+                    <div class="mt-12 flex items-center gap-5 fade-in">
+                        <div class="h-14 w-1.5 bg-emerald-500 rounded-full"></div>
+                        <div>
+                            <h4 class="text-2xl font-black text-slate-900 tracking-tight" data-key="may_p2">
+                                Mrs. Bontu Wegari </h4>
+                            <p class="text-emerald-600 font-bold uppercase tracking-widest text-xs" data-key="may_p3">
+                                Sub-City Leader</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foundation Section -->
+    <section id="foundation" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative fade-in order-2 lg:order-1">
+                    <img src="project1.jpg" class="rounded-3xl shadow-2xl" alt="Historic GG">
+                    <div class="absolute -top-6 -right-6 bg-emerald-600 p-8 rounded-2xl shadow-xl text-white">
+                        <p class="font-extrabold text-4xl italic">E.C.</p>
+                        <p class="text-xl font-bold uppercase">2015</p>
+                    </div>
+                </div>
+                <div class="fade-in order-1 lg:order-2">
+                    <h2 class="text-4xl font-extrabold mb-6" data-key="foun"><span
+                            class="text-emerald-600">Established</span> in Gefersa Guje sub-city </h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-lg" data-key="foun1">The Gafarsa Guje Township
+                        was established to strengthen community unity. In the last years it has grown from a small
+                        administrative center to a center of modern urban development which can be measured by its deep
+                        rooted historical significance.</p>
+                    <div class="flex items-center gap-4 p-4 bg-slate-100 rounded-2xl border-l-4 border-emerald-600">
+                        <i class="fa-solid fa-quote-left text-emerald-600 text-3xl opacity-50"></i>
+                        <p class="italic text-slate-700 font-medium font-serif" data-key="foun2">"Enhancing our history
+                            is what allows us to move into the modern future."</p>
+                    </div>
+                    <a data-key="see_more_history" href="history"
+                        class="inline-flex items-center gap-2 bg-slate-900 text-white font-bold py-4 px-8 rounded-full hover:bg-emerald-600 transition-all shadow-lg">
+                        see more history<i class="fa-solid fa-arrow-right-long ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- General Statistics Counter Section (Responsive Grid)-->
+
+    <section id="statistics" class="py-16 bg-gray-100">
+
+
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter"
+                        data-key="div_city">The
+                        content of Gefersa Guje Sub-City</h2>
+                    <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-8 text-center">
+
+                <!-- Stat Item 1: Population -->
+                <div
+                    class="bg-white p-4 sm:p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 border-b-4 border-emerald-500">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-users text-3xl text-emerald-600 mb-2"></i>
+                        <span id="population"
+                            class="number text-3xl md:text-5xl font-extrabold block text-emerald-600 mb-2">0</span>
+                        <p class="text-sm sm:text-lg font-medium mt-1 " data-key="div_p">Population</p>
+                    </div>
+                </div>
+
+
+                <!-- Stat Item 2: Woreda -->
+                <div
+                    class="bg-white p-4 sm:p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 border-b-4 border-emerald-500">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-building text-3xl text-emerald-600 mb-2"></i>
+                        <span id="woreda"
+                            class="number text-3xl md:text-5xl font-extrabold block text-emerald-600 mb-2">0</span>
+                        <p class="text-sm sm:text-lg font-medium mt-1 text-gray-600" data-key="div_w">Woreda</p>
+                    </div>
+                </div>
+
+                <!-- Stat Item 3: Zone -->
+                <div
+                    class="bg-white p-4 sm:p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 border-b-4 border-emerald-500">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-city text-3xl text-emerald-600 mb-2"></i>
+                        <span id="zone"
+                            class="number text-3xl md:text-5xl font-extrabold block text-emerald-600 mb-2">0</span>
+                        <p class="text-sm sm:text-lg font-medium mt-1 text-gray-600" data-key="div_z">Zone</p>
+                    </div>
+                </div>
+
+                <!-- Stat Item 4: Employee -->
+                <div
+                    class="bg-white p-4 sm:p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 border-b-4 border-emerald-500">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-person-digging text-3xl text-emerald-600 mb-2"></i>
+                        <span id="employee"
+                            class="number text-3xl md:text-5xl font-extrabold block text-emerald-600 mb-2">0</span>
+                        <p class="text-sm sm:text-lg font-medium mt-1 text-gray-600" data-key="div_e">Employees</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- City Profile (Percentage Counters) Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter" data-key="dc">
+                    Description of our city</h2>
+                <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 max-w-7xl">
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Profile Item 1: Water Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🚰</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pw">Water Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="waterCoverage">0%</div>
+                    </div>
+                </div>
+
+
+                <!-- Profile Item 2: Sanitary Services -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🚽</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pss">Sanitary
+                            Services Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="sanitaryServices">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 3: School Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🏫</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="ps">School Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="schoolCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 4: Electric Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">⚡</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pe">Electric
+                            Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="electricCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 5: Educated Population -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🎓</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pp">Educated
+                            Population Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="educatedPopulation">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 6: Technology Users -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">💻</div> <!-- Changed to a computer icon -->
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="ptu">Technology
+                            Users Coverage</div> <!-- Updated label -->
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="mobileUsers">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 7: Health Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🏥</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="ph">Health Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="healthCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 8: Transport -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🚗</div> <!-- Changed to a car icon -->
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pt">Transport
+                            Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="transport">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 9: Agriculture Coverage (Added to round out the layout) -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🌾</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pa">Agriculture
+                            Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="agricultureCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 10: Animal Production (Added to round out the layout) -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🐄</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pap">Animal
+                            Production Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="animalProduction">0%</div>
+                    </div>
+                </div>
+                <!-- Add New Profile Item for Network Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">📶</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pn">Network Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="networkCoverage">0%</div>
+                    </div>
+                </div>
+
+                <!-- Add New Profile Item for House Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🏠</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="phc">House Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="houseCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 11: Factory coverage (Newly Added) -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🏭</div> <!-- Factory icon -->
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="fc">Factory Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="factoryCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item: Road Coverage -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🛣️</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="rc">Road Coverage
+                        </div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="roadCoverage">0%</div>
+                    </div>
+                </div>
+                <!-- Profile Item 14: Forestry Coverage (New) -->
+                <div
+                    class="bg-white p-4 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 border-b-8 border-emerald-500">
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <div class="icon text-3xl mb-2">🌲</div>
+                        <div class="text-sm font-semibold text-gray-700 mb-2 text-center" data-key="pfo">Forestry
+                            Coverage</div>
+                        <div class="percentage text-3xl font-bold text-emerald-600" id="forestryCoverage">0%</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="latest-news" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter" data-key="oh">
+                    Latest News</h2>
+                <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 max-w-8xl">
+
+
+            <div class="grid md:grid-cols-3 gap-4">
+
+                <!-- News Card 1: Facebook Embed (Simplified) -->
+                <div class="bg-white p-6 shadow-xl rounded-xl border-t-4 border-emerald-500 flex flex-col items-center">
+                    <!--<h3 class="text-xl font-bold text-gray-900 mb-4">Gefersa Guje Communication</h3>
+                    Simplified iframe for Facebook page feed -->
+                    <iframe
+                        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61565135976772&tabs=timeline&width=300&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                        width="100%" height="500" style="border:none; overflow:hidden; max-width: 300px;" scrolling="no"
+                        frameborder="0" allowfullscreen="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                    </iframe>
+                </div>
+
+                <!-- News 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 group fade-in">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="irecha.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            alt="News">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-emerald-600 uppercase mb-2 block"
+                            data-key="irecha1">Irrecha</span>
+                        <h4 class="text-xl font-bold mb-2 group-hover:text-emerald-600 transition" data-key="irecha2">
+                            Irreecha is a significant Thanksgiving festival celebrated by the Oromo people in Ethiopia,
+                            marking the end of the rainy season and the arrival of spring.</h4>
+                        <h5 class="font-bold text-red-500 " data-key="irecha3"> Significance of Irreecha</h5>
+                        <p class="font-bold text-sky-500 text-sm mb-4" data-key="irecha4">Irreecha, also known as
+                            Irreechaa or Dhibaayyuu, is a cultural festival that expresses gratitude to Waaqa (God) for
+                            the blessings received throughout the year. It is celebrated primarily in the Oromia Region,
+                            particularly at sacred lakes such as Hora Finfinne and Hora Harsadi. The festival symbolizes
+                            peace, reconciliation, and the renewal of life after the dark and rainy winter season.</p>
+                        <a href="news" class="font-bold text-sm flex items-center gap-2" data-key="vm">Read More <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- News Card 3: Second Facebook Embed (Simplified) -->
+                <div class="bg-white p-6 shadow-xl rounded-xl border-t-4 border-emerald-500 flex flex-col items-center">
+                    <!--<h3 class="text-xl font-bold text-gray-900 mb-4">Shaggar City Official Page</h3>
+                     Simplified iframe for second Facebook page feed -->
+                    <iframe
+                        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshaggarcitycommunication1%3Fmibextid%3DZbWKwL&tabs=timeline&width=300&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                        width="100%" height="500" style="border:none; overflow:hidden; max-width: 300px;" scrolling="no"
+                        frameborder="0" allowfullscreen="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--address-->
+    <section class="contact-us bg-gray-50 p-8" id="contact">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter" data-key="od">
+                    Our Address</h2>
+                <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+        </div>
+        <div class="row mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                <!-- Contact Details Column 1 -->
+                <div
+                    class="contact-col bg-white p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-location-dot text-emerald-500 mr-4"></i>
+                        <span>
+                            <h5 class="text-lg font-bold" data-key="se">SHAGGAR CITY, ETHIOPIA</h5>
+                            <p class="text-gray-600" data-key="og">Oromia, Gefarsa Guje</p>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Contact Details Column 2 -->
+                <div
+                    class="contact-col bg-white p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-phone text-emerald-500 mr-4"></i>
+                        <span>
+                            <h5 class="text-lg font-bold">+259----</h5>
+                            <p class="text-gray-600" data-key="date">Monday to Friday, 8:30 AM to 11:30 PM (EAT)</p>
+                            <p class="text-gray-600" data-key="day">Saturday - Sunday: Closed</p>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Contact Details Column 3 -->
+                <div
+                    class="contact-col bg-white p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-envelope text-emerald-500 mr-4"></i>
+                        <span>
+                            <h5 class="text-lg font-bold">ggg@gmail.com</h5>
+                            <p class="text-gray-600" data-key="em">Email us your query</p>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <!-- Map Location Section -->
+    <section class="location" id="location">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 data-key="karta"
+                    class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter">
+                    Find Us on the Map</h2>
+                <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+        </div>
+        <!-- Google Maps Embed for Gefersa Gujee -->
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63044.33292746237!2d38.61869435!3d9.039043249999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164c783126508e85%3A0xc597cb153dc14f3b!2sGefersa%20Guje!5e0!3m2!1sen!2set!4v1777016319394!5m2!1sen!2set"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faqs" class="max-w-7xl mx-auto px-4 py-20 w-full h-full">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 data-key="cinfo"
+                    class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter">
+                    Core Information</h2>
+                <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div
+                class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden cursor-pointer shadow-sm group">
+                <button onclick="toggleFaq(this)"
+                    class="w-full text-left px-8 py-6 flex justify-between items-center focus:outline-none">
+                    <span class="font-bold text-lg text-slate-800 group-hover:text-indigo-700 transition-colors italic"
+                        data-key="faqh1"> How can I contact our office?</span>
+                    <i
+                        class="fas fa-plus faq-icon transition-all duration-300 text-slate-400 bg-slate-50 p-2 rounded-full"></i>
+                </button>
+                <div class="faq-answer px-8">
+                    <p class="text-slate-600 leading-relaxed border-t border-slate-100 pt-4" data-key="faqp1">
+                        There are many convenient methods available to contact our office. We are available in our
+                        office during office hours, you can contact us by phone, or by email at our address. If you have
+                        urgent questions, you can use our website to chat directly with our manager via email.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 --
+            <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden cursor-pointer shadow-sm group">
+                <button onclick="toggleFaq(this)" class="w-full text-left px-8 py-6 flex justify-between items-center focus:outline-none">
+                    <span class="font-bold text-lg text-slate-800 group-hover:text-indigo-700 transition-colors italic" data-key="faqh2">How does he use our website?</span>
+                    <i class="fas fa-plus faq-icon transition-all duration-300 text-slate-400 bg-slate-50 p-2 rounded-full"></i>
+                </button>
+                <div class="faq-answer px-8">
+                    <p class="text-slate-600 leading-relaxed border-t border-slate-100 pt-4" data-key="faqp2">
+                     He utilizes our website as a key resource for accessing information, engaging with services, and communicating with our country. The user-friendly interface allows him to navigate easily through various sections, whether he’s looking for specific services, reading our blog for the latest updates, or filling out contact forms to get in touch with us.
+                    </p>
+                </div>
+            </div>--->
+
+            <!-- FAQ 3 -->
+            <div
+                class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden cursor-pointer shadow-sm group">
+                <button onclick="toggleFaq(this)"
+                    class="w-full text-left px-8 py-6 flex justify-between items-center focus:outline-none">
+                    <span class="font-bold text-lg text-slate-800 group-hover:text-indigo-700 transition-colors italic"
+                        data-key="faqh3">What makes our website different from others?</span>
+                    <i
+                        class="fas fa-plus faq-icon transition-all duration-300 text-slate-400 bg-slate-50 p-2 rounded-full"></i>
+                </button>
+                <div class="faq-answer px-8">
+                    <p class="text-slate-600 leading-relaxed border-t border-slate-100 pt-4" data-key="faqp3">
+                        Our website is distinguished by our personal approach and commitment to customer success. We use
+                        agile time to understand each client’s unique needs and goals, allowing us to tailor solutions
+                        that not only meet expectations but exceed them. Additionally, our website pioneers the latest
+                        trends, technologies and strategies to ensure growth and engagement results.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div
+                class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden cursor-pointer shadow-sm group">
+                <button onclick="toggleFaq(this)"
+                    class="w-full text-left px-8 py-6 flex justify-between items-center focus:outline-none">
+                    <span class="font-bold text-lg text-slate-800 group-hover:text-indigo-700 transition-colors italic"
+                        data-key="faqh4">Will you provide ongoing support once the site is launched?</span>
+                    <i
+                        class="fas fa-plus faq-icon transition-all duration-300 text-slate-400 bg-slate-50 p-2 rounded-full"></i>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="border-t border-slate-100 pt-4">
+                        <p class="text-slate-600 mb-3" data-key="faqp4">Yes, we believe in developing long-term
+                            relationships with our clients. Once our website is launched, we offer comprehensive ongoing
+                            support and services. This includes promptly resolving any issues that may arise,
+                            implementing enhancements based on user feedback, and ensuring optimal performance for our
+                            site. Our dedicated support team is always available to assist with any questions or
+                            concerns, ensuring that our digital presence remains seamless, up to date, and continuously
+                            aligned with your objectives.</p>
+
+                    </div>
+                </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div
+                class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden cursor-pointer shadow-sm group">
+                <button onclick="toggleFaq(this)"
+                    class="w-full h-full text-left px-8 py-6 flex justify-between items-center focus:outline-none">
+                    <span class="font-bold text-lg text-slate-800 group-hover:text-indigo-700 transition-colors italic"
+                        data-key="faqs1">how to using our website?</span>
+                    <i
+                        class="fas fa-plus faq-icon transition-all duration-300 text-slate-400 bg-slate-50 p-2 rounded-full"></i>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="border-t border-slate-100 pt-4">
+                        <div class="faq-answer px-8">
+                            <p class="text-slate-600 leading-relaxed border-t border-slate-100 pt-4" data-key="faqp2">
+                                He utilizes our website as a key resource for accessing information, engaging with
+                                services, and communicating with our country. The user-friendly interface allows him to
+                                navigate easily through various sections, whether he’s looking for specific services,
+                                reading our blog for the latest updates, or filling out contact forms to get in touch
+                                with us.
+                            </p>
+
+                            <p class="text-slate-600 mb-3" data-key="faqs2">Follow these simple steps to get started:
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center text-sm text-slate-700">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-2"></i> <span
+                                        data-key="faqs3">Browse the <strong>Services</strong> menu to find information
+                                        about departments, programs, and how to contact.</span>
+                                </li>
+                                <li class="flex items-center text-sm text-slate-700">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-2"></i> <span data-key="faqs4">Use
+                                        the search bar to quickly locate forms, announcements, or guidance.(coming
+                                        soon)</span>
+                                </li>
+                                <li class="flex items-center text-sm text-slate-700">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-2"></i> <span
+                                        data-key="faqs6">Visit the <strong>Contact</strong> page to call, email, or book
+                                        an appointment if you need further help.</span>
+                                </li>
+                                <li class="flex items-center text-sm text-slate-700">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-2"></i> <span
+                                        data-key="faqs8">when you switch from one language to another, if it doesn't
+                                        change for you, go back from the website and refresh.</span>
+                                </li>
+                            </ul>
+
+                            <li class="flex items-center text-sm text-slate-700">
+                                <i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong data-key="faqs7">Read
+                                    more about the website guidelines.</strong>
+                            </li>
+                        </div>
+                        <a href="ab.pdf" download aria-disabled="false">
+                            <button id="downloadBtn"
+                                class="mt-6 w-full py-4 bg-emerald-500 rounded-xl font-bold hover:bg-emerald-400 transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
+                                <span id="btnText">Download Full Guideline PDF</span>
+                                <i id="btnIcon" class="fas fa-download"></i>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Card 
+        <div class="mt-16 bg-slate-900 rounded-3xl p-10 text-white relative overflow-hidden shadow-2xl">
+            <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10">
+                <i class="fas fa-comments text-[200px]"></i>
+            </div>
+            <div class="relative z-10 md:flex items-center justify-between">
+                <div>
+                    <h4 class="text-2xl font-bold mb-2" data-key="not1">Still need specific clarification?</h4>
+                    <p class="text-slate-400 font-medium" data-key ="not2">Our helpdesk is active Monday to Friday, 8:30 AM – 5:30 PM.</p>
+                </div>
+               <!---- <div class="mt-8 md:mt-0 flex gap-4">
+                    <a href="tel:7533" class="bg-amber-500 text-indigo-950 px-8 py-3 rounded-xl font-black text-sm hover:bg-amber-400 transition shadow-lg flex items-center">
+                        <i class="fas fa-phone mr-2"></i> CALL 7533
+                    </a>
+                </div>---
+            </div>
+        </div>-->
+    </section>
+
+    <!-- Gallery Grid -->
+    <section>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 data-key="photo"
+                    class="text-3xl md:text-4xl font-black text-gray-900 mb-4 uppercase tracking-tighter">
+                    PICTURES TAKEN FROM PROJECT ACTIVITIES</h2>
+                <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+        </div>
+        <div class="gallery-grid">
+            <!-- Image Card Component with Overlay -->
+            <div class="img-card col-span-2 row-span-2">
+                <img src="project1.jpg" alt="">
+                <div class="img-overlay">
+                    <span data-key="vm" class="text-white font-medium flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-maximize-2">
+                            <path d="M15 3h6v6" />
+                            <path d="M9 21H3v-6" />
+                            <path d="M21 3l-7 7" />
+                            <path d="M3 21l7-7" />
+                        </svg>
+                        View Project
+                    </span>
+                </div>
+            </div>
+
+            <div class="img-card row-span-2">
+                <img src="project2.jpg" alt="">
+                <div class="img-overlay">
+                    <a href="news.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card row-span-2">
+                <img src="project3.jpg" alt="Building">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card row-span-2">
+                <img src="project4.jpg" alt="Street">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card col-span-2 row-span-2">
+                <img src="project5.jpg" alt="Architecture">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card  row-span-2">
+                <img src="project6.jpg" alt="Interior">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card col-span-2 row-span-2">
+                <img src="project7.jpg" alt="Modern Structure">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card row-span-2">
+                <img src="project8.jpg" alt="Night View">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card col-span-2 row-span-2">
+                <img src="project9.jpg" alt="Daylight Architecture">
+                <div class="img-overlay">
+                    <a href="project.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card row-span-2">
+                <img src="project10.jpg" alt="Cityscape">
+                <div class="img-overlay">
+                    <a href="news.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+
+            <div class="img-card row-span-2">
+                <img src="project11.jpg" alt="Cityscape">
+                <div class="img-overlay">
+                    <a href="news.html"><span data-key="vm" class="text-white text-sm font-medium">View
+                            Project</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="cta-card h-full w-full">
+            <h2 data-key="quh1">Ready to change idea?</h2>
+            <p data-key="qup1">Let's discuss how our city can help you. We are committed to supporting our community and
+                foster innovation.</p>
+            <a href="contact" class="cta-button" data-key="nav_contact">Get In Touch</a>
+        </div>
+    </section>
+    <!-- Newsletter Subscription Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <p data-key="nes">You can have the latest news and articles sent directly to your inbox.</p>
+
+            <!-- Added ID for JS selection and name attributes for Web3Forms -->
+            <form id="newsletter-form" action="https://api.web3forms.com/submit" method="POST" class="subscribe-form">
+                <!-- Replace with your actual key -->
+                <input type="hidden" name="access_key" value="a45e413d-8196-4e00-9efa-4e87b6711f11">
+
+                <!-- IMPORTANT: Added name="email" so data is sent correctly -->
+                <input type="email" name="email" class="subscribe-input" placeholder="Enter your email address"
+                    required>
+
+                <button type="submit" class="cta-button">Subscribe</button>
+            </form>
+
+            <div id="form-status"></div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+    <!-- Consolidated and Completed JavaScript -->
+    <script src="all.js"></script>
+
+    <script src="lang.js"></script>
+
+    <script>
+        /* ===============================
+     COUNTER DATA
+  =============================== */
+        const generalData = {
+            population: 202240,
+            woreda: 4,
+            zone: 36,
+            employee: 1800
+        };
+
+        const percentageData = {
+            waterCoverage: 43.61,
+            sanitaryServices: 60,
+            schoolCoverage: 60,
+            electricCoverage: 54,
+            educatedPopulation: 80,
+            mobileUsers: 70,
+            healthCoverage: 70,
+            transport: 70,
+            agricultureCoverage: 60,
+            animalProduction: 45,
+            networkCoverage: 80,
+            houseCoverage: 50,
+            factoryCoverage: 30,
+            roadCoverage: 70,
+            forestryCoverage: 50,
+        };
+
+        function startCounter(id, value, isPercent = false) {
+            const el = document.getElementById(id);
+            if (!el) return;
+
+            const duration = 1000;
+            let startTime = null;
+
+            function animate(time) {
+                if (!startTime) startTime = time;
+                const progress = Math.min((time - startTime) / duration, 1);
+                const current = Math.round(progress * value);
+
+                el.textContent = isPercent ? `${current}%` : current.toLocaleString();
+
+                if (progress < 1) requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        const statsSection = document.getElementById('statistics');
+        if (statsSection) {
+            const observer = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting) {
+                    Object.entries(generalData).forEach(([k, v]) => startCounter(k, v));
+                    Object.entries(percentageData).forEach(([k, v]) => startCounter(k, v, true));
+                    observer.disconnect();
+                }
+            }, { threshold: 0.2 });
+
+            observer.observe(statsSection);
+        }
+
+    </script>
+
+    <script>
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+            const icon = button.querySelector('.faq-icon');
+
+            // Close all items
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.faq-icon').classList.replace('fa-minus', 'fa-plus');
+            });
+
+            // If it wasn't active, open it
+            if (!isActive) {
+                item.classList.add('active');
+                icon.classList.replace('fa-plus', 'fa-minus');
+            }
+        }
+
+        // Add scroll animation reveal
+        const observOptions = {
+            threshold: 0.1
+        };
+
+        const observ = new IntersectionObserv((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observOptions);
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            observ.observe(item);
+        });
+    </script>
+    <script>
+        /* =========================
+           Tailwind Config
+        ========================== */
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        input: 'rgba(255, 255, 255, 0.1)',
+                    },
+                    boxShadow: {
+                        input:
+                            '0px 2px 3px -1px rgba(0,0,0,0.1), 0px 1px 0px 0px rgba(25,28,33,0.02), 0px 0px 0px 1px rgba(25,28,33,0.08)',
+                    },
+                },
+            },
+        };
+
+        /* =========================
+           Init: DOM Loaded
+        ========================== */
+        window.addEventListener('DOMContentLoaded', function () {
+            /* --- 1) Start Animations on Load (fade-in stagger + mayor photo) --- */
+            const fadeInElements = document.querySelectorAll('.fade-in');
+
+            fadeInElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('show');
+                }, index * 300);
+            });
+
+            const imageDelay = (fadeInElements.length * 300) + 1000;
+            setTimeout(() => {
+                const photoCol = document.getElementById('mayorPhoto');
+                if (photoCol) photoCol.classList.add('show');
+            }, imageDelay);
+
+            /* --- 2) Reveal + Intersection Animations (merged observers) --- */
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+
+                        entry.target.classList.add('active');
+
+                        // Optional extra class used in FAQ section in your code
+                        if (entry.target.classList.contains('faq-item')) {
+                            entry.target.classList.add('animate-fade-in');
+                        }
+                    });
+                },
+                { threshold: 0.1 }
+            );
+
+            document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+
+            /* --- 3) FAQ Toggle (fixed + safe) --- *
+            window.toggleFaq = function (button) {
+              const item = button.closest('.faq-item');
+              if (!item) return;
+        
+              const isActive = item.classList.contains('active');
+              const icon = button.querySelector('.faq-icon');
+        
+              // Close all items
+              document.querySelectorAll('.faq-item').forEach((el) => {
+                el.classList.remove('active');
+                const faqIcon = el.querySelector('.faq-icon');
+                if (faqIcon) faqIcon.classList.replace('fa-minus', 'fa-plus');
+              });
+        
+              // If it wasn't active, open it
+              if (!isActive) {
+                item.classList.add('active');
+                if (icon) icon.classList.replace('fa-plus', 'fa-minus');
+              }
+            };*/
+
+            /* --- 4) Newsletter AJAX Submit --- */
+            const form = document.getElementById('newsletter-form');
+            const statusBox = document.getElementById('form-status');
+
+            if (form && statusBox) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+
+                    const formData = new FormData(form);
+                    const email = formData.get('email');
+
+                    statusBox.textContent = 'Processing...';
+                    statusBox.className = '';
+
+                    fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                    })
+                        .then(async (response) => {
+                            if (response.ok) {
+                                statusBox.textContent = `Success! Check your inbox, ${email}.`;
+                                statusBox.classList.add('status-success');
+                                form.reset();
+                            } else {
+                                let data = {};
+                                try {
+                                    data = await response.json();
+                                } catch (_) { }
+                                statusBox.textContent = data.message || 'Something went wrong.';
+                                statusBox.classList.add('status-error');
+                            }
+                        })
+                        .catch(() => {
+                            statusBox.textContent = 'Network error. Please try again later.';
+                            statusBox.classList.add('status-error');
+                        });
+                });
+            }
+
+            /* --- 5) Click feedback for .img-card --- */
+            document.querySelectorAll('.img-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const img = card.querySelector('img');
+                    const imgName = img ? img.alt : 'unknown';
+                    console.log(`Opening gallery for: ${imgName}`);
+                });
+            });
+        });
+
+        /* =========================
+           Theme Toggle Logic
+        ========================== */
+        (function () {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            if (!themeToggleBtn) return;
+
+            const htmlElement = document.documentElement;
+
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                htmlElement.classList.remove('dark');
+            } else {
+                htmlElement.classList.add('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                if (htmlElement.classList.contains('dark')) {
+                    htmlElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        })();
+
+        /* =========================
+           Slider + Language Switcher
+        ========================== */
+        (function () {
+            const banners = document.querySelectorAll('.banner');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (!banners.length || !prevBtn || !nextBtn) {
+                return; // avoids errors if slider elements not present
+            }
+
+            let currentIndex = 0;
+            let slideInterval;
+
+            function showSlide(index) {
+                banners.forEach((banner, i) => {
+                    banner.classList.toggle('active', i === index);
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % banners.length;
+                showSlide(currentIndex);
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + banners.length) % banners.length;
+                showSlide(currentIndex);
+            }
+
+            function startAutoSlide() {
+                stopAutoSlide();
+                slideInterval = setInterval(nextSlide, 6000);
+            }
+
+            function stopAutoSlide() {
+                clearInterval(slideInterval);
+            }
+
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                nextSlide();
+                startAutoSlide();
+            });
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                prevSlide();
+                startAutoSlide();
+            });
+
+            const sliderArea = document.querySelector('.hero-container');
+            if (sliderArea) {
+                sliderArea.addEventListener('mouseenter', stopAutoSlide);
+                sliderArea.addEventListener('mouseleave', startAutoSlide);
+            }
+
+            showSlide(currentIndex);
+            startAutoSlide();
+
+            /* --- Language Switcher --- */
+            const langItems = document.querySelectorAll('.lang-item');
+            if (!langItems.length) return;
+
+            let currentLangIndex = 0;
+
+            function changeLanguage() {
+                langItems[currentLangIndex].style.display = 'none';
+                currentLangIndex = (currentLangIndex + 1) % langItems.length;
+                langItems[currentLangIndex].style.display = 'inline';
+            }
+
+            setInterval(changeLanguage, 15000);
+        })();
+    </script>
+
+</body>
+
+</html>

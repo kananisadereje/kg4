@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<div class="card profile-card">
+  <div class="profile-header">
+    <% if (profileUser.profile_image) { %>
+      <img src="<%= profileUser.profile_image %>" alt="<%= profileUser.name %>" class="profile-photo">
+    <% } else { %>
+      <div class="profile-photo profile-photo-placeholder"><%= profileUser.name.charAt(0).toUpperCase() %></div>
+    <% } %>
+    <div>
+      <h1 style="margin-bottom:4px;"><%= profileUser.name %></h1>
+      <span class="badge badge-<%= profileUser.role %>"><%= profileUser.role %></span>
+      <span class="badge badge-<%= profileUser.status %>"><%= profileUser.status %></span>
+    </div>
+  </div>
+
+  <% if (profileUser.bio) { %>
+    <p class="profile-bio"><%= profileUser.bio %></p>
+  <% } %>
+
+  <div class="profile-grid">
+    <div><span class="profile-label">Email</span><span class="profile-value"><%= profileUser.email %></span></div>
+    <% if (profileUser.phone) { %>
+      <div><span class="profile-label">Phone</span><span class="profile-value"><%= profileUser.phone %></span></div>
+    <% } %>
+    <% if (profileUser.age) { %>
+      <div><span class="profile-label">Age</span><span class="profile-value"><%= profileUser.age %></span></div>
+    <% } %>
+    <% if (profileUser.gender) { %>
+      <div><span class="profile-label">Sex</span><span class="profile-value"><%= profileUser.gender %></span></div>
+    <% } %>
+    <% if (profileUser.education) { %>
+      <div><span class="profile-label">Education</span><span class="profile-value"><%= profileUser.education %></span></div>
+    <% } %>
+    <% if (profileUser.occupation) { %>
+      <div><span class="profile-label">Work / Office</span><span class="profile-value"><%= profileUser.occupation %></span></div>
+    <% } %>
+    <% if (profileUser.address) { %>
+      <div><span class="profile-label">Address</span><span class="profile-value"><%= profileUser.address %></span></div>
+    <% } %>
+    <div><span class="profile-label">Joined</span><span class="profile-value"><%= new Date(profileUser.created_at).toLocaleDateString() %></span></div>
+  </div>
+
+  <% if (isOwnProfile) { %>
+    <div class="actions" style="margin-top:18px;">
+      <a href="/profile/<%= profileUser.id %>/edit" class="btn btn-primary btn-small">Edit Profile</a>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

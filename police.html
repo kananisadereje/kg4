@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Guidelines Office</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="all.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --police-blue: #2563eb;
+            --police-dark: #0f172a;
+            --police-slate: #f8fafc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #1e40af, #0f172a);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-focus:focus {
+            border-color: var(--police-blue) !important;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .error-shake {
+            animation: shake 0.3s ease-in-out;
+            border-color: #ef4444 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white pt-40 pb-32 md:pt-48 md:pb-40 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=2000"
+                class="w-full h-full object-cover" alt="Government Building">
+        </div>
+        <div class="container mx-auto text-center relative z-10">
+            <div class="reveal">
+                <span
+                    class="bg-blue-600/20 text-blue-400 px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-8 inline-block border border-blue-500/30">
+                    Official Oversight Body
+                </span>
+            </div>
+            <h1 class="reveal delay-100 text-5xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tight">
+                Upholding Law with <br><span class="text-blue-500 italic">Integrity & Order</span>
+            </h1>
+            <p
+                class="reveal delay-200 text-lg md:text-2xl text-slate-300 max-w-4xl mx-auto mb-14 leading-relaxed font-light">
+                Defining the operational standards and ethical frameworks that guide law enforcement across our
+                jurisdiction to ensure a safe, fair, and just community for all.
+            </p>
+            <div class="reveal delay-300 flex flex-wrap justify-center gap-6">
+                <a href="#services"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-12 py-5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-blue-900/60 transition-all active:scale-95">
+                    View Guidelines
+                </a>
+                <a href="#about"
+                    class="bg-white/5 hover:bg-white/10 text-white px-12 py-5 rounded-2xl font-black text-xs uppercase tracking-widest backdrop-blur-md transition-all border border-white/10 active:scale-95">
+                    Our Mandate
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal relative">
+                    <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&q=80&w=800"
+                        class="rounded-sm shadow-2xl relative z-10" alt="Civic Center">
+                    <div class="absolute -bottom-10 -right-10 bg-blue-600 p-10 hidden md:block z-20">
+                        <p class="text-4xl font-serif text-white font-bold">100%</p>
+                        <p class="text-[10px] font-black tracking-widest text-blue-100">TRANSPARENCY RATE</p>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="flex items-center gap-4">
+                        <div class="h-[1px] w-8 bg-blue-600"></div>
+                        <span class="text-blue-600 text-xs font-bold tracking-widest uppercase">Office Profile</span>
+                    </div>
+                    <h2 class="text-5xl font-serif text-slate-900 leading-tight">Building Trust Through Accountability.
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        The Office of Police Guidelines (OPG) serves as the bridge between community expectations and
+                        law enforcement excellence. We specialize in creating rigorous procedural frameworks that
+                        prioritize human rights, de-escalation, and community-centered policing.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-8 pt-6">
+                        <div class="reveal stagger-item">
+                            <h4 class="text-slate-900 font-bold mb-2">Policy Development</h4>
+                            <p class="text-sm text-slate-500">Continuous updates based on modern sociological and legal
+                                data.</p>
+                        </div>
+                        <div class="reveal stagger-item">
+                            <h4 class="text-slate-900 font-bold mb-2">Ethics Training</h4>
+                            <p class="text-sm text-slate-500">Mandatory curriculum for all departmental leadership
+                                levels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Mission, Vision, Values -->
+    <section id="about" class="py-32 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Vision -->
+                <div
+                    class="reveal p-12 rounded-[2.5rem] bg-slate-900 text-white hover-lift relative group overflow-hidden">
+                    <div class="absolute -top-10 -right-10 p-6 opacity-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-eye text-[12rem]"></i>
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-10 shadow-xl shadow-blue-900/50">
+                        <i class="fa-solid fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-extrabold mb-6 tracking-tight">Our Vision</h3>
+                    <p class="text-slate-400 leading-relaxed text-lg font-medium">
+                        To become a model of excellence in law enforcement oversight, fostering a society where every
+                        citizen feels secure and respected.
+                    </p>
+                </div>
+
+                <!-- Mission -->
+                <div
+                    class="reveal delay-100 p-12 rounded-[2.5rem] bg-blue-600 text-white hover-lift relative group overflow-hidden">
+                    <div class="absolute -top-10 -right-10 p-6 opacity-10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bullseye text-[12rem]"></i>
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-slate-900 rounded-2xl flex items-center justify-center mb-10 shadow-xl shadow-slate-900/50">
+                        <i class="fa-solid fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-extrabold mb-6 tracking-tight">Our Mission</h3>
+                    <p class="text-blue-100 leading-relaxed text-lg font-medium">
+                        To establish, implement, and monitor standards that promote transparency, accountability, and
+                        the protection of human rights.
+                    </p>
+                </div>
+
+                <!-- Values -->
+                <div
+                    class="reveal delay-200 p-12 rounded-[2.5rem] bg-slate-50 border border-slate-200 hover-lift relative group overflow-hidden">
+                    <div class="absolute -top-10 -right-10 p-6 opacity-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-star text-[12rem] text-slate-900"></i>
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-10 shadow-lg border border-slate-100">
+                        <i class="fa-solid fa-hand-holding-heart text-2xl text-slate-800"></i>
+                    </div>
+                    <h3 class="text-3xl font-extrabold mb-6 text-slate-900 tracking-tight">Core Values</h3>
+                    <ul class="space-y-4 text-slate-600 font-bold text-sm tracking-wide uppercase">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-blue-600"></i>
+                            Integrity & Honesty</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-blue-600"></i>
+                            Public Accountability</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-blue-600"></i> Human
+                            Rights First</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-blue-600"></i> Prof.
+                            Excellence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="reveal text-center mb-20">
+                <span class="text-blue-600 font-black text-xs uppercase tracking-[0.3em] mb-4 block">Our Capacity</span>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">Core Public Services</h2>
+                <div class="w-20 h-2 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Policy Review -->
+                <div class="reveal bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200 hover-lift group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 mb-8 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900 mb-4">Policy Review</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">External evaluation of police department policies
+                        to ensure legal and ethical compliance.</p>
+                </div>
+
+                <!-- Training -->
+                <div
+                    class="reveal delay-100 bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200 hover-lift group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 mb-8 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900 mb-4">Officer Training</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Providing advanced workshops on conflict
+                        de-escalation and community-led policing.</p>
+                </div>
+
+                <!-- Liaison -->
+                <div
+                    class="reveal delay-200 bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200 hover-lift group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 mb-8 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900 mb-4">Comm. Liaison</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Mediating dialogues between law enforcement and
+                        leaders to build trust.</p>
+                </div>
+
+                <!-- Complaints -->
+                <div
+                    class="reveal delay-300 bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200 hover-lift group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 mb-8 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900 mb-4">Complaints</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Independent processing and investigation of public
+                        complaints regarding conduct.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Focus Areas -->
+    <section id="focus" class="py-32 bg-slate-950 text-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <span class="text-blue-500 font-black text-xs uppercase tracking-widest mb-4 block">2026
+                        Strategy</span>
+                    <h2 class="text-5xl font-black mb-8 leading-tight">Modernizing <br>Public Safety Infrastructure</h2>
+                    <p class="text-slate-400 text-lg mb-10 leading-relaxed">
+                        Our strategic focus is built on data-driven oversight and technology integration to ensure every
+                        interaction with law enforcement is recorded, reviewed, and respectful.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-5">
+                            <div
+                                class="w-10 h-10 bg-blue-600/20 rounded-lg flex-shrink-0 flex items-center justify-center text-blue-500">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-xl mb-1">AI-Assisted Policy Analysis</h5>
+                                <p class="text-sm text-slate-500">Detecting bias in historical reporting to improve
+                                    future guidelines.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5">
+                            <div
+                                class="w-10 h-10 bg-blue-600/20 rounded-lg flex-shrink-0 flex items-center justify-center text-blue-500">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-xl mb-1">Community Oversight Integration</h5>
+                                <p class="text-sm text-slate-500">Direct digital pipelines for community boards to
+                                    review body-cam metadata.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal delay-200 relative">
+                    <div
+                        class="aspect-square bg-blue-600/10 rounded-[4rem] border border-white/5 flex items-center justify-center relative group">
+                        <div
+                            class="absolute inset-0 bg-blue-600/20 blur-[80px] rounded-full group-hover:blur-[100px] transition-all">
+                        </div>
+                        <i
+                            class="fa-solid fa-shield-halved text-[15rem] text-blue-600 opacity-20 group-hover:opacity-40 transition-all duration-700"></i>
+                        <div
+                            class="absolute bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10 shadow-2xl">
+                            <p class="text-6xl font-black text-blue-500 mb-2">98.4%</p>
+                            <p class="text-xs font-black tracking-widest text-slate-400 uppercase">Efficiency Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="reveal bg-slate-900 rounded-[4rem] overflow-hidden flex flex-col lg:flex-row shadow-3xl">
+                <!-- Contact Info -->
+                <div class="lg:w-2/5 p-16 md:p-24 text-white bg-blue-600 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-5xl font-black mb-8 leading-tight">Get In <br>Touch</h2>
+                        <p class="text-blue-100 mb-16 text-lg leading-relaxed">Contact the Police Guidelines Office for
+                            official inquiries, policy feedback, or to report misconduct.</p>
+
+                        <div class="space-y-10">
+                            <div class="flex items-center gap-8 group">
+                                <div
+                                    class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-white group-hover:text-blue-600 transition-all">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-xs uppercase tracking-widest text-blue-200 mb-1">Location
+                                    </h5>
+                                    <p class="text-white font-bold text-lg">Main Govt Building, Gefersa Gujee</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-8 group">
+                                <div
+                                    class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-white group-hover:text-blue-600 transition-all">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-xs uppercase tracking-widest text-blue-200 mb-1">Helpline
+                                    </h5>
+                                    <p class="text-white font-bold text-lg">+251 (011) 234 5678</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-8 group">
+                                <div
+                                    class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-white group-hover:text-blue-600 transition-all">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-xs uppercase tracking-widest text-blue-200 mb-1">Email
+                                    </h5>
+                                    <p class="text-white font-bold text-lg">pgo@gefarsa-gujee.gov.et</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:w-3/5 p-16 md:p-24 bg-white">
+                    <form id="contactForm" class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-3">
+                                <label class="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Full
+                                    Name</label>
+                                <input type="text" id="name" required
+                                    class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-5 focus:border-blue-500 outline-none transition-all input-focus text-slate-900"
+                                    placeholder="John Doe">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Email
+                                    Address</label>
+                                <input type="email" id="email" required
+                                    class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-5 focus:border-blue-500 outline-none transition-all input-focus text-slate-900"
+                                    placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Inquiry
+                                Subject</label>
+                            <select id="subject"
+                                class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-5 focus:border-blue-500 outline-none transition-all input-focus text-slate-900 appearance-none">
+                                <option>Policy Suggestion</option>
+                                <option>Report Misconduct</option>
+                                <option>General Inquiry</option>
+                                <option>Training Request</option>
+                            </select>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">Message
+                                Detail</label>
+                            <textarea id="message" rows="5" required
+                                class="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-5 focus:border-blue-500 outline-none transition-all input-focus text-slate-900 resize-none"
+                                placeholder="Explain your inquiry in detail..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-slate-900 text-white font-black py-6 rounded-[2rem] shadow-2xl hover:bg-blue-600 transition-all uppercase tracking-[0.3em] text-sm active:scale-95">
+                            Submit Official Inquiry
+                        </button>
+                    </form>
+                    <div id="successMessage" class="hidden text-center py-20 animate-bounce">
+                        <i class="fa-solid fa-circle-check text-6xl text-blue-600 mb-6"></i>
+                        <h4 class="text-2xl font-black text-slate-900">Submission Received</h4>
+                        <p class="text-slate-500 mt-2">Our board will review your inquiry shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form Validation & Interaction
+        //const form = document.getElementById('contactForm');
+        const success = document.getElementById('successMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const inputs = form.querySelectorAll('input, textarea');
+            let hasError = false;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('error-shake');
+                    hasError = true;
+                    setTimeout(() => input.classList.remove('error-shake'), 400);
+                }
+            });
+
+            if (!hasError) {
+                const btn = form.querySelector('button');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-3"></i> PROCESSING';
+
+                setTimeout(() => {
+                    form.classList.add('hidden');
+                    success.classList.remove('hidden');
+                }, 2000);
+            }
+        });
+    </script>
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+    <script src="lang.js"></script>
+    <script src="all.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h1>Manage Users</h1>
+    <a href="/admin/users/new" class="btn btn-primary">+ Add User</a>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(u => { %>
+        <tr>
+          <td>
+            <a href="/profile/<%= u.id %>" class="author-link">
+              <% if (u.profile_image) { %>
+                <img src="<%= u.profile_image %>" class="author-avatar-small" alt="<%= u.name %>">
+              <% } else { %>
+                <div class="author-avatar-small-placeholder"><%= u.name.charAt(0).toUpperCase() %></div>
+              <% } %>
+              <%= u.name %>
+            </a>
+          </td>
+          <td><%= u.email %></td>
+          <td><span class="badge badge-<%= u.role %>"><%= u.role %></span></td>
+          <td><span class="badge badge-<%= u.status %>"><%= u.status %></span></td>
+          <td><%= new Date(u.created_at).toLocaleDateString() %></td>
+          <td>
+            <div class="actions">
+              <a href="/admin/users/<%= u.id %>/edit" class="btn btn-secondary btn-small">Edit</a>
+              <% if (u.id !== currentUser.id) { %>
+                <form action="/admin/users/<%= u.id %>/delete" method="POST" onsubmit="return confirm('Delete this user and all their posts?');">
+                  <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                </form>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

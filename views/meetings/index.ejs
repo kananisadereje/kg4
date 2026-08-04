@@ -1,0 +1,229 @@
+<%- include('../partials/header') %>
+
+<div class="meetings-container">
+  <div class="meetings-header">
+    <h1>📅 Call & Meeting Center</h1>
+    <p>Schedule or start a quick video call with another user or admin.</p>
+  </div>
+
+  <div class="meetings-grid">
+    <!-- Form to Create Meeting -->
+    <div class="card create-meeting-card">
+      <h2>Schedule a Meeting</h2>
+      <form action="/meetings/create" method="POST" class="meeting-form">
+        <div class="form-group">
+          <label for="title">Meeting Title</label>
+          <input type="text" id="title" name="title" placeholder="e.g., Project Review, Quick Sync" required>
+        </div>
+
+        <div class="form-group">
+          <label for="participant_id">Select Person</label>
+          <select id="participant_id" name="participant_id" required>
+            <option value="" disabled selected>-- Select a user or admin --</option>
+            <% users.forEach(u => { %>
+              <option value="<%= u.id %>"><%= u.name %> (<%= u.role %>)</option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="scheduled_at">Scheduled Time (Optional)</label>
+          <input type="datetime-local" id="scheduled_at" name="scheduled_at">
+          <small class="form-text">Leave blank to start an instant meeting.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">🚀 Create Meeting</button>
+      </form>
+    </div>
+
+    <!-- List of Meetings -->
+    <div class="card meetings-list-card">
+      <h2>Your Meetings</h2>
+      <% if (meetings.length === 0) { %>
+        <div class="no-meetings">
+          <div class="icon">📭</div>
+          <p>No meetings scheduled yet. Create one on the left!</p>
+        </div>
+      <% } else { %>
+        <div class="meetings-list">
+          <% meetings.forEach(meeting => { %>
+            <% const isHost = meeting.host_id === meId; %>
+            <% const otherPartyName = isHost ? meeting.participant_name : meeting.host_name; %>
+            <% const otherPartyRole = isHost ? 'Participant' : 'Host'; %>
+            <div class="meeting-item <%= meeting.status %>">
+              <div class="meeting-info">
+                <span class="status-badge badge-<%= meeting.status %>"><%= meeting.status %></span>
+                <h3><%= meeting.title %></h3>
+                <p class="party"><strong><%= otherPartyRole %>:</strong> <%= otherPartyName %></p>
+                <% if (meeting.scheduled_at) { %>
+                  <p class="time">📅 <%= new Date(meeting.scheduled_at).toLocaleString() %></p>
+                <% } else { %>
+                  <p class="time">⚡ Instant Meeting</p>
+                <% } %>
+              </div>
+              <div class="meeting-actions">
+                <a href="/meetings/join/<%= meeting.room_name %>" class="btn btn-success btn-sm">Join</a>
+                <% if (isHost) { %>
+                  <form action="/meetings/cancel/<%= meeting.id %>" method="POST" style="display:inline;" onsubmit="return confirm('Cancel this meeting?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<style>
+  .meetings-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .meetings-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .meetings-header h1 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+  .meetings-header p {
+    color: #64748b;
+    font-size: 1.1rem;
+  }
+  .meetings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+  }
+  @media (max-width: 768px) {
+    .meetings-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    border: 1px solid #e2e8f0;
+  }
+  .card h2 {
+    font-size: 1.4rem;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #475569;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+  }
+  .form-text {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+  }
+  .btn-block {
+    width: 100%;
+  }
+  .meetings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .meeting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f8fafc;
+    border-left: 4px solid #cbd5e1;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+  .meeting-item.active {
+    border-left-color: #22c55e;
+    background: #f0fdf4;
+  }
+  .meeting-item.scheduled {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+  }
+  .meeting-info h3 {
+    margin: 4px 0;
+    font-size: 1.1rem;
+    color: #0f172a;
+  }
+  .meeting-info p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+  .status-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+  .badge-scheduled { background: #dbeafe; color: #1e40af; }
+  .badge-active { background: #dcfce7; color: #15803d; }
+  .badge-completed { background: #f1f5f9; color: #475569; }
+  .meeting-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .btn-primary { background: #2563eb; color: white; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-success { background: #10b981; color: white; }
+  .btn-success:hover { background: #059669; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-danger:hover { background: #dc2626; }
+  .no-meetings {
+    text-align: center;
+    padding: 40px 0;
+    color: #94a3b8;
+  }
+  .no-meetings .icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+</style>
+
+<%- include('../partials/footer') %>

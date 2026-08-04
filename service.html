@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Sh.jpg">
+    <title>Our Services</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load Font Awesome (v6) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR26rZg8rA/LP8B3mD8i70529dWb+6R6pQY958E4P9M5eW4W1pC/w4F1yQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="all.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* General Reset & Base Styles */
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Slider Styles */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .banner {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .banner.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .imga {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            filter: brightness(0.6);
+        }
+
+        .banner.active .imga {
+            animation: zoom-out 6s linear forwards;
+        }
+
+        @keyframes zoom-out {
+            0% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .text-box {
+            width: 90%;
+            max-width: 700px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .text-box h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        /* Slider Nav Arrows */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero-container:hover .slider-nav {
+            opacity: 1;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            pointer-events: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background: #10b981;
+        }
+
+        /* Service & Stat Card General Styles */
+        .interactive-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.05);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* Icon Ping Animation */
+        .icon-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .ping-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background-color: #10b981;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        .interactive-card:hover .ping-circle {
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+
+            75%,
+            100% {
+                transform: translate(-50%, -50%) scale(2.5);
+                opacity: 0;
+            }
+
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+        }
+
+        /* Section Specifics */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .sub-header {
+            min-height: 50vh;
+            width: 100%;
+            /* Using a dark blue gradient overlay to match the university theme */
+            background-image: linear-gradient(rgba(4, 9, 30, 0.8), rgba(4, 9, 30, 0.8)), url('ab.jpg');
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .sub-header h1 {
+            color: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- Detailed Services Section -->
+    <!-- News Sub-header -->
+    <section class="sub-header">
+        <h1 data-key="nav_ser"> Our Service</h1>
+    </section>
+    <!-- Hero Section -->
+    <main class="container mx-auto px-4 py-8">
+        <section>
+            <!-- Hero Section -->
+            <div
+                class="text-center py-20 bg-white rounded-3xl shadow-sm border border-gray-100 animate-card mb-12 relative reveal">
+                <h1 class="text-4xl md:text-6xl font-black text-emerald-950 tracking-tight leading-tight mb-6 px-2 drop-shadow-sm group-hover:text-emerald-900 transition-colors"
+                    data-key="wel">
+                    Welcome to the services our sub-city knows how to provide.
+                </h1>
+                <h2 class="text-slate-600 text-base md:text-xl font-medium max-w-3xl mx-auto mb-10 leading-relaxed"
+                    data-key="wel1">
+                    Our services is working a digital gateway to transitioning good administration, public services, and
+                    community development to technology.
+                </h2>
+                <div class="px-8 md:px-16 text-green max-w-8xl">
+                    <div class="flex gap-4">
+                        <a href="#services" class="w-full sm:w-auto"><button
+                                class="pading-20 w-full sm:w-60 bg-emerald-700 hover:bg-emerald-800 text-white px-10 py-4 rounded-full font-bold transition-all shadow-lg shadow-emerald-700/20 hover:shadow-emerald-700/40 hover:-translate-y-1 btn-shine flex items-center justify-center gap-2">Our
+                                Services</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Detailed Services Section -->
+        <section id="services" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <h3 class="text-3xl md:text-2xl mt-6 text-blue-500 max-w-2xl mx-auto" data-key="wel4">It is
+                        committed to improving
+                        public
+                        services and the quality of life of the community by providing comprehensive citizen-centered
+                        public services.</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="interactive-card reveal">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-shield-alt"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h1">Keeping Public Security
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p1">Collaborating with
+                            local law enforcement to
+                            implement effective safety measures and emergency response.</p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="interactive-card reveal delay-100">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-graduation-cap"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h2">Increase Educational
+                            development</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p2">Empowering youth and
+                            students through study
+                            and programs focused on life learning and personal development.</p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="interactive-card reveal delay-200">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-road"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h3">Infrastructure </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p3">Improving roads, parks,
+                            and public spaces to
+                            ensure a safe and accessible environment for all residents.</p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="interactive-card reveal">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-heartbeat"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h4">Health public encourage
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p4">Promoting healthy
+                            lifestyles through mental
+                            health support and regular screenings.</p>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="interactive-card reveal delay-100">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-comments"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h5">Community Engagement
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p5">Fostering unity through
+                            town hall meetings,
+                            cultural events, and diverse volunteer opportunities.</p>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="interactive-card reveal delay-200">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-chart-line"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h6">Economic Development
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p6">Supporting local
+                            businesses and accepting new
+                            investments to fuel growth and job creation.</p>
+                    </div>
+                    <!-- Service 7: Smart City Initiatives -->
+                    <div class="interactive-card reveal">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-city"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h7">Smart City Initiatives
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p7">Integrating digital
+                            technology and IoT to
+                            optimize city operations and improve citizen engagement.</p>
+                    </div>
+                    <!-- Service 8:  Investment -->
+                    <div class="interactive-card reveal">
+                        <div class="icon-wrapper">
+                            <div class="ping-circle"></div>
+                            <div class="text-4xl text-emerald-600"><i class="fas fa-coins"></i></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900" data-key="services_h8">Investment</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed" data-key="services_p8">Optimizing digital
+                            resources and facilitating
+                            strategic investments to enhance city operations and economic vitality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- EXPLORE SERVICES (Office List) -->
+        <section class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800" data-key="vd">Offices in Gefersa Guje Sub-City</h2>
+                <p class="text-gray-500 mt-2"></p>
+                <div class="h-1 w-20 bg-emerald-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Service Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+                <!-- 1. Agriculture -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-wheat-awn text-2xl text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="qonna">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Agriculture Office</h4>
+                </div>
+
+                <!-- 2. Education -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-graduation-cap text-2xl text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="barnootaa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Education Office</h4>
+                </div>
+
+                <!-- 3. Cooperative -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-orange-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-people-group text-2xl text-orange-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="coop">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Cooperative Extension Office</h4>
+                </div>
+
+                <!-- 4. Busa Gonofa -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-rose-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-rose-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-hand-holding-heart text-2xl text-rose-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="busa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Busa Gonofa Office</h4>
+                </div>
+
+                <!-- 5. Health -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-house-medical text-2xl text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="fayyaa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Health Office</h4>
+                </div>
+
+                <!-- 6. Mineral Water & Energy -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-cyan-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-cyan-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-faucet-drip text-2xl text-cyan-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="bishaan">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Mineral, Water and Energy</h4>
+                </div>
+
+                <!-- 7. Roads & Logistics -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-slate-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-road text-2xl text-slate-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="road">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Roads andLogistics</h4>
+                </div>
+
+                <!-- 8. Economic Union -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-indigo-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-chart-line text-2xl text-indigo-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="ateno">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Environmental Protection Authority Office<< /h4>
+                </div>
+
+                <!-- 9. Job Creation -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-briefcase text-2xl text-amber-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="chuo">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Job Creation and Skills Office</h4>
+                </div>
+
+                <!-- 10. Finance -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-green-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-coins text-2xl text-green-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="malq">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Finance Office</h4>
+                </div>
+
+                <!-- 11. Transportation -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-bus-simple text-2xl text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="tran">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Transportation Office</h4>
+                </div>
+
+                <!-- 12. Commercial -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-yellow-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-yellow-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-shop text-2xl text-yellow-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="daldalaa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Commercial Office</h4>
+                </div>
+
+                <!-- 13. Revenue -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-file-invoice-dollar text-2xl text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="galii">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Revenue Office</h4>
+                </div>
+
+                <!-- 14. Culture & Tourism -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-purple-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-masks-theater text-2xl text-purple-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="aadaa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Culture and Tourism Office</h4>
+                </div>
+
+                <!-- 15. Planning & Development -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-sky-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-sky-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-map-location-dot text-2xl text-sky-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="plan">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Planning and Development Office</h4>
+                </div>
+
+                <!-- 16. Administrative -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-zinc-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-zinc-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-building-user text-2xl text-zinc-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="bulchiinsa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Administrative Office</h4>
+                </div>
+
+                <!-- 17. Science & Technology -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-violet-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-violet-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-microchip text-2xl text-violet-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="science">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Science and Technology Office</h4>
+                </div>
+
+                <!-- 18. Administration & Security -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-red-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-shield-halved text-2xl text-red-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="nageenya">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Administrative and Security Office</h4>
+                </div>
+
+                <!-- 19. Militia -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-stone-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-stone-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-person-military-pointing text-2xl text-stone-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="milishaa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Militia Office</h4>
+                </div>
+
+                <!-- 20. Youth & Sports -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-volleyball text-2xl text-emerald-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="sport">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Youth and Sports Office</h4>
+                </div>
+
+                <!-- 21. Women & Children -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-pink-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-pink-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-children text-2xl text-pink-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="dubartoota">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Women and Children Office</h4>
+                </div>
+
+                <!-- 22. Communications -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-teal-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-bullhorn text-2xl text-teal-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="communications">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Communications Office</h4>
+                </div>
+
+                <!-- 23. Party Finance -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-lime-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-lime-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-vault text-2xl text-lime-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="raga">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Civil Registration Agency Office</h4>
+                </div>
+
+                <!-- 24. PSMQN -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-slate-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-stamp text-2xl text-slate-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="pshrd">The Shaggar City
+                        Administration, Gefersa Guje Sub-City PSHRD Office</h4>
+                </div>
+
+                <!-- 25. Cadastral -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-draw-polygon text-2xl text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="cadestera">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Cadastral Office</h4>
+                </div>
+
+                <!-- 26. Construction -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-orange-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-trowel-bricks text-2xl text-orange-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="constraction">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Construction Office</h4>
+                </div>
+
+                <!-- 27. Land Office -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-green-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-mountain-sun text-2xl text-green-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="land">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Land Office</h4>
+                </div>
+
+                <!-- 28. Planning House -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-gray-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-house-chimney-window text-2xl text-gray-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="qophessaa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Planning House Office</h4>
+                </div>
+
+                <!-- 29. Social Affairs -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-indigo-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-handshake-angle text-2xl text-indigo-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="hawasa">The Shaggar City
+                        Administration, Gefersa Guje Sub-City labor and Social Affairs Office</h4>
+                </div>
+
+                <!-- 30. Housing Development -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-city text-2xl text-amber-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="dbm">The Shaggar City
+                        Administration, Gefersa Guje Sub-City Housing Development, Administration and Transfer Office
+                    </h4>
+                </div>
+                <!-- New: Office of the Attorney -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-scale-balanced text-2xl text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="attorney_office">The Shaggar
+                        City Administration, Gefersa Guje Sub-City Office of the Attorney</h4>
+                </div>
+
+                <!-- New: Police Guidelines Office -->
+                <div
+                    class="group bg-white p-6 rounded-2xl border border-gray-100 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center animate-card">
+                    <div
+                        class="service-icon w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-red-600 transition-colors duration-300">
+                        <i
+                            class="fa-solid fa-shield-halved text-2xl text-red-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 leading-tight" data-key="police_guidelines">The Shaggar
+                        City Administration, Gefersa Guje Sub-City Police Guidelines Office</h4>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Modal -->
+    <div id="customAlert" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full overflow-hidden p-6 text-center">
+            <i class="fas fa-info-circle text-3xl text-emerald-500 mb-4"></i>
+            <h4 class="text-lg font-bold mb-2">Notice</h4>
+            <p id="alertMessage" class="text-gray-600 mb-6 text-sm"></p>
+            <button onclick="document.getElementById('customAlert').classList.replace('flex', 'hidden')"
+                class="w-full bg-emerald-600 text-white py-2 rounded-lg">Close</button>
+        </div>
+    </div>
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+    <!-- Consolidated and Completed JavaScript -->
+    <script src="all.js"></script>
+
+    <script src="lang.js"></script>
+    <script>
+        /*/ --- Slider Logic ---
+        const banners = document.querySelectorAll('.banner');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        let slideInterval;
+    
+        function showSlide(index) {
+            banners.forEach((banner, i) => banner.classList.toggle('active', i === index));
+        }
+    
+        function nextSlide() { currentIndex = (currentIndex + 1) % banners.length; showSlide(currentIndex); }
+        function startAutoSlide() { slideInterval = setInterval(nextSlide, 6000); }
+        function stopAutoSlide() { clearInterval(slideInterval); }
+    
+        nextBtn.addEventListener('click', () => { nextSlide(); startAutoSlide(); });
+        prevBtn.addEventListener('click', () => { 
+            currentIndex = (currentIndex - 1 + banners.length) % banners.length;
+            showSlide(currentIndex);
+            startAutoSlide();
+        });
+    
+        startAutoSlide();*/
+
+        // --- Scroll Reveal Logic ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+
+</html>

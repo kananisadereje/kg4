@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<div class="card" style="text-align:center;">
+  <h1>Latest Posts</h1>
+  <p style="color:#6b7280;">Text, photo, and video posts approved by our admin team.</p>
+  <% if (!currentUser) { %>
+    <p style="margin-top:10px;">
+      <a href="/register" class="btn btn-primary btn-small">Join &amp; Post</a>
+      <a href="/login" class="btn btn-secondary btn-small">Login</a>
+    </p>
+  <% } else if (currentUser.role === 'admin') { %>
+    <p style="margin-top:10px;">
+      <a href="/admin/posts/new" class="btn btn-primary btn-small">+ Create Post (publishes instantly)</a>
+    </p>
+  <% } else { %>
+    <p style="margin-top:10px;">
+      <a href="/user/posts/new" class="btn btn-primary btn-small">+ Create Post</a>
+    </p>
+  <% } %>
+</div>
+
+<% if (posts.length === 0) { %>
+  <div class="card empty-state">
+    <p>No approved posts yet. Check back soon!</p>
+  </div>
+<% } else { %>
+  <% posts.forEach(post => { %>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <a href="/profile/<%= post.author_id %>" class="author-link">
+          <% if (post.author_image) { %>
+            <img src="<%= post.author_image %>" class="author-avatar-small" alt="<%= post.author_name %>">
+          <% } else { %>
+            <div class="author-avatar-small-placeholder"><%= post.author_name.charAt(0).toUpperCase() %></div>
+          <% } %>
+          <div>
+            <h2 style="margin-bottom:0;"><%= post.title || post.author_name + " " %></h2>
+            <p style="color:#6b7280; font-size:0.85rem; margin:0;">
+             <%= new Date(post.created_at).toLocaleString('en-US', {
+                 year: 'numeric',
+                 month: 'long',
+                 day: 'numeric',
+                    hour: '2-digit',
+                  minute: '2-digit'
+                     }) %>
+            </p>
+          </div>
+        </a>
+       
+      </div>
+
+      <% if (post.content) { %>
+        <p style="margin-top:10px;"><%= post.content %></p>
+      <% } %>
+
+      <% if (post.media && post.media.length > 0) { %>
+        <div class="media-grid <%= post.media.length === 1 ? 'single' : '' %>">
+          <% post.media.forEach(m => { %>
+            <% if (m.media_type === 'photo') { %>
+              <img src="<%= m.file_path %>" alt="post photo">
+            <% } else { %>
+              <video controls src="<%= m.file_path %>"></video>
+            <% } %>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  <% }) %>
+<% } %>
+
+<%- include('partials/footer') %>

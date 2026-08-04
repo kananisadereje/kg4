@@ -1,0 +1,94 @@
+<%- include('../partials/header') %>
+
+<h1>Admin Dashboard</h1>
+
+<div class="stats">
+  <div class="stat-box"><div class="num"><%= counts.total || 0 %></div><div class="label">Total Posts</div></div>
+  <div class="stat-box"><div class="num"><%= counts.pending || 0 %></div><div class="label">Pending</div></div>
+  <div class="stat-box"><div class="num"><%= counts.approved || 0 %></div><div class="label">Approved</div></div>
+  <div class="stat-box"><div class="num"><%= counts.rejected || 0 %></div><div class="label">Rejected</div></div>
+  <div class="stat-box"><div class="num"><%= userCounts.totalUsers || 0 %></div><div class="label">Total Users</div></div>
+</div>
+
+<div class="tabs">
+  <a href="/admin/dashboard?status=pending" class="<%= statusFilter === 'pending' ? 'active' : '' %>">Pending</a>
+  <a href="/admin/dashboard?status=approved" class="<%= statusFilter === 'approved' ? 'active' : '' %>">Approved</a>
+  <a href="/admin/dashboard?status=rejected" class="<%= statusFilter === 'rejected' ? 'active' : '' %>">Rejected</a>
+  <a href="/admin/dashboard?status=all" class="<%= statusFilter === 'all' ? 'active' : '' %>">All</a>
+</div>
+
+<% if (posts.length === 0) { %>
+  <div class="card empty-state">
+    <p>No posts in this category.</p>
+  </div>
+<% } else { %>
+  <% posts.forEach(post => { %>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <span class="badge badge-<%= post.status %>"><%= post.status %></span>
+          <h2 style="margin-top:8px;"><%= post.title || '' %>By <%= post.author_name %></h2>
+          <p style="color:#6b7280; font-size:0.85rem;">
+            <%= new Date(post.created_at).toLocaleString() %>
+          </p>
+        </div>
+      </div>
+
+      <% if (post.content) { %>
+        <p style="margin-top:10px;"><%= post.content %></p>
+      <% } %>
+
+      <% if (post.media && post.media.length > 0) { %>
+        <div class="media-grid <%= post.media.length === 1 ? 'single' : '' %>">
+          <% post.media.forEach(m => { %>
+            <% if (m.media_type === 'photo') { %>
+              <img src="<%= m.file_path %>" alt="post photo">
+            <% } else { %>
+              <video controls src="<%= m.file_path %>"></video>
+            <% } %>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (post.status === 'rejected' && post.admin_note) { %>
+        <p style="margin-top:10px; color:#991b1b;"><strong>Reason given:</strong> <%= post.admin_note %></p>
+      <% } %>
+
+      <div class="actions" style="margin-top:14px;">
+        <% if (post.status !== 'approved') { %>
+          <form action="/admin/posts/<%= post.id %>/approve" method="POST">
+            <button type="submit" class="btn btn-success btn-small">Approve</button>
+          </form>
+        <% } %>
+
+        <% if (post.status !== 'rejected') { %>
+          <form action="/admin/posts/<%= post.id %>/reject" method="POST" onsubmit="return attachReason(this);">
+            <button type="submit" class="btn btn-danger btn-small">Reject</button>
+          </form>
+        <% } %>
+
+        <a href="/admin/posts/<%= post.id %>/edit" class="btn btn-secondary btn-small">Edit</a>
+
+        <form action="/admin/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Permanently delete this post?');">
+          <button type="submit" class="btn btn-danger btn-small">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+<% } %>
+
+<script>
+  function attachReason(form) {
+    const reason = prompt('Optional: reason for rejection (shown to the user)');
+    if (reason !== null) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'reason';
+      input.value = reason;
+      form.appendChild(input);
+    }
+    return confirm('Reject this post?');
+  }
+</script>
+
+<%- include('../partials/footer') %>

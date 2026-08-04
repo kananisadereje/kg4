@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="ateno.jpg">
+    <title>Office of the Attorney General</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="all.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --legal-gold: #c5a059;
+            --legal-gold-dark: #a6833d;
+            --legal-black: #0f1115;
+            --legal-slate: #1e2128;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #c5a059 0%, #ecd399 50%, #c5a059 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-midnight {
+            background-color: var(--legal-black);
+        }
+
+        .glass-nav {
+            background: rgba(15, 17, 21, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--legal-gold), var(--legal-gold-dark));
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .service-card {
+            border: 1px solid #f1f1f1;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--legal-gold);
+            transform: translateY(-10px);
+        }
+
+        .input-focus:focus {
+            border-color: var(--legal-gold) !important;
+            box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.1);
+        }
+
+        .error-shake {
+            animation: shake 0.4s ease-in-out;
+            border-color: #ef4444 !important;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-4px);
+            }
+
+            75% {
+                transform: translateX(4px);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center overflow-hidden bg-midnight">
+        <div class="absolute inset-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=2000"
+                class="w-full h-full object-cover" alt="Law Library">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl space-y-8">
+                <div class="reveal flex items-center gap-4">
+                    <div class="h-[1px] w-12 bg-[#c5a059]"></div>
+                    <span class="text-[#c5a059] text-xs font-bold tracking-[0.4em] uppercase">Est. 1994</span>
+                </div>
+                <h1 class="reveal delay-100 text-6xl md:text-8xl font-serif text-white leading-tight">
+                    Justice in <br><span class="gold-gradient italic">Complex Times.</span>
+                </h1>
+                <p class="reveal delay-200 text-gray-400 text-lg max-w-xl leading-relaxed">
+                    Providing sophisticated legal strategies for corporate leaders and individuals navigating
+                    high-stakes litigation and complex regulatory environments.
+                </p>
+                <div class="reveal delay-300 flex items-center gap-6 pt-4">
+                    <a href="#contact"
+                        class="btn-gold px-10 py-5 text-black font-black text-xs tracking-[0.2em] uppercase rounded-sm">Secure
+                        Counsel</a>
+                    <a href="#about" class="group flex items-center gap-3 text-white text-xs font-bold tracking-widest">
+                        LEARN MORE <i data-lucide="chevron-right"
+                            class="w-4 h-4 text-[#c5a059] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal relative">
+                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80&w=800"
+                        class="rounded-sm shadow-2xl relative z-10" alt="Attorney">
+                    <div class="absolute -bottom-10 -right-10 bg-[#c5a059] p-10 hidden md:block z-20">
+                        <p class="text-4xl font-serif text-black font-bold">30+</p>
+                        <p class="text-[10px] font-black tracking-widest text-black/80">YEARS OF EXCELLENCE</p>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="flex items-center gap-4">
+                        <div class="h-[1px] w-8 bg-[#c5a059]"></div>
+                        <span class="text-[#c5a059] text-xs font-bold tracking-widest uppercase">Firm Profile</span>
+                    </div>
+                    <h2 class="text-5xl font-serif text-slate-900 leading-tight">A Legacy of <br>Unwavering Integrity.
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        Lex & Associates was founded on the principle that every client deserves elite, personalized
+                        representation. We don't just practice law; we redefine what's possible in the courtroom. Our
+                        team combines centuries of collective experience to protect your interests and your future.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-8 pt-6">
+                        <div class="reveal stagger-item">
+                            <h4 class="text-slate-900 font-bold mb-2">98% Success Rate</h4>
+                            <p class="text-sm text-slate-500">In complex commercial litigation over the last decade.</p>
+                        </div>
+                        <div class="reveal stagger-item">
+                            <h4 class="text-slate-900 font-bold mb-2">Global Network</h4>
+                            <p class="text-sm text-slate-500">Advising clients across 14 international jurisdictions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision, Mission, Values -->
+    <section class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Vision -->
+                <div class="reveal stagger-item p-10 bg-white shadow-xl shadow-slate-200/50 rounded-sm">
+                    <div class="w-14 h-14 bg-slate-900 flex items-center justify-center mb-8 rotate-45 group">
+                        <i data-lucide="eye" class="w-6 h-6 text-[#c5a059] rotate-[-45deg]"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-900 mb-4">Our Vision</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        To be the definitive global standard for legal excellence, where innovative strategies meet
+                        timeless principles of justice.
+                    </p>
+                </div>
+
+                <!-- Mission -->
+                <div class="reveal stagger-item delay-100 p-10 bg-slate-900 shadow-2xl rounded-sm">
+                    <div class="w-14 h-14 bg-[#c5a059] flex items-center justify-center mb-8 rotate-45">
+                        <i data-lucide="target" class="w-6 h-6 text-slate-900 rotate-[-45deg]"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-4">Our Mission</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        To provide aggressive, meticulous, and ethical legal counsel that empowers our clients to
+                        overcome their most daunting challenges.
+                    </p>
+                </div>
+
+                <!-- Values -->
+                <div class="reveal stagger-item delay-200 p-10 bg-white shadow-xl shadow-slate-200/50 rounded-sm">
+                    <div class="w-14 h-14 bg-slate-900 flex items-center justify-center mb-8 rotate-45">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-[#c5a059] rotate-[-45deg]"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-900 mb-4">Core Values</h3>
+                    <ul class="text-slate-600 text-xs font-bold tracking-[0.2em] space-y-4 uppercase">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#c5a059]"></span> Precision
+                        </li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#c5a059]"></span>
+                            Confidentiality</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#c5a059]"></span> Fearlessness
+                        </li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#c5a059]"></span> Empathy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-xl space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="h-[1px] w-8 bg-[#c5a059]"></div>
+                        <span class="text-[#c5a059] text-xs font-bold tracking-widest uppercase">Practice Areas</span>
+                    </div>
+                    <h2 class="text-5xl font-serif text-slate-900">Expertise That Wins.</h2>
+                </div>
+                <p class="text-slate-500 max-w-sm text-sm">Our multidisciplinary approach ensures every angle of your
+                    case is analyzed with surgical precision.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="reveal stagger-item service-card p-10 bg-white">
+                    <i data-lucide="briefcase" class="w-8 h-8 text-[#c5a059] mb-8"></i>
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Corporate Law</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Mergers, acquisitions, and comprehensive
+                        governance for global enterprises.</p>
+                    <a href="#"
+                        class="text-[#c5a059] text-[10px] font-black tracking-widest uppercase border-b border-[#c5a059] pb-1">View
+                        Details</a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal stagger-item delay-100 service-card p-10 bg-white">
+                    <i data-lucide="scale" class="w-8 h-8 text-[#c5a059] mb-8"></i>
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Civil Litigation</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Aggressive representation in high-value
+                        disputes and class action defense.</p>
+                    <a href="#"
+                        class="text-[#c5a059] text-[10px] font-black tracking-widest uppercase border-b border-[#c5a059] pb-1">View
+                        Details</a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal stagger-item delay-200 service-card p-10 bg-white">
+                    <i data-lucide="landmark" class="w-8 h-8 text-[#c5a059] mb-8"></i>
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">Estate Planning</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Strategic wealth preservation and complex
+                        trust management for private clients.</p>
+                    <a href="#"
+                        class="text-[#c5a059] text-[10px] font-black tracking-widest uppercase border-b border-[#c5a059] pb-1">View
+                        Details</a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="reveal stagger-item delay-300 service-card p-10 bg-white">
+                    <i data-lucide="gavel" class="w-8 h-8 text-[#c5a059] mb-8"></i>
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">White Collar Defense</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Discrete and formidable defense against
+                        regulatory probes and federal investigations.</p>
+                    <a href="#"
+                        class="text-[#c5a059] text-[10px] font-black tracking-widest uppercase border-b border-[#c5a059] pb-1">View
+                        Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Focus Areas -->
+    <section id="focus" class="py-32 bg-midnight text-white overflow-hidden relative">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-[#c5a059]/5 blur-[120px]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-2xl mb-20 space-y-6">
+                <span class="text-[#c5a059] text-xs font-bold tracking-[0.3em] uppercase">Strategic Evolution</span>
+                <h2 class="text-5xl md:text-6xl font-serif leading-tight">Navigating the <br><span
+                        class="italic text-[#c5a059]">Legal Frontier.</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="reveal space-y-12">
+                    <div class="group border-l-2 border-slate-800 pl-8 hover:border-[#c5a059] transition-colors">
+                        <span class="text-[#c5a059] text-[10px] font-black tracking-widest mb-2 block">01 / TECHNOLOGY
+                            DISRUPTION</span>
+                        <h4 class="text-xl font-bold mb-4">Digital Asset & Blockchain Policy</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Pioneering legal frameworks for the digital
+                            economy, including smart contract arbitration and cryptocurrency compliance.</p>
+                    </div>
+                    <div class="group border-l-2 border-slate-800 pl-8 hover:border-[#c5a059] transition-colors">
+                        <span class="text-[#c5a059] text-[10px] font-black tracking-widest mb-2 block">02 / ESG
+                            GOVERNANCE</span>
+                        <h4 class="text-xl font-bold mb-4">Sustainability Compliance</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Advising boards on Environmental, Social, and
+                            Governance mandates to ensure long-term resilience and regulatory harmony.</p>
+                    </div>
+                </div>
+                <div class="reveal delay-200 relative hidden md:block">
+                    <div
+                        class="aspect-video bg-slate-800 rounded-sm flex items-center justify-center border border-slate-700">
+                        <i data-lucide="play-circle" class="w-16 h-16 text-[#c5a059] opacity-50"></i>
+                        <span class="absolute bottom-6 left-6 text-[10px] font-bold tracking-widest text-gray-500">WATCH
+                            FIRM PHILOSOPHY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-24">
+                <div class="reveal space-y-12">
+                    <div class="space-y-6">
+                        <h2 class="text-5xl font-serif text-slate-900 leading-tight">Request an <br>Evaluative Session.
+                        </h2>
+                        <p class="text-slate-500">Confidentiality is our foundation. All inquiries are reviewed by our
+                            senior partners within 24 business hours.</p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-6">
+                            <div
+                                class="w-14 h-14 bg-slate-50 flex items-center justify-center rounded-full text-[#c5a059]">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 tracking-widest uppercase mb-1">Lexington Ave
+                                    Suite 400</p>
+                                <p class="text-slate-900 font-bold">New York City, NY 10017</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div
+                                class="w-14 h-14 bg-slate-50 flex items-center justify-center rounded-full text-[#c5a059]">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 tracking-widest uppercase mb-1">Direct
+                                    Counsel Line</p>
+                                <p class="text-slate-900 font-bold">+1 (212) 555-0198</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal delay-200">
+                    <div class="bg-white p-12 shadow-2xl rounded-sm border-t-4 border-[#c5a059]">
+                        <form id="legalContactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Full
+                                        Legal Name</label>
+                                    <input type="text" id="name" placeholder="Johnathan Doe"
+                                        class="w-full px-6 py-4 bg-slate-50 border border-transparent outline-none rounded-sm input-focus transition-all text-sm">
+                                </div>
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Direct
+                                        Email</label>
+                                    <input type="email" id="email" placeholder="j.doe@corporate.com"
+                                        class="w-full px-6 py-4 bg-slate-50 border border-transparent outline-none rounded-sm input-focus transition-all text-sm">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Nature of
+                                    Inquiry</label>
+                                <select id="subject"
+                                    class="w-full px-6 py-4 bg-slate-50 border border-transparent outline-none rounded-sm input-focus transition-all text-sm appearance-none">
+                                    <option value="">Select Practice Area</option>
+                                    <option value="corporate">Corporate & M&A</option>
+                                    <option value="litigation">Civil Litigation</option>
+                                    <option value="defense">White Collar Defense</option>
+                                    <option value="estate">Private Client & Estate</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Brief
+                                    Summary</label>
+                                <textarea id="message" rows="4" placeholder="Briefly describe the matter..."
+                                    class="w-full px-6 py-4 bg-slate-50 border border-transparent outline-none rounded-sm input-focus transition-all text-sm resize-none"></textarea>
+                            </div>
+                            <div class="flex items-center gap-3 py-2">
+                                <input type="checkbox" id="confidential" class="accent-[#c5a059]">
+                                <label for="confidential"
+                                    class="text-[10px] text-slate-400 font-bold uppercase tracking-tight">I understand
+                                    this contact does not establish an attorney-client relationship.</label>
+                            </div>
+                            <button type="submit"
+                                class="w-full btn-gold py-5 text-black font-black text-xs tracking-[0.2em] uppercase rounded-sm shadow-xl">
+                                INITIATE INQUIRY
+                            </button>
+                        </form>
+                        <div id="formSuccess"
+                            class="hidden mt-8 p-6 bg-slate-900 text-[#c5a059] rounded-sm text-center border-l-4 border-[#c5a059]">
+                            <p class="text-xs font-bold tracking-widest uppercase">Secure Transmission Received</p>
+                            <p class="text-[10px] text-slate-400 mt-2">A representative will reach out shortly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Animation Observer
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const staggers = entry.target.querySelectorAll('.stagger-item');
+                    staggers.forEach((item, index) => {
+                        setTimeout(() => item.classList.add('active'), index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form Validation & Logic
+        //const form = document.getElementById('legalContactForm');
+        const successMsg = document.getElementById('formSuccess');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const fields = [
+                document.getElementById('name'),
+                document.getElementById('email'),
+                document.getElementById('subject'),
+                document.getElementById('message')
+            ];
+
+            const checkbox = document.getElementById('confidential');
+            let isValid = true;
+
+            fields.forEach(field => {
+                if (!field.value || field.value === "") {
+                    field.classList.add('error-shake');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error-shake');
+                }
+            });
+
+            if (!checkbox.checked) {
+                checkbox.parentElement.classList.add('text-red-500');
+                isValid = false;
+            } else {
+                checkbox.parentElement.classList.remove('text-red-500');
+            }
+
+            if (isValid) {
+                const submitBtn = form.querySelector('button');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="animate-pulse">TRANSMITTING...</span>';
+
+                setTimeout(() => {
+                    form.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => {
+                        form.classList.add('hidden');
+                        successMsg.classList.remove('hidden');
+                    }, 400);
+                }, 2000);
+            }
+        });
+
+        // Cleanup animations on input
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('input', () => el.classList.remove('error-shake'));
+        });
+    </script>
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+    <script src="lang.js"></script>
+    <script src="all.js"></script>
+
+</body>
+
+</html>

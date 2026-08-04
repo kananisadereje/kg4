@@ -1,0 +1,774 @@
+<%- include('../partials/header') %>
+
+  <p><a href="/messages">&larr; Back to Messages</a></p>
+  <h1>
+    Chat with <%= otherUser.name %>
+      <span class="badge badge-<%= otherUser.role %>">
+        <%= otherUser.role %>
+      </span>
+  </h1>
+
+  <div class="card chat-thread-card">
+    <div class="chat-thread" id="chatThread">
+      <% if (thread.length===0) { %>
+        <p class="empty-state">No messages yet. Say hello 👋</p>
+        <% } %>
+          <% thread.forEach(m=> { %>
+            <div class="chat-bubble-row <%= m.sender_id === meId ? 'mine' : 'theirs' %>" id="msg-<%= m.id %>">
+              <div class="chat-bubble">
+                <% if (m.repliedMessage) { %>
+                  <div class="chat-reply-quote">
+                    <% let quoteText=m.repliedMessage.body; if (!quoteText)
+                      quoteText=m.repliedMessage.attachment_type==='voice' ? '🎤 Voice message' :
+                      (m.repliedMessage.attachment_type==='video' ? '🎥 Video' : '📷 Photo' ); if (quoteText &&
+                      quoteText.length> 60) quoteText = quoteText.slice(0, 60) + '…';
+                      %>
+                      <%= quoteText %>
+                  </div>
+                  <% } %>
+
+                    <div class="chat-bubble-content">
+                      <% if (m.attachment_type==='photo' ) { %>
+                        <img class="chat-attachment-photo" src="<%= m.attachment_path %>" alt="Photo message">
+                        <% } else if (m.attachment_type==='video' ) { %>
+                          <video controls class="chat-attachment-video" src="<%= m.attachment_path %>"></video>
+                          <% } else if (m.attachment_type==='voice' ) { %>
+                            <audio controls src="<%= m.attachment_path %>" class="chat-attachment-voice"></audio>
+                            <% } %>
+
+                              <% if (m.body) { %>
+                                <div class="chat-bubble-text">
+                                  <%= m.body %>
+                                </div>
+                                <% } %>
+                    </div>
+
+                    <div class="chat-bubble-time">
+                      <% if (m.is_edited) { %>
+                        <span class="chat-edited-label">edited</span>
+                        <% } %>
+                          <%= new Date(m.created_at).toLocaleString('en-US', { month: 'short' , day: 'numeric' ,
+                            hour: 'numeric' , minute: '2-digit' }) %>
+                    </div>
+
+                    <div class="chat-bubble-actions">
+                      <button type="button" class="chat-action-link" onclick="startReply(<%= m.id %>)">Reply</button>
+                      <button type="button" class="chat-action-link"
+                        onclick="copyMessageText(<%= m.id %>)">Copy</button>
+                      <button type="button" class="chat-action-link"
+                        onclick="openForwardModal(<%= m.id %>)">Forward</button>
+                      <button type="button" class="chat-action-link" onclick="shareMessage(<%= m.id %>)">Share</button>
+                      <% if (m.sender_id===meId || m.receiver_id===meId || currentUser.role==='admin' ) { %>
+                        <% if (m.sender_id===meId || currentUser.role==='admin' ) { %>
+                          <button type="button" class="chat-action-link" onclick="startEdit(<%= m.id %>)">Edit</button>
+                          <% } %>
+                            <form action="/messages/<%= otherUser.id %>/<%= m.id %>/delete" method="POST"
+                              class="chat-delete-form"
+                              onsubmit="return confirm('Delete this message? This cannot be undone.');">
+                              <button type="submit" class="chat-action-link chat-action-danger">Delete</button>
+                            </form>
+                            <% } %>
+                    </div>
+              </div>
+            </div>
+            <% }) %>
+    </div>
+
+    <div id="replyBanner" class="reply-banner" style="display:none;">
+      <span>Replying to: <strong id="replyBannerText"></strong></span>
+      <button type="button" onclick="cancelReply()" aria-label="Cancel reply">&times;</button>
+    </div>
+
+    <div id="editBanner" class="reply-banner"
+      style="display:none; background: #fef3c7; border-left: 4px solid #d97706;">
+      <span>Editing message: <strong id="editBannerText"></strong></span>
+      <button type="button" onclick="cancelEdit()" aria-label="Cancel edit">&times;</button>
+    </div>
+
+    <div id="attachmentPreview" class="attachment-preview" style="display:none;"></div>
+
+    <form action="/messages/<%= otherUser.id %>" method="POST" class="chat-send-form" enctype="multipart/form-data"
+      id="chatSendForm">
+      <input type="hidden" name="reply_to_id" id="replyToIdInput" value="">
+      <input type="hidden" name="attachment_kind" id="attachmentKindInput" value="">
+      <input type="hidden" name="remove_attachment" id="removeAttachmentInput" value="false">
+      <input type="file" name="attachment" id="attachmentInput" accept="image/*,audio/*,video/*" style="display:none;">
+
+      <div class="chat-input-actions">
+        <button type="button" class="chat-icon-btn" title="Attach photo"
+          onclick="document.getElementById('photoPicker').click()">📷</button>
+        <input type="file" id="photoPicker" accept="image/*" style="display:none;">
+
+        <button type="button" class="chat-icon-btn" title="Attach video"
+          onclick="document.getElementById('videoPicker').click()">🎥</button>
+        <input type="file" id="videoPicker" accept="video/*" style="display:none;">
+
+        <button type="button" class="chat-icon-btn" id="voiceBtn" title="Record voice message"
+          onclick="toggleVoiceRecording()">🎤</button>
+      </div>
+
+      <textarea name="body" id="chatBodyInput" rows="1" placeholder="Type a message…"></textarea>
+      <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
+    </form>
+    <p class="chat-hint" id="chatHint">Attach a photo/video, or tap the mic button to record a voice message (tap again
+      to stop).</p>
+    <p class="chat-hint" id="voiceStatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="forwardModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h2>Forward Message</h2>
+        <button type="button" class="modal-close-btn" onclick="closeForwardModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="forwardForm" action="" method="POST">
+          <label for="forwardTargetSelect">Select recipient:</label>
+          <select name="targetUserId" id="forwardTargetSelect" required>
+            <option value="" disabled selected>Choose a contact...</option>
+            <% contacts.forEach(c=> { %>
+              <option value="<%= c.id %>">
+                <%= c.name %> (<%= c.role %>)
+              </option>
+              <% }) %>
+          </select>
+          <div class="modal-actions"
+            style="margin-top: 16px; display: flex; gap: 10px; justify-content: flex-end; max-width: none; flex-direction: row;">
+            <button type="button" class="btn btn-secondary" onclick="closeForwardModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Forward</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .chat-thread-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-thread {
+      max-height: 55vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .chat-bubble-row {
+      display: flex;
+    }
+
+    .chat-bubble-row.mine {
+      justify-content: flex-end;
+    }
+
+    .chat-bubble-row.theirs {
+      justify-content: flex-start;
+    }
+
+    .chat-bubble {
+      max-width: 70%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      word-break: break-word;
+    }
+
+    .chat-bubble-row.mine .chat-bubble {
+      background: #2563eb;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble-row.theirs .chat-bubble {
+      background: #f1f3f5;
+      color: #1f2937;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-bubble-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chat-bubble-text {
+      white-space: pre-wrap;
+    }
+
+    .chat-bubble-time {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .chat-edited-label {
+      font-size: 0.65rem;
+      font-style: italic;
+      opacity: 0.7;
+      margin-right: 4px;
+    }
+
+    .chat-reply-quote {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      border-left: 3px solid currentColor;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .chat-attachment-photo {
+      max-height: 120px;
+      max-width: 160px;
+      border-radius: 8px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .chat-attachment-video {
+      max-height: 120px;
+      max-width: 160px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .chat-attachment-voice {
+      max-width: 240px;
+      display: block;
+    }
+
+    .chat-bubble-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chat-action-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    .chat-action-link:hover {
+      opacity: 1;
+    }
+
+    .chat-action-danger {
+      color: #fca5a5;
+    }
+
+    .chat-bubble-row.theirs .chat-action-danger {
+      color: #dc2626;
+    }
+
+    .chat-delete-form {
+      display: inline;
+    }
+
+    .reply-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #eef2ff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .reply-banner button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    .attachment-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .attachment-preview img,
+    .attachment-preview video {
+      max-height: 60px;
+      border-radius: 6px;
+    }
+
+    .attachment-preview button {
+      margin-left: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #dc2626;
+      font-size: 0.85rem;
+    }
+
+    /* FIX: Single line flex alignments */
+    .chat-send-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+      /* Center aligned for single line balance */
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 6px 12px;
+    }
+
+    .chat-input-actions {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .chat-send-form textarea {
+      flex: 1;
+      resize: none;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      outline: none;
+      line-height: 1.4;
+      height: 24px;
+      /* Keeps single line alignment */
+      max-height: 80px;
+    }
+
+    .chat-icon-btn {
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-icon-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .chat-icon-btn.recording {
+      background: #fee2e2;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .chat-hint {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 6px 16px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Modal styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal-content {
+      width: 90%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px;
+      animation: slideUp 0.2s ease-out;
+      margin-bottom: 0;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eef2f6;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #9ca3af;
+    }
+
+    .modal-close-btn:hover {
+      color: #111827;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <script>
+    const chatThread = document.getElementById('chatThread');
+    if (chatThread) chatThread.scrollTop = chatThread.scrollHeight;
+
+    let isEditing = false;
+    let originalFormAction = '';
+
+    async function startEdit(messageId) {
+      cancelReply();
+
+      try {
+        const response = await fetch(`/messages/action/validate/${messageId}`);
+        const data = await response.json();
+        if (!data.success) {
+          alert(data.error || 'Could not validate edit permission.');
+          return;
+        }
+
+        isEditing = true;
+        const form = document.getElementById('chatSendForm');
+        if (!originalFormAction) {
+          originalFormAction = form.action;
+        }
+        form.action = `/messages/<%= otherUser.id %>/${messageId}/edit`;
+
+        document.getElementById('chatBodyInput').value = data.body || '';
+        document.getElementById('chatBodyInput').focus();
+
+        let previewText = data.body || '';
+        if (!previewText) {
+          previewText = data.attachment_type === 'voice' ? '🎤 Voice message' : '📷 Photo';
+        }
+        if (previewText.length > 50) previewText = previewText.slice(0, 50) + '…';
+        document.getElementById('editBannerText').textContent = previewText;
+        document.getElementById('editBanner').style.display = 'flex';
+        document.getElementById('chatSendBtn').textContent = 'Save';
+
+        if (data.attachment_path) {
+          document.getElementById('removeAttachmentInput').value = 'false';
+          showAttachmentPreview(data.attachment_type, data.attachment_path, data.attachment_type === 'voice' ? 'Voice attachment' : 'Photo attachment');
+
+          const removeBtn = attachmentPreview.querySelector('button');
+          if (removeBtn) {
+            removeBtn.onclick = function () {
+              document.getElementById('removeAttachmentInput').value = 'true';
+              attachmentInput.value = '';
+              photoPicker.value = '';
+              attachmentKindInput.value = '';
+              attachmentPreview.style.display = 'none';
+              attachmentPreview.innerHTML = '';
+            };
+          }
+        } else {
+          clearAttachment();
+        }
+      } catch (err) {
+        alert('Could not validate edit permission.');
+      }
+    }
+
+    function cancelEdit() {
+      isEditing = false;
+      const form = document.getElementById('chatSendForm');
+      if (originalFormAction) {
+        form.action = originalFormAction;
+      }
+      document.getElementById('chatBodyInput').value = '';
+      document.getElementById('editBanner').style.display = 'none';
+      document.getElementById('chatSendBtn').textContent = 'Send';
+      document.getElementById('removeAttachmentInput').value = 'false';
+      clearAttachment();
+    }
+
+    function startReply(messageId) {
+      cancelEdit();
+
+      const bubbleRow = document.getElementById('msg-' + messageId);
+      if (!bubbleRow) return;
+      const textEl = bubbleRow.querySelector('.chat-bubble-text');
+      const photoEl = bubbleRow.querySelector('.chat-attachment-photo');
+      const voiceEl = bubbleRow.querySelector('.chat-attachment-voice');
+      let preview = textEl ? textEl.textContent : (photoEl ? '📷 Photo' : (voiceEl ? '🎤 Voice message' : ''));
+      if (preview.length > 60) preview = preview.slice(0, 60) + '…';
+
+      document.getElementById('replyToIdInput').value = messageId;
+      document.getElementById('replyBannerText').textContent = preview;
+      document.getElementById('replyBanner').style.display = 'flex';
+      document.getElementById('chatBodyInput').focus();
+    }
+
+    function cancelReply() {
+      document.getElementById('replyToIdInput').value = '';
+      document.getElementById('replyBanner').style.display = 'none';
+    }
+
+    async function copyMessageText(messageId) {
+      try {
+        const response = await fetch(`/messages/action/validate/${messageId}`);
+        const data = await response.json();
+        if (!data.success) {
+          alert(data.error || 'Could not validate copy permission.');
+          return;
+        }
+        if (!data.body) {
+          alert('This message has no text to copy.');
+          return;
+        }
+        navigator.clipboard.writeText(data.body).then(() => {
+          alert('Message text copied to clipboard!');
+        }).catch(err => {
+          console.error('Could not copy text: ', err);
+        });
+      } catch (err) {
+        alert('Could not validate copy permission.');
+      }
+    }
+
+    function openForwardModal(messageId) {
+      const form = document.getElementById('forwardForm');
+      form.action = `/messages/forward/${messageId}`;
+      document.getElementById('forwardModal').style.display = 'flex';
+    }
+
+    function closeForwardModal() {
+      document.getElementById('forwardModal').style.display = 'none';
+    }
+
+    async function shareMessage(messageId) {
+      try {
+        const response = await fetch(`/messages/action/validate/${messageId}`);
+        const data = await response.json();
+        if (!data.success) {
+          alert(data.error || 'Could not validate share permission.');
+          return;
+        }
+        let shareText = data.body || '';
+        if (data.attachment_path) {
+          const fullUrl = window.location.origin + data.attachment_path;
+          shareText = shareText ? `${shareText}\nAttachment: ${fullUrl}` : fullUrl;
+        }
+        if (navigator.share) {
+          navigator.share({ text: shareText }).catch(() => { });
+        } else {
+          navigator.clipboard.writeText(shareText).then(() => {
+            alert('Message copied to clipboard!');
+          }).catch(() => {
+            prompt('Copy this message:', shareText);
+          });
+        }
+      } catch (err) {
+        alert('Could not validate share permission.');
+      }
+    }
+
+    const photoPicker = document.getElementById('photoPicker');
+    const attachmentInput = document.getElementById('attachmentInput');
+    const attachmentKindInput = document.getElementById('attachmentKindInput');
+    const attachmentPreview = document.getElementById('attachmentPreview');
+
+    photoPicker.addEventListener('change', () => {
+      if (!photoPicker.files.length) return;
+      const file = photoPicker.files[0];
+      if (!file.type.startsWith('image/')) {
+        alert('Please choose an image file.');
+        photoPicker.value = '';
+        return;
+      }
+      attachmentInput.files = photoPicker.files;
+      attachmentKindInput.value = 'photo';
+      if (isEditing) {
+        document.getElementById('removeAttachmentInput').value = 'false';
+      }
+      showAttachmentPreview('photo', URL.createObjectURL(file), file.name);
+    });
+
+    function showAttachmentPreview(kind, url, label) {
+      attachmentPreview.innerHTML = '';
+      if (kind === 'photo') {
+        const img = document.createElement('img');
+        img.src = url;
+        attachmentPreview.appendChild(img);
+      } else {
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.src = url;
+        attachmentPreview.appendChild(audio);
+      }
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = label;
+      attachmentPreview.appendChild(labelSpan);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.textContent = 'Remove';
+      removeBtn.onclick = clearAttachment;
+      attachmentPreview.appendChild(removeBtn);
+
+      attachmentPreview.style.display = 'flex';
+    }
+
+    function clearAttachment() {
+      attachmentInput.value = '';
+      photoPicker.value = '';
+      attachmentKindInput.value = '';
+      if (isEditing) {
+        document.getElementById('removeAttachmentInput').value = 'true';
+      }
+      attachmentPreview.style.display = 'none';
+      attachmentPreview.innerHTML = '';
+    }
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    const voiceBtn = document.getElementById('voiceBtn');
+    const voiceStatus = document.getElementById('voiceStatus');
+
+    function setVoiceStatus(message, isError = false) {
+      if (!voiceStatus) return;
+      voiceStatus.textContent = message || '';
+      voiceStatus.style.color = isError ? '#dc2626' : '#6b7280';
+    }
+
+    async function toggleVoiceRecording() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setVoiceStatus('Voice recording is not supported in this browser. You can still send a text message.', true);
+        return;
+      }
+
+      if (typeof window.MediaRecorder === 'undefined') {
+        setVoiceStatus('Voice recording is not available in this browser. You can still send a text message.', true);
+        return;
+      }
+
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        setVoiceStatus('Microphone access needs a secure connection (HTTPS or localhost). You can still send a text message.', true);
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          voiceBtn.classList.remove('recording');
+          if (recordedChunks.length === 0) {
+            setVoiceStatus('No audio was captured. You can still send a text message.', true);
+            return;
+          }
+          const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+          const file = new File([blob], 'voice-message.webm', { type: 'audio/webm' });
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          attachmentInput.files = dt.files;
+          attachmentKindInput.value = 'voice';
+          if (isEditing) {
+            document.getElementById('removeAttachmentInput').value = 'false';
+          }
+          showAttachmentPreview('voice', URL.createObjectURL(blob), 'Voice message');
+          setVoiceStatus('Voice message ready. Add any text you want and send it.');
+        };
+        mediaRecorder.start();
+        voiceBtn.classList.add('recording');
+        setVoiceStatus('Recording… tap the mic again to stop.');
+      } catch (err) {
+        voiceBtn.classList.remove('recording');
+        const message = err && err.name === 'NotAllowedError'
+          ? 'Microphone access was blocked. Please allow microphone permission in your browser and try again. You can still send a text message.'
+          : 'Voice recording could not start. Please check your microphone and browser permissions, or send a text message instead.';
+        setVoiceStatus(message, true);
+      }
+    }
+
+    document.getElementById('chatSendForm').addEventListener('submit', (e) => {
+      const body = document.getElementById('chatBodyInput').value.trim();
+      const hasAttachment = (attachmentInput.files && attachmentInput.files.length > 0) ||
+        (isEditing && document.getElementById('removeAttachmentInput').value === 'false');
+      if (!body && !hasAttachment) {
+        e.preventDefault();
+        alert('Write a message or attach a photo/voice recording first.');
+      }
+    });
+  </script>
+
+  <%- include('../partials/footer') %>

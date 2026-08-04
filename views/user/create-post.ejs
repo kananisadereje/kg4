@@ -1,0 +1,150 @@
+<%- include('../partials/header') %>
+
+<div class="composer">
+  <div class="composer-header">
+    <h1>Create post</h1>
+    <a href="/user/dashboard" class="composer-close" title="Close">&times;</a>
+  </div>
+
+  <div class="composer-body">
+    <div id="composerAlert" class="composer-alert" style="display:none;"></div>
+
+    <form action="/user/posts/new" method="POST" enctype="multipart/form-data" id="composerForm">
+      <div class="composer-user">
+        <div class="composer-avatar"><%= currentUser.name.charAt(0).toUpperCase() %></div>
+        <div>
+          <div class="composer-user-name"><%= currentUser.name %></div>
+          <div class="composer-target">Posts here need admin approval before appearing on the Home page</div>
+        </div>
+      </div>
+
+      <input type="hidden" name="title" value="">
+
+      <textarea
+        class="composer-textarea"
+        name="content"
+        id="content"
+        placeholder="What's on your mind, <%= currentUser.name %>?"
+      ></textarea>
+
+      <div id="previewGrid" class="media-grid" style="display:none;"></div>
+
+      <label class="add-to-post" for="media">
+        <span class="label">Add to your post (photos or videos)</span>
+        <span class="media-icon">🖼️</span>
+        <input type="file" id="media" name="media" accept="image/*,video/*" multiple>
+      </label>
+      <p style="font-size:0.78rem; color:#9ca3af; margin-top:4px;">Up to <%= maxFiles %> files per post.</p>
+
+      <div class="composer-submit-row">
+        <button type="button" id="postBtn" disabled>Post</button>
+      </div>
+    </form>
+    <p class="composer-note">Attach one or many photos/videos, or just write text — whichever you add decides the post type automatically. Posting keeps you right here.</p>
+  </div>
+</div>
+
+<style>
+  .composer-alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
+  .composer-alert.success { background: #dcfce7; color: #166534; }
+  .composer-alert.error { background: #fee2e2; color: #b91c1c; }
+  .composer-alert a { font-weight: 600; text-decoration: underline; color: inherit; }
+</style>
+
+<script>
+  const composerForm = document.getElementById('composerForm');
+  const contentBox = document.getElementById('content');
+  const mediaInput = document.getElementById('media');
+  const postBtn = document.getElementById('postBtn');
+  const previewGrid = document.getElementById('previewGrid');
+  const composerAlert = document.getElementById('composerAlert');
+
+  function refreshButtonState() {
+    const hasText = contentBox.value.trim().length > 0;
+    const hasFiles = mediaInput.files && mediaInput.files.length > 0;
+    postBtn.disabled = !(hasText || hasFiles);
+  }
+
+  contentBox.addEventListener('input', refreshButtonState);
+
+  mediaInput.addEventListener('change', () => {
+    previewGrid.innerHTML = '';
+    const files = Array.from(mediaInput.files || []);
+    if (files.length === 0) {
+      previewGrid.style.display = 'none';
+      refreshButtonState();
+      return;
+    }
+    previewGrid.classList.toggle('single', files.length === 1);
+    files.forEach((file) => {
+      const url = URL.createObjectURL(file);
+      let el;
+      if (file.type.startsWith('video/')) {
+        el = document.createElement('video');
+        el.controls = true;
+      } else {
+        el = document.createElement('img');
+      }
+      el.src = url;
+      previewGrid.appendChild(el);
+    });
+    previewGrid.style.display = 'grid';
+    refreshButtonState();
+  });
+
+  function showAlert(kind, html) {
+    composerAlert.className = 'composer-alert ' + kind;
+    composerAlert.innerHTML = html;
+    composerAlert.style.display = 'block';
+    composerAlert.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetComposer() {
+    composerForm.reset();
+    previewGrid.innerHTML = '';
+    previewGrid.style.display = 'none';
+    refreshButtonState();
+  }
+
+  // Post button: submits via AJAX so it stays on this page instead of
+  // navigating away. Validates there's text or media before sending,
+  // shows a loading state, and reports success/failure inline.
+  postBtn.addEventListener('click', async () => {
+    const hasText = contentBox.value.trim().length > 0;
+    const hasFiles = mediaInput.files && mediaInput.files.length > 0;
+    if (!hasText && !hasFiles) {
+      showAlert('error', 'Write something or attach at least one photo/video before posting.');
+      return;
+    }
+
+    const originalLabel = postBtn.textContent;
+    postBtn.disabled = true;
+    postBtn.textContent = 'Posting…';
+
+    try {
+      const formData = new FormData(composerForm);
+      const res = await fetch(composerForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' },
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        showAlert('success', data.message + (data.redirect ? ` <a href="${data.redirect}">View it now</a>` : ''));
+        resetComposer();
+      } else {
+        showAlert('error', data.message || 'Could not submit post.');
+      }
+    } catch (err) {
+      showAlert('error', 'Network error — please check your connection and try again.');
+    } finally {
+      postBtn.textContent = originalLabel;
+      refreshButtonState();
+    }
+  });
+
+  refreshButtonState();
+</script>
+
+<%- include('../partials/footer') %>

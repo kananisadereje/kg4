@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Gefersa Guje Sub-city</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all.css">
+    <!-- Load Font Awesome (v6) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR26rZg8rA/LP8B3mD8i70529dWb+6R6pQY958E4P9M5eW4W1pC/w4F1yQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="new.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981', // Emerald/Green theme matching Addis Ababa flag elements
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .active-nav {
+            color: #10b981;
+            font-weight: 600;
+            border-left-color: #10b981;
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        .dark .active-nav {
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        /* Custom scrollbar for beautiful appearance */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .policy-card {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+
+            aside {
+                display: none !important;
+            }
+
+            main {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+        <!--<div class="header-top container mx-auto max-w-9xl flex items-center justify-between p-4 flex justify-between items-center">
+           <img src="os.jpg" alt="Oromia Admin State Logo" class=" h-14 w-14 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-emerald-700 text-center flex-grow mx-2 h-10 w-10">Oromia Administration State</p>
+          <div id="datetime" class="text-xs sm:text-sm text-gray-500">
+            <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span id="year"></span>,
+            <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span> <span id="period"></span>
+          </div>
+          <select name="language" id="language-selector" onchange="translatePage()" class="p-1 border border-gray-300 rounded-md text-sm">
+            <option value="en">English</option>
+            <option value="om">Afaan Oromo</option>
+            <option value="am">Amharic</option>
+            </select>
+      </div>-->
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero / Title Area -->
+    <section
+        class="relative overflow-hidden bg-white dark:bg-slate-900 py-12 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <!-- Floating Ambient Background Blobs -->
+        <div
+            class="absolute top-1/2 left-1/4 w-72 h-72 bg-emerald-300/10 rounded-full blur-3xl -translate-y-1/2 animate-pulse-slow">
+        </div>
+        <div
+            class="absolute bottom-0 right-1/4 w-80 h-80 bg-teal-300/10 rounded-full blur-3xl translate-y-1/3 animate-pulse-slow">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl animate-fade-in-up">
+                <!-- Animated Tagline -->
+
+                <h1
+                    class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-none mb-3">
+                    Privacy Policy
+                </h1>
+
+                <p class="text-slate-500 dark:text-slate-400 text-lg sm:text-xl font-medium mb-6">
+                    Our policies, procedures, and commitments to protecting your personal data on our official website.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Sections -->
+    <main class="lg:col-span-3 space-y-12">
+
+        <!-- Section 1: Introduction -->
+        <section id="intro" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Introduction</h2>
+                </div>
+                <div
+                    class="prose prose-slate dark:prose-invert max-w-none space-y-4 text-slate-600 dark:text-slate-300">
+                    <p class="leading-relaxed">
+                        This Privacy Policy describes Our policies and procedures on the collection, use and disclosure
+                        of Your information when You use the Service and tells You about Your privacy rights and how the
+                        law protects You.
+                    </p>
+                    <p class="leading-relaxed">
+                        We use Your Personal data to provide and improve the Service. By using the Service, You agree to
+                        the collection and use of information in accordance with this Privacy Policy.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Definitions -->
+        <section id="definitions" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="p-2 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-lg">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Interpretation and
+                        Definitions</h2>
+                </div>
+
+                <div class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 mb-6">
+                    <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">Interpretation</h3>
+                    <p class="leading-relaxed">
+                        The words of which the initial letter is capitalized have meanings defined under the following
+                        conditions. The following definitions shall have the same meaning regardless of whether they
+                        appear in singular or in plural.
+                    </p>
+                </div>
+
+                <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">Definitions</h3>
+                <!-- Searchable Definition Grid with Interactive Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="definitionsGrid">
+                    <!-- Card: Account -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Account</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Means a unique account created for You to access our Service or parts of our Service.
+                        </p>
+                    </div>
+                    <!-- Card: Affiliate -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Affiliate</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Means an entity that controls, is controlled by or is under common control with a party,
+                            where "control" means ownership of 50% or more of the shares, equity interest or other
+                            securities.
+                        </p>
+                    </div>
+                    <!-- Card: Company -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Company</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Refers to the Mayor's Office, Addis Ababa, Ethiopia (referred to as either "the Company",
+                            "We", "Us" or "Our").
+                        </p>
+                    </div>
+                    <!-- Card: Cookies -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Cookies</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Small files placed on Your computer or mobile device by a website, containing details of
+                            Your browsing history.
+                        </p>
+                    </div>
+                    <!-- Card: Country -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Country</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Refers to: Ethiopia.
+                        </p>
+                    </div>
+                    <!-- Card: Device -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Device</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Any hardware capable of accessing the Service such as a computer, cellphone, or tablet.
+                        </p>
+                    </div>
+                    <!-- Card: Personal Data -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Personal Data</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Any information that relates to an identified or identifiable individual.
+                        </p>
+                    </div>
+                    <!-- Card: Service -->
+                    <div
+                        class="definition-card bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300">
+                        <strong class="text-slate-900 dark:text-white block mb-1">Service</strong>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Refers to the Website.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Types of Data Collected -->
+        <section id="types-of-data" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="p-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Types of Data Collected
+                    </h2>
+                </div>
+
+                <!-- Sub-category: Personal Data -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-3 flex items-center">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full mr-2"></span>
+                        Personal Data
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                        While using Our Service, We may ask You to provide Us with certain personally identifiable
+                        information that can be used to contact or identify You.
+                    </p>
+
+                    <!-- Premium Checklist Layout -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div
+                            class="flex items-center space-x-3 p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                            <span class="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg"><i
+                                    data-lucide="mail" class="w-4 h-4"></i></span>
+                            <span class="text-sm font-semibold">Email address</span>
+                        </div>
+                        <div
+                            class="flex items-center space-x-3 p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                            <span class="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg"><i
+                                    data-lucide="user" class="w-4 h-4"></i></span>
+                            <span class="text-sm font-semibold">First and last name</span>
+                        </div>
+                        <div
+                            class="flex items-center space-x-3 p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                            <span class="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg"><i
+                                    data-lucide="phone" class="w-4 h-4"></i></span>
+                            <span class="text-sm font-semibold">Phone number</span>
+                        </div>
+                        <div
+                            class="flex items-center space-x-3 p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                            <span class="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg"><i
+                                    data-lucide="bar-chart-2" class="w-4 h-4"></i></span>
+                            <span class="text-sm font-semibold">Usage Data</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-category: Usage Data -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-3 flex items-center">
+                        <span class="w-1.5 h-6 bg-indigo-500 rounded-full mr-2"></span>
+                        Usage Data Details
+                    </h3>
+                    <div class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        <p>Usage Data is collected automatically when using the Service.</p>
+                        <p>This may include information such as Your Device's IP address, browser type, browser version,
+                            pages visited, date/time of visits, and unique device identifiers.</p>
+                        <div class="p-4 bg-amber-50 dark:bg-amber-950/20 border-l-4 border-amber-500 rounded-r-xl">
+                            <div class="flex">
+                                <i data-lucide="tablet"
+                                    class="w-5 h-5 text-amber-600 dark:text-amber-400 mr-2 flex-shrink-0"></i>
+                                <p class="text-xs text-amber-800 dark:text-amber-300">
+                                    <strong>Mobile Device Note:</strong> When accessing our service through a mobile
+                                    device, we may collect specific hardware IDs, OS information, and mobile browser
+                                    details automatically.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Tracking & Cookies -->
+        <section id="tracking-tech" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="p-2 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg">
+                        <i data-lucide="cookie" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Tracking Technologies and
+                        Cookies</h2>
+                </div>
+
+                <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                    <p>We use Cookies and similar tracking technologies (beacons, tags, and scripts) to monitor activity
+                        on our Service and store essential operational variables to improve the user experience.</p>
+                </div>
+
+                <!-- Technical breakdown cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Necessary Cookies -->
+                    <div
+                        class="bg-slate-50 dark:bg-slate-950 p-5 rounded-xl border border-slate-100 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-emerald-500 tracking-wider">Necessary</span>
+                            <span
+                                class="px-2 py-0.5 text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-md">Session</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Essential Cookies</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Essential for authenticating users, managing sessions, and preventing fraudulent
+                            transactions.
+                        </p>
+                    </div>
+
+                    <!-- Acceptance Cookies -->
+                    <div
+                        class="bg-slate-50 dark:bg-slate-950 p-5 rounded-xl border border-slate-100 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-blue-500 tracking-wider">Preferences</span>
+                            <span
+                                class="px-2 py-0.5 text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-md">Persistent</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Notice Acceptance</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Remembers if You have agreed to cookies or custom cookie settings so that you don't see
+                            warnings repeatedly.
+                        </p>
+                    </div>
+
+                    <!-- Functionality Cookies -->
+                    <div
+                        class="bg-slate-50 dark:bg-slate-950 p-5 rounded-xl border border-slate-100 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-purple-500 tracking-wider">Functional</span>
+                            <span
+                                class="px-2 py-0.5 text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-md">Persistent</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Functionality Preferences</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Retains personalized choices such as login details, preferred language, or regional
+                            settings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Use of Your Personal Data -->
+        <section id="data-usage" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="p-2 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Use of Your Personal Data
+                    </h2>
+                </div>
+
+                <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                    The Company utilizes the captured personal information to establish premium operational service
+                    parameters, process registrations, and protect public interfaces.
+                </p>
+
+                <!-- Interactive Accordion for usages -->
+                <div class="space-y-3">
+                    <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+                            <span class="font-semibold text-sm text-slate-800 dark:text-slate-200 flex items-center"><i
+                                    data-lucide="cpu" class="w-4 h-4 mr-2 text-emerald-500"></i> Service
+                                Maintenance</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                        </button>
+                        <div
+                            class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white dark:bg-slate-900">
+                            <p class="p-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                We monitor usage stats to optimize server bandwidth, fix page bugs, and upgrade the
+                                interface experience.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+                            <span class="font-semibold text-sm text-slate-800 dark:text-slate-200 flex items-center"><i
+                                    data-lucide="user-check" class="w-4 h-4 mr-2 text-emerald-500"></i> Account
+                                Management</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                        </button>
+                        <div
+                            class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white dark:bg-slate-900">
+                            <p class="p-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                Processes and securely authenticates user actions, profile management, and customized
+                                user views.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+                            <span class="font-semibold text-sm text-slate-800 dark:text-slate-200 flex items-center"><i
+                                    data-lucide="shield-alert" class="w-4 h-4 mr-2 text-emerald-500"></i> Security
+                                Updates & Contacts</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                        </button>
+                        <div
+                            class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white dark:bg-slate-900">
+                            <p class="p-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                Allows us to reach you via emails, SMS, or app notifications for functional security
+                                notifications.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Retention & Transfer of Your Personal Data -->
+        <section id="data-retention" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="p-2 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-lg">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Retention and Transfer</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-base flex items-center">
+                            <i data-lucide="timer" class="w-4.5 h-4.5 mr-2 text-blue-500"></i> Retention Limit
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            We retain Your Personal Data only for as long as is necessary for the purposes set out in
+                            this Privacy Policy. This is done to comply with regulatory conditions, dispute resolutions,
+                            and contract guarantees.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-base flex items-center">
+                            <i data-lucide="globe-2" class="w-4.5 h-4.5 mr-2 text-blue-500"></i> Cross-Border Transfer
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Your information, including Personal Data, is processed at the operating offices and data
+                            center nodes of the Company. Submission of files represents consent to localized or legal
+                            safe-harbor digital transfers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Delete Your Personal Data -->
+        <section id="data-deletion" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-2 bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Delete Your Personal Data
+                    </h2>
+                </div>
+                <div
+                    class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 space-y-4">
+                    <p class="leading-relaxed">
+                        You have the absolute right to delete or request that We assist in deleting the Personal Data
+                        that We have collected about You.
+                    </p>
+                    <p class="leading-relaxed">
+                        Our Service may give You the ability to delete certain information about You from within the
+                        Service profile pages. You may update, amend, or delete Your info at any time.
+                    </p>
+
+                    <div class="p-4 bg-red-500/5 dark:bg-red-950/20 rounded-xl border border-red-500/10 text-xs">
+                        <strong class="text-red-600 dark:text-red-400 block mb-1">Legal Hold Notification:</strong>
+                        Please note that We may need to retain certain system variables when we are subjected to a legal
+                        obligation or a validated lawful basis to do so.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Disclosure of Your Personal Data -->
+        <section id="data-disclosure" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-lg">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Disclosure of Your Personal
+                        Data</h2>
+                </div>
+
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Case 1 -->
+                    <div
+                        class="bg-slate-50 dark:bg-slate-950 p-5 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-2">Business Transactions</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            If involved in an asset sale, merger, or restructuring, details may be transferred under
+                            notifications.
+                        </p>
+                    </div>
+                    <!-- Case 2 -->
+                    <div
+                        class="bg-slate-50 dark:bg-slate-950 p-5 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-2">Law Enforcement</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Required disclosures are strictly made under active court warrants or valid public authority
+                            directives.
+                        </p>
+                    </div>
+                    <!-- Case 3 -->
+                    <div
+                        class="bg-slate-50 dark:bg-slate-950 p-5 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-2">Legal Liabilities</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Disclosed to protect city rights, investigate wrongdoing, prevent physical harm, or protect
+                            public systems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Children's Privacy -->
+        <section id="children-privacy" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-2 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-lg">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Children's Privacy</h2>
+                </div>
+                <div
+                    class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 space-y-4">
+                    <p class="leading-relaxed">
+                        Our Service does not address anyone under the age of 13. We do not knowingly collect personally
+                        identifiable information from anyone under the age of 13.
+                    </p>
+                    <p class="leading-relaxed">
+                        If You are a parent or guardian and You are aware that Your child has provided Us with Personal
+                        Data, please contact Us. If We become aware of unauthorized underage entries, we take prompt
+                        removal steps.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Policy Updates -->
+        <section id="policy-changes" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div
+                class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-2 bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-lg">
+                        <i data-lucide="history" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Changes to this Privacy
+                        Policy</h2>
+                </div>
+                <div
+                    class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 space-y-4">
+                    <p class="leading-relaxed">
+                        We may update Our Privacy Policy from time to time. We will notify You of any changes by posting
+                        the new Privacy Policy on this page and updating the "Last updated" date.
+                    </p>
+                    <p class="leading-relaxed">
+                        You are advised to review this Privacy Policy periodically for any changes. Changes are
+                        effective immediately once they are posted.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Contact Us -->
+        <section id="contact" class="scroll-mt-24 policy-section transition-transform duration-300">
+            <div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold">Contact & Support</h2>
+                </div>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    If you have any questions or concern regarding this Privacy Policy, your legal user entitlements, or
+                    information safety, feel free to contact our administrative desk:
+                </p>
+
+                <!-- Contact List Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="mailto:Info@guje.gov.et"
+                        class="group flex items-start space-x-3 p-4 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 transition-all">
+                        <span
+                            class="p-2 bg-emerald-500/20 text-emerald-300 rounded-lg group-hover:scale-110 transition-transform"><i
+                                data-lucide="mail" class="w-5 h-5"></i></span>
+                        <div>
+                            <span class="block text-xs text-emerald-400 font-semibold tracking-wider uppercase">Email
+                                Us</span>
+                            <span class="text-sm font-medium text-white break-all">Info@guje.gov.et</span>
+                        </div>
+                    </a>
+
+                    <a href="https://guje.gov.et/contactus" target="_blank"
+                        class="group flex items-start space-x-3 p-4 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 transition-all">
+                        <span
+                            class="p-2 bg-emerald-500/20 text-emerald-300 rounded-lg group-hover:scale-110 transition-transform"><i
+                                data-lucide="link" class="w-5 h-5"></i></span>
+                        <div>
+                            <span class="block text-xs text-emerald-400 font-semibold tracking-wider uppercase">Contact
+                                Portal</span>
+                            <span class="text-sm font-medium text-white break-all">guje.gov.et/contactus</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+    <script src="lang.js"></script>
+    <script src="all.js"></script>
+    <!-- Interactive Javascript for Functionality, Tracking & Animations -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // -------------------------------------------------------------
+        // Reading Time Calculation
+        // -------------------------------------------------------------
+        function estimateReadingTime() {
+            const text = document.querySelector('main').innerText;
+            const wpm = 200; // Words per minute
+            const words = text.trim().split(/\s+/).length;
+            const time = Math.ceil(words / wpm);
+            document.getElementById('readingTime').innerText = `${time} min`;
+        }
+        estimateReadingTime();
+
+        // -------------------------------------------------------------
+        // Theme Toggle (Dark / Light Mode)
+        // -------------------------------------------------------------
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        // Check user preferences or default dark
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        // -------------------------------------------------------------
+        // Scroll Progress Bar
+        // -------------------------------------------------------------
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // -------------------------------------------------------------
+        // Accordion Management for Personal Data Usage
+        // -------------------------------------------------------------
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('[data-lucide="chevron-down"]');
+
+                // Toggle active state
+                if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                    content.style.maxHeight = '0px';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Open the first accordion item by default
+        if (accordionHeaders.length > 0) {
+            accordionHeaders[0].click();
+        }
+
+        // -------------------------------------------------------------
+        // Search & Filter System inside Privacy Policy
+        // -------------------------------------------------------------
+        const searchInput = document.getElementById('policySearch');
+        const clearBtn = document.getElementById('clearSearch');
+        const definitionCards = document.querySelectorAll('.definition-card');
+        const policySections = document.querySelectorAll('.policy-section');
+        const searchFeedback = document.getElementById('searchFeedback');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+                resetSearch();
+                return;
+            }
+
+            let foundInDefinitions = 0;
+            let sectionsMatched = 0;
+
+            // Search inside Definitions Cards
+            definitionCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                    card.classList.add('ring-2', 'ring-emerald-500/40');
+                    foundInDefinitions++;
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('ring-2', 'ring-emerald-500/40');
+                }
+            });
+
+            // Highlight policy sections where word exists
+            policySections.forEach(section => {
+                const text = section.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    section.classList.remove('opacity-40');
+                    sectionsMatched++;
+                } else {
+                    section.classList.add('opacity-40');
+                }
+            });
+
+            // Display Feedback
+            searchFeedback.classList.remove('hidden');
+            searchFeedback.innerHTML = `Found ${foundInDefinitions} definitions and matching content in ${sectionsMatched} sections.`;
+        });
+
+        function resetSearch() {
+            searchInput.value = '';
+            clearBtn.classList.add('hidden');
+            searchFeedback.classList.add('hidden');
+
+            definitionCards.forEach(card => {
+                card.style.display = 'block';
+                card.classList.remove('ring-2', 'ring-emerald-500/40');
+            });
+
+            policySections.forEach(section => {
+                section.classList.remove('opacity-40');
+            });
+        }
+
+        clearBtn.addEventListener('click', resetSearch);
+
+        // -------------------------------------------------------------
+        // Active Scroll Table of Contents Tracker (Observer)
+        // -------------------------------------------------------------
+        const navLinks = document.querySelectorAll('#sidebarNav a');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60% 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+
+                    // Remove all active states
+                    navLinks.forEach(link => {
+                        link.classList.remove('active-nav');
+                    });
+
+                    // Add active state to corresponding link
+                    const activeLink = document.querySelector(`#sidebarNav a[href="#${id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active-nav');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        policySections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // -------------------------------------------------------------
+        // On Scroll Element Entrance Animations (IntersectionObserver)
+        // -------------------------------------------------------------
+        const animObserverOptions = {
+            root: null,
+            rootMargin: '0px 0px -50px 0px',
+            threshold: 0.05
+        };
+
+        const animObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target); // Trigger only once
+                }
+            });
+        }, animObserverOptions);
+
+        policySections.forEach(section => {
+            // Setup hidden states initially
+            section.classList.add('opacity-0');
+            animObserver.observe(section);
+        });
+
+    </script>
+</body>
+
+</html>

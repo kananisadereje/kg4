@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="card" style="max-width:480px;">
+  <h1>Edit User</h1>
+  <form action="/admin/users/<%= targetUser.id %>/edit" method="POST">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= targetUser.name %>" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="<%= targetUser.email %>" required>
+
+    <label for="role">Role</label>
+    <select id="role" name="role">
+      <option value="user" <%= targetUser.role === 'user' ? 'selected' : '' %>>User</option>
+      <option value="admin" <%= targetUser.role === 'admin' ? 'selected' : '' %>>Admin</option>
+    </select>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="active" <%= targetUser.status === 'active' ? 'selected' : '' %>>Active</option>
+      <option value="blocked" <%= targetUser.status === 'blocked' ? 'selected' : '' %>>Blocked</option>
+    </select>
+
+    <label for="password">Reset Password (leave blank to keep current)</label>
+    <input type="password" id="password" name="password" minlength="6" placeholder="New password (optional)">
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

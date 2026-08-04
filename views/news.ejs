@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Sh.jpg">
+    <title>News</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome (v6) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR26rZg8rA/LP8B3mD8i70529dWb+6R6pQY958E4P9M5eW4W1pC/w4F1yQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="new.css">
+
+    <link rel="stylesheet" href="all.css">
+
+    <style>
+        /* Floating Label Logic */
+        .form-group {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-inputs {
+            width: 100%;
+            padding: 1.25rem 1rem 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            background: #f8fafc;
+            font-size: 0.95rem;
+        }
+
+        .contact-inputs:focus {
+            border-color: #10b981;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-label {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: #94a3b8;
+            pointer-events: none;
+            transition: all 0.2s ease-in-out;
+            padding: 0 0.25rem;
+        }
+
+        .contact-inputs:focus~.form-label,
+        .contact-inputs:not(:placeholder-shown)~.form-label {
+            top: 0.35rem;
+            left: 1rem;
+            font-size: 0.7rem;
+            color: #10b981;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-card {
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+            background: #059669;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background-color: #047857;
+            transform: translateY(-2px);
+        }
+
+        /* News Sub-header styling */
+        .sub-header {
+            height: 30vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(4, 9, 30, 0.7), rgba(4, 9, 30, 0.7)), url("aaa.jpg");
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .sub-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .bt {
+            display: inline-block;
+            text-decoration: none;
+            color: #0bee7c;
+            border: 1px solid #fff;
+            padding: 12px 34px;
+            font-size: 13px;
+            background: transparent;
+            position: relative;
+            cursor: pointer;
+            transition: 0.5s;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .bt:hover {
+            border: 1px solid #10b981;
+            background: #10b981;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sub-header h1 {
+                font-size: 28px;
+                /* Smaller font size for smaller screens */
+            }
+
+            .bt {
+                padding: 8px 20px;
+                /* Adjust padding for smaller screens */
+                font-size: 1.2em;
+                /* Smaller font size for buttons */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sub-header h1 {
+                font-size: 24px;
+                /* Even smaller font size for very small screens */
+            }
+
+            .bt {
+                padding: 6px 15px;
+                /* Further adjust padding */
+                font-size: 1em;
+                /* Smaller font size for buttons */
+            }
+        }
+
+        /* Style for field-specific error messages */
+        .error-message {
+            color: #ef4444;
+            /* Tailwind red-500 */
+            font-size: 0.875rem;
+            /* Tailwind text-sm */
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+            /* Initially hidden */
+        }
+
+        /* Style to highlight the input field with an error */
+        .input-error {
+            border-color: #ef4444 !important;
+        }
+
+        /* Blog Grid Container */
+        .blogs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 40px;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 20px;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .blog-card-content {
+            padding: 20px;
+        }
+
+        .blog-card-date {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .blog-card-title {
+            font-size: 18px;
+            color: #1a4a6e;
+            margin-bottom: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .blog-card-category {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .blog-card-excerpt {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .blog-card-link {
+            display: inline-block;
+            color: #1a4a6e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .blog-card-link:hover {
+            color: #2d6a9e;
+        }
+
+        .blog-card-link::after {
+            content: ' \2192';
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover {
+            background: #1a4a6e;
+            color: #fff;
+            border-color: #1a4a6e;
+        }
+
+        .pagination .current {
+            background: #1a4a6e;
+            color: #fff;
+            border-color: #1a4a6e;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+        /* Blog container */
+        .blogs-container {
+            width: 100%;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        /* Responsive grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Mobile */
+            gap: 18px;
+        }
+
+        /* Tablet */
+        @media (min-width: 640px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Blog card */
+        .blog-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Image responsive */
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            /* change to taste */
+            object-fit: cover;
+            /* keeps nice crop */
+            display: block;
+        }
+
+        /* On small phones, reduce image height */
+        @media (max-width: 420px) {
+            .blog-card-image {
+                height: 170px;
+            }
+        }
+
+        /* Content spacing */
+        .blog-card-content {
+            padding: 16px;
+        }
+
+        /* Title sizing */
+        .blog-card-title {
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+
+        @media (min-width: 1024px) {
+            .blog-card-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Pagination responsive */
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            /* so it wraps on small screens */
+            gap: 10px;
+            justify-content: center;
+            margin: 24px 0 0;
+        }
+
+        .pagination a,
+        .pagination span {
+            padding: 8px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid #e5e7eb;
+            color: #111827;
+            font-size: 0.95rem;
+        }
+
+        .pagination .current {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- News Sub-header -->
+    <section class="sub-header">
+        <h1 data-key="nav_news">NEWS</h1>
+        <div class="content">
+            <div class="buttons">
+                <a href="login" class="bt">post system</a>
+            </div>
+        </div>
+    </section>
+     <!-- Latest News Section -->
+    <section id="latest-news" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-8xl">
+            <div class="text-center mb-10">
+                <span class="text-lg font-semibold text-emerald-600 uppercase" data-key="of">Updates</span>
+                <h2 class="text-4xl font-extrabold text-gray-900 uppercase" data-key="oh">Latest News</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+                <!-- News Card 1: Facebook Embed (Simplified) -->
+                <div class="bg-white p-6 shadow-xl rounded-xl border-t-4 border-emerald-500 flex flex-col items-center">
+                    <iframe
+                        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61565135976772&tabs=timeline&width=300&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                        width="100%" height="500" style="border:none; overflow:hidden; max-width: 300px;" scrolling="no"
+                        frameborder="0" allowfullscreen="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                    </iframe>
+                </div>
+               
+                <!-- News Card 2: Second Facebook Embed (Simplified) -->
+                <div class="bg-white p-6 shadow-xl rounded-xl border-t-4 border-emerald-500 flex flex-col items-center">
+                    <iframe
+                        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshaggarcitycommunication1%3Fmibextid%3DZbWKwL&tabs=timeline&width=300&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                        width="100%" height="500" style="border:none; overflow:hidden; max-width: 300px;" scrolling="no"
+                        frameborder="0" allowfullscreen="true"
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <div class="blogs-container">
+        <div class="blog-grid">
+            <% if (!posts || posts.length === 0) { %>
+                <p style="grid-column: 1 / -1; text-align:center; color:#6b7280;">No news posts yet. Check back soon!</p>
+            <% } else { %>
+                <% posts.forEach((post, postIndex) => { %>
+                    <% const photos = (post.media || []).filter(m => m.media_type === 'photo'); %>
+                    <% const videos = (post.media || []).filter(m => m.media_type === 'video'); %>
+                    <% const comments = post.comments || []; %>
+                    <article class="blog-card" id="post-<%= post.id %>">
+                        <% if (photos.length > 0) { %>
+                          
+                            
+                        <% } %>
+                        <div class="blog-card-content">
+                           <h2 class="blog-card-title"><%= post.title || post.author_name + "" %></h2>
+                             <div class="blog-card-date"><%= new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></div>
+                            
+                           <% if (post.content) { %>
+                                <h3 class="blog-card-excerpt"><%= post.content %></h3>
+                            <% } %>
+
+                            <% if (photos.length > 0) { %>
+                                <div class="news-photo-cover" onclick="openLightbox(<%= postIndex %>, 0)">
+                                    <img class="blog-card-image" src="<%= photos[0].file_path %>" alt="<%= post.title || 'Post image' %>">
+                                    <% if (photos.length > 1) { %>
+                                        <span class="news-photo-count"><i class="fa-solid fa-images"></i> <%= photos.length %> photos</span>
+                                    <% } %>
+                                </div>
+                            <% } %>
+
+                            <% if (videos.length > 0) { %>
+                                <div class="news-video-list">
+                                    <% videos.forEach(video => { %>
+                                        <video controls src="<%= video.file_path %>"></video>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <!-- Like / Comment / Share -->
+                            <div class="engage-bar">
+                                <button type="button"
+                                        class="engage-btn like-btn <%= post.likedByMe ? 'liked' : '' %>"
+                                        data-post-id="<%= post.id %>"
+                                        onclick="toggleLike(this)">
+                                    <span class="like-icon"><%= post.likedByMe ? '❤️' : '🤍' %></span>
+                                    <span class="like-count"><%= post.likeCount %></span>
+                                </button>
+                                <button type="button" class="engage-btn" onclick="toggleComments('<%= post.id %>')">
+                                    💬 <%= comments.length %> Comment<%= comments.length === 1 ? '' : 's' %>
+                                </button>
+                                <button type="button" 
+                                        class="engage-btn" 
+                                        data-title="<%= post.title || (post.author_name + ' post') %>"
+                                        onclick="sharePost('<%= post.id %>', this.getAttribute('data-title'))">
+                                    🔗 Share
+                                </button>
+                            </div>
+
+                            <!-- Comments -->
+                            <div class="comments-box" id="comments-<%= post.id %>" style="display:none;">
+                                <% if (comments.length > 0) { %>
+                                    <div class="comment-list">
+                                        <% comments.forEach(c => { %>
+                                            <div class="comment-row">
+                                                <span class="comment-author"><%= c.author_name %>:</span>
+                                                <span class="comment-body"><%= c.body %></span>
+                                            </div>
+                                        <% }) %>
+                                    </div>
+                                <% } %>
+
+                                <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+                                    <form action="/news/<%= post.id %>/comments" method="POST" class="comment-form">
+                                        <input type="text" name="body" placeholder="Write a comment…" maxlength="1000" required>
+                                        <button type="submit" class="btn btn-primary btn-small">Post</button>
+                                    </form>
+                                <% } else { %>
+                                    <p class="comment-login-hint"><a href="/login">Log in</a> to comment.</p>
+                                <% } %>
+                            </div>
+                        </div>
+                    </article>
+                <% }) %>
+            <% } %>
+        </div>
+
+        <!-- Photo lightbox: lets you step through every photo in a post one by one -->
+        <div id="newsLightbox" class="news-lightbox" onclick="if(event.target===this) closeLightbox()">
+            <button type="button" class="news-lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+            <button type="button" class="news-lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous photo">&#10094;</button>
+            <img id="newsLightboxImg" src="" alt="Post photo">
+            <button type="button" class="news-lightbox-next" onclick="stepLightbox(1)" aria-label="Next photo">&#10095;</button>
+            <div id="newsLightboxCounter" class="news-lightbox-counter"></div>
+        </div>
+
+        <style>
+            .news-photo-cover { position: relative; cursor: pointer; }
+            .news-photo-count {
+                position: absolute; bottom: 8px; right: 8px;
+                background: rgba(0,0,0,0.65); color: #fff; font-size: 0.75rem;
+                padding: 4px 10px; border-radius: 999px;
+            }
+            .news-thumb-strip { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+            .news-thumb {
+                width: 56px; height: 56px; object-fit: cover; border-radius: 8px;
+                cursor: pointer; border: 1px solid #e2e8f0; transition: transform 0.15s ease;
+            }
+            .news-thumb:hover { transform: scale(1.06); }
+            .news-thumb-more {
+                width: 56px; height: 56px; border-radius: 8px; background: #10b981; color: #fff;
+                display: flex; align-items: center; justify-content: center; font-weight: 700;
+                cursor: pointer; font-size: 0.85rem;
+            }
+            .news-video-list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+            .news-video-list video { width: 100%; border-radius: 10px; }
+
+            .engage-bar {
+                display: flex; gap: 8px; margin-top: 14px; padding-top: 12px;
+                border-top: 1px solid #eef0f3;
+            }
+            .engage-btn {
+                display: flex; align-items: center; gap: 6px; background: #f3f4f6;
+                border: none; border-radius: 999px; padding: 6px 14px; font-size: 0.85rem;
+                cursor: pointer; color: #374151; transition: background 0.15s ease;
+            }
+            .engage-btn:hover { background: #e5e7eb; }
+            .engage-btn.like-btn.liked { background: #fee2e2; color: #b91c1c; }
+            .comments-box { margin-top: 12px; }
+            .comment-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+            .comment-row { font-size: 0.85rem; background: #f9fafb; padding: 8px 10px; border-radius: 8px; }
+            .comment-author { font-weight: 600; margin-right: 4px; }
+            .comment-form { display: flex; gap: 8px; }
+            .comment-form input {
+                flex: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid #d1d5db; font-size: 0.85rem;
+            }
+            .comment-login-hint { font-size: 0.85rem; color: #6b7280; }
+
+            .news-lightbox {
+                display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+                z-index: 9999; align-items: center; justify-content: center;
+            }
+            .news-lightbox.active { display: flex; }
+            .news-lightbox img { max-width: 88vw; max-height: 82vh; border-radius: 6px; }
+            .news-lightbox-close, .news-lightbox-prev, .news-lightbox-next {
+                position: absolute; background: rgba(255,255,255,0.12); color: #fff; border: none;
+                cursor: pointer; border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem;
+                display: flex; align-items: center; justify-content: center;
+            }
+            .news-lightbox-close:hover, .news-lightbox-prev:hover, .news-lightbox-next:hover { background: rgba(255,255,255,0.25); }
+            .news-lightbox-close { top: 20px; right: 20px; }
+            .news-lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+            .news-lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+            .news-lightbox-counter {
+                position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+                color: #fff; font-size: 0.9rem; background: rgba(0,0,0,0.5); padding: 4px 12px; border-radius: 999px;
+            }
+
+            /* Responsive: smaller lightbox controls and tighter engage bar on phones */
+            @media (max-width: 640px) {
+                .news-lightbox-close, .news-lightbox-prev, .news-lightbox-next {
+                    width: 36px; height: 36px; font-size: 1.1rem;
+                }
+                .news-lightbox-close { top: 10px; right: 10px; }
+                .news-lightbox-prev { left: 8px; }
+                .news-lightbox-next { right: 8px; }
+                .news-lightbox img { max-width: 94vw; max-height: 74vh; }
+
+                .engage-bar { flex-wrap: wrap; gap: 6px; }
+                .engage-btn { font-size: 0.78rem; padding: 6px 10px; }
+
+                .news-thumb, .news-thumb-more { width: 46px; height: 46px; }
+
+                .comment-form { flex-direction: column; align-items: stretch; }
+            }
+        </style>
+
+        <script>
+            // Safely serialize the 2D photo array directly from the server.
+            const newsPostPhotos = <%- JSON.stringify((posts || []).map(post => (post.media || []).filter(m => m.media_type === 'photo').map(p => p.file_path))) %>;
+            let lbPostIndex = 0;
+            let lbPhotoIndex = 0;
+
+            function openLightbox(postIndex, photoIndex) {
+                const photos = newsPostPhotos[postIndex] || [];
+                if (photos.length === 0) return;
+                lbPostIndex = postIndex;
+                lbPhotoIndex = photoIndex;
+                renderLightbox();
+                document.getElementById('newsLightbox').classList.add('active');
+            }
+
+            function closeLightbox() {
+                document.getElementById('newsLightbox').classList.remove('active');
+            }
+
+            function stepLightbox(delta) {
+                const photos = newsPostPhotos[lbPostIndex] || [];
+                if (photos.length === 0) return;
+                lbPhotoIndex = (lbPhotoIndex + delta + photos.length) % photos.length;
+                renderLightbox();
+            }
+
+            function renderLightbox() {
+                const photos = newsPostPhotos[lbPostIndex] || [];
+                document.getElementById('newsLightboxImg').src = photos[lbPhotoIndex];
+                document.getElementById('newsLightboxCounter').textContent = (lbPhotoIndex + 1) + ' / ' + photos.length;
+            }
+
+            document.addEventListener('keydown', (e) => {
+                const lb = document.getElementById('newsLightbox');
+                if (!lb || !lb.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') stepLightbox(-1);
+                if (e.key === 'ArrowRight') stepLightbox(1);
+            });
+
+            // --- Like ---
+            async function toggleLike(btn) {
+                const postId = btn.dataset.postId;
+                try {
+                    const res = await fetch(`/news/${postId}/like`, { method: 'POST', headers: { 'Accept': 'application/json' } });
+                    if (res.status === 401 || res.redirected) {
+                        window.location.href = '/login';
+                        return;
+                    }
+                    const data = await res.json();
+                    if (data.error) return;
+                    btn.classList.toggle('liked', data.liked);
+                    btn.querySelector('.like-icon').textContent = data.liked ? '❤️' : '🤍';
+                    btn.querySelector('.like-count').textContent = data.likeCount;
+                } catch (err) {
+                    console.error('Like failed', err);
+                }
+            }
+
+            // --- Comments ---
+            function toggleComments(postId) {
+                const box = document.getElementById('comments-' + postId);
+                if (!box) return;
+                box.style.display = box.style.display === 'none' ? 'block' : 'none';
+            }
+
+            // --- Share ---
+            function sharePost(postId, title) {
+                const url = window.location.origin + '/news#post-' + postId;
+                if (navigator.share) {
+                    navigator.share({ title: title, url: url }).catch(() => {});
+                } else {
+                    navigator.clipboard.writeText(url).then(() => {
+                        alert('Link copied to clipboard!');
+                    }).catch(() => {
+                        prompt('Copy this link:', url);
+                    });
+                }
+            }
+
+            // If we arrived at a #post-123 link, open its comments automatically.
+            if (window.location.hash.startsWith('#post-')) {
+                const postId = window.location.hash.replace('#post-', '');
+                const box = document.getElementById('comments-' + postId);
+                if (box) box.style.display = 'block';
+            }
+        </script>
+
+        <!-- Pagination
+        <div class="pagination">
+            <span>&laquo;</span>
+            <span class="current">1</span>
+            <a href="?page=2">2</a>
+            <a href="?page=3">3</a>
+            <a href="?page=4">4</a>
+            <a href="?page=5">5</a>
+            <a href="?page=6">6</a>
+            <span>...</span>
+            <a href="?page=10">10</a>
+            <a href="?page=11">11</a>
+            <a href="?page=2">&raquo;</a>
+        </div> -->
+    </div>
+
+    <script>
+        // Mobile Menu Toggle (with safety check to prevent TypeError)
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', function () {
+                const nav = document.querySelector('.main-nav ul');
+                if (nav) {
+                    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+                }
+            });
+        }
+
+        // Search functionality (with safety checks to prevent TypeError)
+        const searchButton = document.querySelector('.search-box button');
+        if (searchButton) {
+            searchButton.addEventListener('click', function () {
+                const searchInput = document.querySelector('.search-box input');
+                if (searchInput && searchInput.value) {
+                    window.location.href = 'search.html?q=' + encodeURIComponent(searchInput.value);
+                }
+            });
+        }
+    </script>
+
+    <!-- Details/Contact Info Cards -->
+    <section class="bg-gray-100 py-16" id="details">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-3xl font-bold mb-10 text-gray-800 text-center uppercase" data-key="od">Our Address</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:translate-y-[-10px] transition-transform duration-300 border-b-4 border-emerald-500">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-location-dot text-3xl text-emerald-500 mr-4"></i>
+                        <div>
+                            <h5 class="text-xl font-bold">Shaggar City, Gefersa Guje</h5>
+                            <p class="text-gray-600">Oromiya, Ethiopia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:translate-y-[-10px] transition-transform duration-300 border-b-4 border-emerald-500">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-phone text-3xl text-emerald-500 mr-4"></i>
+                        <div>
+                            <h5 class="text-xl font-bold">+251 900 000 000</h5>
+                            <p class="text-gray-600 text-sm">Monday- Friday: 8:30 AM - 5:30 PM</p>
+                            <p class="text-gray-600 text-sm">Saturday- Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:translate-y-[-10px] transition-transform duration-300 border-b-4 border-emerald-500">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-envelope text-3xl text-emerald-500 mr-4"></i>
+                        <div>
+                            <h5 class="text-xl font-bold">info@sto-oromia.gov.et</h5>
+                            <p class="text-gray-600 text-sm">Official Mailbox</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Column for Website -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:translate-y-[-10px] transition-transform duration-300 border-b-4 border-emerald-500">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-globe text-3xl text-emerald-500 mr-4"></i>
+                        <div>
+                            <h5 class="text-xl font-bold">gefarsaguje.com</h5>
+                            <p class="text-gray-600">Official Website</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="new.js"></script>
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+
+    <!-- Consolidated and Completed JavaScript -->
+    <script src="all.js"></script>
+    <script src="lang.js"></script>
+
+    <script>
+        // --- Navigation and Menu Control ---
+        const navLinks = document.getElementById("navLinks");
+
+        // Function to show the mobile menu
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+
+        // Function to hide the mobile menu
+        function hideMenu() {
+            navLinks.style.right = "-250px"; // Use -250px to fully hide the 250px wide menu
+        }
+
+        // Function to toggle any mobile dropdown
+        function toggleMobileDropdown(event, menuId) {
+            event.preventDefault();
+            const dropdown = document.getElementById(menuId);
+            const icon = event.currentTarget.querySelector('.fa-chevron-down');
+
+            if (dropdown && icon) {
+                dropdown.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            }
+        }
+
+
+
+
+        // Function to initialize all counters when the section comes into view (using Intersection Observer)
+        function setupCounters() {
+            const generalStatsSection = document.getElementById('statistics');
+            const cityProfileSection = document.querySelector('section.py-16.bg-gray-50');
+            let generalCountersStarted = false;
+            let percentageCountersStarted = false;
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target === generalStatsSection && !generalCountersStarted) {
+                            Object.entries(generalData).forEach(([id, target]) => {
+                                const element = document.getElementById(id);
+                                if (element) animateCounter(element, target);
+                            });
+                            generalCountersStarted = true;
+                        }
+
+                        if (entry.target === cityProfileSection && !percentageCountersStarted) {
+                            Object.entries(percentageData).forEach(([id, target]) => {
+                                const element = document.getElementById(id);
+                                if (element) animateCounter(element, target, true);
+                            });
+                            percentageCountersStarted = true;
+                        }
+
+                        // Stop observing once both sections have been counted
+                        if (generalCountersStarted && percentageCountersStarted) {
+                            observer.unobserve(generalStatsSection);
+                            observer.unobserve(cityProfileSection);
+                        }
+                    }
+                });
+            };
+
+            const options = { threshold: 0.5 }; // Trigger when 50% of the section is visible
+            const observer = new IntersectionObserver(observerCallback, options);
+
+            if (generalStatsSection) observer.observe(generalStatsSection);
+            if (cityProfileSection) observer.observe(cityProfileSection);
+        }
+
+        // --- Scroll to Top/Bottom Logic ---
+        function setupScrollButtons() {
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+
+            if (!scrollTopBtn || !scrollBottomBtn) return;
+
+            // Handle scroll visibility
+            window.addEventListener('scroll', () => {
+                const scrollPosition = window.scrollY;
+                const documentHeight = document.body.offsetHeight;
+                const windowHeight = window.innerHeight;
+
+                // Show/Hide Scroll Top Button
+                if (scrollPosition > 300) {
+                    scrollTopBtn.classList.add('active');
+                } else {
+                    scrollTopBtn.classList.remove('active');
+                }
+
+                // Show/Hide Scroll Bottom Button (Hide when near bottom)
+                // Check if scroll is away from the very bottom (within 200px)
+                if (documentHeight - (scrollPosition + windowHeight) > 200) {
+                    scrollBottomBtn.classList.add('active');
+                } else {
+                    scrollBottomBtn.classList.remove('active');
+                }
+            });
+
+            // Handle click events
+            scrollTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            scrollBottomBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+        }
+
+        // Initialize everything on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setupCounters();
+            setupScrollButtons();
+        });
+    </script>
+<a href="<%= typeof currentUser !== 'undefined' && currentUser ? '/messages' : '/login' %>" class="floating-chat-btn" title="Chat">
+    💬
+    <% if (typeof unreadMessageCount !== 'undefined' && unreadMessageCount > 0) { %>
+        <span class="floating-chat-badge"><%= unreadMessageCount %></span>
+    <% } %>
+</a>
+<style>
+    .floating-chat-btn {
+        position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px;
+        background: #2563eb; border-radius: 50%; display: flex; align-items: center;
+        justify-content: center; font-size: 1.5rem; text-decoration: none;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 1000;
+    }
+    .floating-chat-btn:hover { background: #1d4ed8; }
+    .floating-chat-badge {
+        position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff;
+        font-size: 0.7rem; font-weight: 700; border-radius: 999px; min-width: 18px;
+        height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+</style>
+</body>
+
+</html>

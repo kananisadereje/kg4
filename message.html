@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Sh.jpg">
+    <title>Message</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome (v6) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR26rZg8rA/LP8B3mD8i70529dWb+6R6pQY958E4P9M5eW4W1pC/w4F1yQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="all.css">
+    <style>
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-photo {
+            opacity: 0;
+            transform: scale(0.05);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-out;
+        }
+
+        .reveal-photo.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .message-card-outer {
+            transition: transform 0.1s ease;
+        }
+
+        .message-card-outer:hover {
+            transform: translateY(-2px);
+        }
+
+        .profile-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /*animation sentence*/
+        #container {
+            width: 100%;
+            /* Full width for the container */
+            overflow: hidden;
+            /* Prevent text overflow */
+            position: relative;
+            /* Position relative for animation */
+            text-align: center;
+            /* Center text within the container */
+        }
+
+        #senten {
+            display: inline-block;
+            /* Inline-block to respect white-space */
+            white-space: nowrap;
+            /* Ensure text doesn't wrap */
+            animation: slide 10s linear infinite;
+            font-size: 2rem;
+            /* Set a base relative font size (responsive) */
+            color: #10bb27;
+            /* Tailwind's red-600 */
+            font-weight: 800;
+            /* Equivalent to Tailwind's extrabold */
+            text-transform: uppercase;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(100%);
+                /* Start off the right side */
+            }
+
+            to {
+                transform: translateX(-100%);
+                /* Move to the left side */
+            }
+        }
+
+        /* Maintain size at different breakpoints without changing font size */
+        @media (max-width: 1200px) {
+            #senten {
+                font-size: 2rem;
+                /* Keep the size consistent */
+            }
+        }
+
+        @media (max-width: 992px) {
+            #senten {
+                font-size: 2rem;
+                /* Keep the size consistent */
+            }
+        }
+
+        @media (max-width: 768px) {
+            #senten {
+                font-size: 2rem;
+                /* Keep the size consistent */
+            }
+        }
+
+        @media (max-width: 576px) {
+            #senten {
+                font-size: 2rem;
+                /* Keep the size consistent */
+            }
+        }
+
+        /* html{
+    font-size: 100%;
+    overflow-x: hidden;
+}*/
+
+        :root {
+            --cra-primary: #059669;
+            --cra-accent: #f5c542;
+            --cra-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #334155;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* ====== ANIMATIONS ====== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered Delays */
+        .delay-100 {
+            transition-delay: 25ms;
+        }
+
+        .delay-200 {
+            transition-delay: 50ms;
+        }
+
+        .delay-300 {
+            transition-delay: 75ms;
+        }
+
+        /* ====== HERO SECTION ====== 
+        .hero-section {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.75)),
+                url('sh.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+*/
+        /* ====== FULL SCREEN SLIDER (WELCOME SECTION) ====== */
+        .welcome-slider {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slide-item {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+        }
+
+        .slide-item.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.1);
+            transition: transform 6s linear;
+        }
+
+        .slide-item.active .slide-bg {
+            transform: scale(1);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 50%, transparent 100%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 20;
+            max-width: 800px;
+            padding: 0 5%;
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1) 0.5s;
+        }
+
+        .slide-item.active .slide-content {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Define Initial States for Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .photo-reveal {
+            opacity: 0;
+            transform: scale(0.95) translateX(50px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Slide reveal specifically for the deputy section */
+        .photo-reveal-left {
+            opacity: 0;
+            transform: scale(0.95) translateX(-50px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Active classes added by JavaScript */
+        .is-visible {
+            opacity: 1 !important;
+            filter: blur(0) !important;
+            transform: translate(0) scale(1) !important;
+        }
+
+        /* Staggered Delays for text */
+        .delay-1 {
+            transition-delay: 100ms;
+        }
+
+        .delay-2 {
+            transition-delay: 300ms;
+        }
+
+        .delay-3 {
+            transition-delay: 500ms;
+        }
+
+        .delay-4 {
+            transition-delay: 700ms;
+        }
+
+        /* Message Card Border Animation Effect */
+        .message-card-outer {
+            position: relative;
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            border-radius: 2.6rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- Full Screen Welcome Slider (FIFO Change Method) -->
+    <section id="welcome" class="welcome-slider">
+        <!-- Slide 1 -->
+        <div class="slide-item active" id="slide-1">
+            <div class="slide-bg" style="background-image: url('Sh.jpg');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="text-emerald-400 font-bold uppercase text-xl mb-4 block" data-key="msg"> Welcome to Gefersa
+                    Guje Sub-City
+                    As the Shaggar City administration, Gefersa Guje Sub-City, we are excited to share our exciting
+                    vision.
+                </span>
+
+
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide-item" id="slide-2">
+            <div class="slide-bg" style="background-image: url('os.jpg');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="text-emerald-400 font-bold uppercase text-xl mb-4 block" data-key="msg1">Together, we can
+                    build a vibrant community that not only meets today’s challenges but also thrives in the future.
+                    Join us on this exciting journey!
+                </span>
+            </div>
+    </section>
+    <!-- Mayor's Welcome Message Section -->
+    <section id="about" class="py-24">
+        <div class="container mx-auto px-4">
+            <div
+                class="bg-white p-6 md:p-10 shadow-2xl rounded-[2rem] transition duration-300 hover:shadow-emerald-200/50 border-t-8 border-emerald-500">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative fade-in order-2 lg:order-2 reveal-photo">
+                        <img src="adminstration subcity.jpg" class="rounded-3xl shadow-2xl" alt="Historic Gudu">
+
+                    </div>
+                    <div class="fade-in order-1 lg:order-1">
+                        <h1 data-key="may_h1"
+                            class=" fade-in text-2xl md:text-3xl font-black text-emerald-800 mb-4 md:mb-6 leading-tight uppercase">
+                            Message from the Administration of Gefersa Guje Sub-City!
+                        </h1>
+                        <h2 data-key="may_h2"
+                            class=" fade-in uppercase text-base md:text-lg font-bold text-slate-700 mb-6 leading-relaxed italic border-l-4 border-emerald-500 pl-4">
+                            welcome How are you the people of our City and surrounding areas, And all our customers?
+                        </h2>
+                        <div class="text-gray-600 text-sm md:text-base leading-relaxed space-y-6">
+                            <p
+                                class=" fade-in text-gray-800 text-sm md:text-base leading-7 md:leading-8 text-justify mb-6">
+                                <span data-key="may_p1"> Congratulations, Gefersa Guje sub-city is one of the townships
+                                    of Shaggar City. Shaggar City is working to become the first African City to be
+                                    Economically, Socially, Attractively and Urbanly Preferred by 2040 as the Future and
+                                    Modern City.
+                                    Our sub-city is under construction as a development, economic, social and service
+                                    plan to achieve the goals and vision of Shaggar city.
+                                </span>
+
+                                <br> <br>
+                                <span data-key="may_p5">The Gefersa Guje sub-city, is suitable for human life, good
+                                    climate, flat land, contains vast Productive Power and is rich in natural resources.
+                                    In particular, for Tourist Attractions such as Egdu Hill, Gafarsa Dam and Ateetee
+                                    malka, Marami Gadam, Guje Field can be mentioned.</span>
+
+                                <br> <br>
+                                <span data-key="may_p6">We are ready to answer your development questions and thirst and
+                                    always serve you. Please get services from our city structure, city offices and all
+                                    our districts through our city website.</span>
+                                <br><br>
+
+                                <span data-key="may_p7">Our ministers believe that our people are our Lord and we work
+                                    for that.</span>
+                                <a href="message.pdf" data-key="vm"
+                                    class="px-8 py-4 rounded-xl font-bold hover:bg-red-700 transition">
+                                    See More
+                                </a>
+                            </p>
+                        </div>
+                        <div class="mt-12 flex items-center gap-5 fade-in">
+                            <div class="h-14 w-1.5 bg-emerald-500 rounded-full"></div>
+                            <div>
+                                <h4 class="text-2xl font-black text-slate-900 tracking-tight" data-key="may_p2">
+                                    Mrs. Bontu Wekgari </h4>
+                                <p class="text-emerald-600 font-bold uppercase tracking-widest text-xs"
+                                    data-key="may_p3">
+                                    Sub-City Leader</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 1: Deputy Leader Message (Unity and Progress) -->
+    <section id="about" class="py-24">
+        <div class="container mx-auto px-4">
+            <div
+                class="bg-white p-6 md:p-10 shadow-2xl rounded-[2rem] transition duration-300 hover:shadow-emerald-200/50 border-t-8 border-emerald-500">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative fade-in order-2 lg:order-2 reveal-photo">
+                        <img src="tefar.jpg" class="rounded-3xl shadow-2xl" alt="Historic Gudu">
+
+                    </div>
+                    <div class="fade-in order-1 lg:order-1">
+                        <h1 data-key="part_h1"
+                            class=" fade-in text-2xl md:text-4xl font-black text-emerald-800 mb-6 md:mb-8 leading-tight uppercase">
+                            Welcome Message from the Head of the Gafarsa Guje Sub-City Party
+                        </h1>
+                        <h2 data-key="part_p1"
+                            class=" fade-in uppercase text-base md:text-lg font-bold text-slate-700 mb-6 leading-relaxed italic border-l-4 border-emerald-500 pl-4">
+                            To all the Gefersa Gujee community
+                        </h2>
+                        <div class="text-gray-600 text-sm md:text-base leading-relaxed space-y-6">
+                            <p
+                                class=" fade-in text-gray-800 text-sm md:text-base leading-7 md:leading-8 text-justify mb-6">
+                                <span data-key="part_p2"> As our City Party Leader, I am very happy to deliver a message
+                                    to you. We value this opportunity to express our respect and appreciation for the
+                                    commitment and efforts being made to serve our community through unity,
+                                    responsibility and dedication.
+                                </span>
+                                <br><br>
+                                <span data-key="part_p3">We call on all residents and community stakeholders to work
+                                    together to support constructive partnerships, peaceful dialogue, and positive
+                                    engagement. Together we can strengthen community development, solve shared problems,
+                                    and build a future where everyone benefits.
+                                </span>
+                                <br><br>
+                                <span data-key="part_p4">Thank you for your continued support and solidarity.
+                                </span></span>
+                            </p>
+                        </div>
+                        <div class="mt-12 flex items-center gap-5 fade-in">
+                            <div class="h-14 w-1.5 bg-emerald-500 rounded-full"></div>
+                            <div>
+                                <h4 class="text-2xl font-black text-slate-900 tracking-tight" data-key="tafari">Mr.
+                                    Tefari Negatu</h4>
+                                <p class="text-emerald-600 font-bold uppercase tracking-widest text-xs"
+                                    data-key="tafari_p3">Head of the Sub-City Party</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 2: Deputy Leader Message (Unity and Progress) -->
+    <section id="deputy" class="py-24">
+        <div class="container mx-auto px-4">
+            <div
+                class="bg-white p-6 md:p-10 shadow-2xl rounded-[2rem] transition duration-300 hover:shadow-emerald-200/50 border-t-8 border-emerald-500">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative fade-in order-2 lg:order-2 reveal-photo">
+                        <img src="adminstration city deputy.jpg" class="rounded-3xl shadow-2xl" alt="Historic Gudu">
+
+                    </div>
+                    <div class="fade-in order-1 lg:order-1">
+                        <!-- Deputy Content -->
+                        <div class="w-full md:w-2/3">
+                            <h1 data-key="mays_h1"
+                                class="animate-on-scroll delay-1 text-2xl md:text-4xl font-black text-emerald-800 mb-4 leading-tight uppercase">
+                                Message from the Deputy leader of the Gafarsa Gujee sub-city
+                            </h1>
+
+                            <h2 data-key="mays_h2"
+                                class="animate-on-scroll delay-2 text-base md:text-lg font-bold text-slate-600 mb-6 flex items-center gap-2 uppercase">
+                                <span class="w-8 h-[2px] bg-emerald-500"></span>
+                                The Gefersa Guje Sub-city is a Farmer’s premises!
+                            </h2>
+
+                            <p
+                                class="animate-on-scroll delay-3 text-gray-700 text-sm md:text-base leading-7 md:leading-8 text-justify">
+                                <span data-key="mays_p1">Everything is
+                                    available to the farmer It is a privilege to work and live in a city like this and
+                                    we are working to make it a Farmer's Home! Our priority is for our People ,Our work
+                                    is for our future history! Three things are key to the development of a City:-
+                                    Thinking, Planning and Acting. We are making this happen, We think,We plan or
+                                    organize what we think ,We present to our people and we work and we make it happen!
+                                </span>
+                                <br>
+                                <span data-key="mays_p4"> "Your thoughts prove your greatness, your plans prove your
+                                    work"!</span>
+
+                            </p>
+
+
+                        </div>
+                        <div class="mt-12 flex items-center gap-5 fade-in">
+                            <div class="h-14 w-1.5 bg-emerald-500 rounded-full"></div>
+                            <!-- Signature -->
+                            <div class="mt-8 pt-8 border-t border-slate-100 animate-on-scroll delay-4">
+                                <p class="text-lg md:text-xl font-black text-slate-900" data-key="mays_p2">
+                                    Hacalu Lechisa (Mr.)
+                                </p>
+                                <p data-key="mays_p3"
+                                    class="font-bold text-emerald-600 uppercase tracking-widest text-xs mt-1">
+                                    City Deputy Leader
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section 3: Deputy Leader Message (Unity and Progress) -->
+    <section id="deputy" class="py-24">
+        <div class="container mx-auto px-4">
+            <div
+                class="bg-white p-6 md:p-10 shadow-2xl rounded-[2rem] transition duration-300 hover:shadow-emerald-200/50 border-t-8 border-emerald-500">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative fade-in order-2 lg:order-2 reveal-photo">
+                        <img src="yirg.jpg" class="rounded-3xl shadow-2xl" alt="yirdau">
+
+                    </div>
+                    <div class="fade-in order-1 lg:order-1">
+                        <!-- Deputy Content -->
+                        <div class="w-full md:w-2/3">
+                            <h1 data-key="part_co"
+                                class="animate-on-scroll delay-1 text-2xl md:text-4xl font-black text-emerald-800 mb-4 leading-tight uppercase">
+                                Welcome Message from the Head of the Construction Party of the Sub-City
+                            </h1>
+
+                            <h2 data-key="part_p1"
+                                class="animate-on-scroll delay-2 text-base md:text-lg font-bold text-slate-600 mb-6 flex items-center gap-2 uppercase">
+                                <span class="w-8 h-[2px] bg-emerald-500"></span>
+                                To all the Gefersa Gujee community
+                            </h2>
+
+                            <p
+                                class="animate-on-scroll delay-3 text-gray-700 text-sm md:text-base leading-7 md:leading-8 text-justify">
+                                <span data-key="part_co1">We would like to convey our sincere greetings and appreciation
+                                    for his hard work and
+                                    commitment to the development of the community.</span>
+                                <br>
+                                <span data-key="part_co2">We call on all residents to support efforts with unity,
+                                    cooperation, and
+                                    constructive participation. Let’s work together to ensure timely and high quality
+                                    construction, preserve public assets, and build a better and stronger future for our
+                                    City.</span>
+                                <br>
+                                <span data-key="part_co3">Thank you for your continued cooperation and support.</span>
+                            </p>
+
+
+                        </div>
+                        <div class="mt-12 flex items-center gap-5 fade-in">
+
+                            <!-- Signature -->
+                            <div class="mt-12 flex items-center gap-5 fade-in">
+                                <div class="h-14 w-1.5 bg-emerald-500 rounded-full"></div>
+                                <p class="mt-6 text-sm md:text-base leading-relaxed">
+                                    <strong data-key="yirdaw">Engr. Yirdaw Negash</strong><br>
+                                    <span data-key="yirdaw_p3" class="font-bold text-emerald-600 uppercase"
+                                        data-key="yirdaw_p3">Head of the Political Branch of the Sub-City
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 4: Deputy Leader Message (Unity and Progress) -->
+    <section id="about" class="py-24">
+        <div class="container mx-auto px-4">
+            <div
+                class="bg-white p-6 md:p-10 shadow-2xl rounded-[2rem] transition duration-300 hover:shadow-emerald-200/50 border-t-8 border-emerald-500">
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative fade-in order-2 lg:order-2 reveal-photo">
+                        <img src="wandu.jpg" class="rounded-3xl shadow-2xl" alt="wandu">
+
+                    </div>
+                    <div class="fade-in order-1 lg:order-1">
+                        <h1 data-key="part_pol"
+                            class=" fade-in text-2xl md:text-4xl font-black text-emerald-800 mb-6 md:mb-8 leading-tight uppercase">
+                            Welcome Message from the Head of the Political Branch of the Sub-City
+                        </h1>
+                        <h2 data-key="part_p1"
+                            class=" fade-in uppercase text-base md:text-lg font-bold text-slate-700 mb-6 leading-relaxed italic border-l-4 border-emerald-500 pl-4">
+                            To all the Gefersa Gujee community
+                        </h2>
+                        <div class="text-gray-600 text-sm md:text-base leading-relaxed space-y-6">
+                            <p
+                                class=" fade-in text-gray-800 text-sm md:text-base leading-7 md:leading-8 text-justify mb-6">
+                                <span data-key="part_pol1">Greetings and respect to all of you. as the Leader of the
+                                    Political Branch of our City, I am pleased to express the determination and efforts
+                                    of our people represented by responsibility and unity.
+                                </span>
+                                <br><br>
+                                <span data-key="part_pol2">We call on everyone to support and cooperate through peaceful
+                                    dialogue, constructive engagement, and active participation in community affairs.
+                                    Let us work hard to promote good governance, address our shared concerns, and
+                                    promote growth that benefits all residents.
+                                </span>
+                                <br><br>
+                                <span data-key="part_pol3">Thank you for your continued cooperation and support.</span>
+                            </p>
+                        </div>
+
+                        <div class="mt-12 flex items-center gap-5 fade-in">
+
+                            <!-- Signature -->
+                            <div class="mt-12 flex items-center gap-5 fade-in">
+                                <div class="h-14 w-1.5 bg-emerald-500 rounded-full"></div>
+                                <p class="mt-6 text-sm md:text-base leading-relaxed">
+                                    <strong data-key="wandu">Mr. Wandu
+                                        Negash</strong><br>
+                                    <span data-key="wandu_p3" class="font-bold text-emerald-600 uppercase">Head of the
+                                        Construction Party of the Sub-City
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.animate-on-scroll, .photo-reveal, .photo-reveal-left').forEach(el => {
+                            el.classList.add('is-visible');
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe both sections
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+    <script>
+        // Start Animations on Load
+        window.addEventListener('DOMContentLoaded', function () {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+
+            // 1. Staggered text appearance (600ms intervals)
+            fadeInElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('show');
+                }, index * 600);
+            });
+
+            // 2. Display Image after all text elements have started appearing (plus extra 1s delay)
+            const imageDelay = (fadeInElements.length * 600) + 1000;
+            setTimeout(() => {
+                const photoCol = document.getElementById('mayorPhoto');
+                photoCol.classList.add('show');
+            }, imageDelay);
+        });
+    </script>
+    <!---->
+    <section class="contact-us bg-gray-50 p-8" id="contact">
+        <div class="row mx-auto max-w-7xl">
+            <h2 class="text-2xl font-semibold mb-6 text-gray-800 text-center uppercase" data-key="od">Our Address</h2>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                <!-- Contact Details Column 1 -->
+                <div
+                    class="contact-col bg-white p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-location-dot text-emerald-500 mr-4"></i>
+                        <span>
+                            <h5 class="text-lg font-bold" data-key="se">SHAGGAR CITY, ETHIOPIA</h5>
+                            <p class="text-gray-600" data-key="og">Oromia, Gefarsa Guje</p>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Contact Details Column 2 -->
+                <div
+                    class="contact-col bg-white p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-phone text-emerald-500 mr-4"></i>
+                        <span>
+                            <h5 class="text-lg font-bold">+259----</h5>
+                            <p class="text-gray-600" data-key="date">Monday to Friday, 8:30 AM to 11:30 PM (EAT)</p>
+                            <p class="text-gray-600" data-key="day">Saturday - Sunday: Closed</p>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Contact Details Column 3 -->
+                <div
+                    class="contact-col bg-white p-6 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-envelope text-emerald-500 mr-4"></i>
+                        <span>
+                            <h5 class="text-lg font-bold">ggg@gmail.com</h5>
+                            <p class="text-gray-600" data-key="em">Email us your query</p>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <a href="#top" id="scrollTopBtn" class="scroll-btn fixed bottom-[5rem]">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Scroll To Bottom Button -->
+    <a href="#bottom" id="scrollBottomBtn" class="scroll-btn fixed bottom-[2rem]">
+        <i class="fa-solid fa-arrow-down"></i>
+    </a>
+    <!---
+<script>
+        const sentence = "Wel come to the Shagar Administrative City, Gafarsa Guje Sub-City.";
+        const element = document.getElementById('senten');
+        let index = 0;
+        let typingSpeed = 100; // Speed of typing
+        let deletingSpeed = 50; // Speed of deleting
+        let pauseDuration = 2000; // Pause duration after typing
+        let typing = true;
+
+        function type() {
+            if (index < sentence.length) {
+                element.textContent += sentence.charAt(index);
+                index++;
+                setTimeout(type, typingSpeed);
+            } else {
+                typing = false;
+                setTimeout(deleteText, pauseDuration);
+            }
+        }
+
+        function deleteText() {
+            if (index > 0) {
+                element.textContent = element.textContent.slice(0, -1);
+                index--;
+                setTimeout(deleteText, deletingSpeed);
+            } else {
+                typing = true;
+                setTimeout(type, pauseDuration);
+            }
+        }
+
+        // Start the typing animation
+        type();
+    </script>-->
+    <!-- Consolidated and Completed JavaScript -->
+    <script src="all.js">
+
+    </script>
+    <script src="lang.js"></script>
+
+    <script>
+        /* ===============================
+     COUNTER DATA
+  =============================== 
+        const generalData = {
+            population: 202240,
+            woreda: 4,
+            zone: 36,
+            employee: 1800
+        };
+
+        const percentageData = {
+            waterCoverage: 40,
+            sanitaryServices: 60,
+            schoolCoverage: 60,
+            electricCoverage: 50,
+            educatedPopulation: 80,
+            mobileUsers: 70,
+            healthCoverage: 70,
+            transport: 70,
+            agricultureCoverage: 60,
+            animalProduction: 45,
+            networkCoverage: 80,
+            houseCoverage: 50
+        };
+
+        function startCounter(id, value, isPercent = false) {
+            const el = document.getElementById(id);
+            if (!el) return;
+
+            const duration = 1000;
+            let startTime = null;
+
+            function animate(time) {
+                if (!startTime) startTime = time;
+                const progress = Math.min((time - startTime) / duration, 1);
+                const current = Math.round(progress * value);
+
+                el.textContent = isPercent ? `${current}%` : current.toLocaleString();
+
+                if (progress < 1) requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        const statsSection = document.getElementById('statistics');
+        if (statsSection) {
+            const observer = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting) {
+                    Object.entries(generalData).forEach(([k, v]) => startCounter(k, v));
+                    Object.entries(percentageData).forEach(([k, v]) => startCounter(k, v, true));
+                    observer.disconnect();
+                }
+            }, { threshold: 0.2 });
+
+            observer.observe(statsSection);
+        }
+*/
+    </script>
+    <script>
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // FIFO SLIDER LOGIC
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-item');
+        const progressBar = document.getElementById('slider-progress');
+
+        function nextSlide() {
+            // Remove active from current
+            slides[currentSlide].classList.remove('active');
+
+            // FIFO Indexing
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            // Add active to next
+            slides[currentSlide].classList.add('active');
+
+            // Reset Progress Bar
+            progressBar.style.transition = 'none';
+            progressBar.style.width = '0%';
+
+            setTimeout(() => {
+                progressBar.style.transition = 'width 5000ms linear';
+                progressBar.style.width = '100%';
+            }, 50);
+        }
+
+        // Start Slider
+        setInterval(nextSlide, 5000);
+        progressBar.style.transition = 'width 5000ms linear';
+        progressBar.style.width = '100%';
+
+        // Leadership Social Toggles
+        document.querySelectorAll('.plus-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const parent = this.closest('.relative');
+                const overlay = parent.querySelector('.social-overlay');
+                const isActive = this.classList.contains('active');
+
+                document.querySelectorAll('.plus-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.social-overlay').forEach(o => o.classList.remove('active'));
+
+                if (!isActive) {
+                    this.classList.add('active');
+                    overlay.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.plus-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.social-overlay').forEach(o => o.classList.remove('active'));
+        });
+    </script>
+</body>
+
+</html>

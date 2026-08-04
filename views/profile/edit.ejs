@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<div class="card" style="max-width:560px;">
+  <h1>Edit Profile</h1>
+  <form action="/profile/<%= profileUser.id %>/edit" method="POST" enctype="multipart/form-data">
+
+    <div class="profile-header" style="margin-bottom:6px;">
+      <% if (profileUser.profile_image) { %>
+        <img src="<%= profileUser.profile_image %>" alt="current photo" class="profile-photo" id="currentPhoto">
+      <% } else { %>
+        <div class="profile-photo profile-photo-placeholder" id="currentPhoto"><%= profileUser.name.charAt(0).toUpperCase() %></div>
+      <% } %>
+      <div>
+        <label for="profileImage" class="btn btn-secondary btn-small" style="cursor:pointer;">Change Profile Photo</label>
+        <input type="file" id="profileImage" name="profileImage" accept="image/*" style="display:none;">
+      </div>
+    </div>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= profileUser.name %>" required>
+
+    <label>Email</label>
+    <input type="text" value="<%= profileUser.email %>" disabled>
+
+    <label for="phone">Phone (contact)</label>
+    <input type="text" id="phone" name="phone" value="<%= profileUser.phone || '' %>">
+
+    <label for="bio">Biography</label>
+    <textarea id="bio" name="bio" placeholder="Tell people a bit about yourself"><%= profileUser.bio || '' %></textarea>
+
+    <label for="education">Educational Background</label>
+    <input type="text" id="education" name="education" value="<%= profileUser.education || '' %>" placeholder="e.g. BSc in Computer Science, Addis Ababa University">
+
+    <label for="occupation">Work / Office</label>
+    <input type="text" id="occupation" name="occupation" value="<%= profileUser.occupation || '' %>" placeholder="e.g. Software Engineer at ABC Company">
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" min="1" max="120" value="<%= profileUser.age || '' %>">
+
+    <label for="gender">Sex</label>
+    <select id="gender" name="gender">
+      <option value="">Prefer not to say</option>
+      <option value="male" <%= profileUser.gender === 'male' ? 'selected' : '' %>>Male</option>
+      <option value="female" <%= profileUser.gender === 'female' ? 'selected' : '' %>>Female</option>
+      <option value="other" <%= profileUser.gender === 'other' ? 'selected' : '' %>>Other</option>
+    </select>
+
+    <label for="address">Address (where you live)</label>
+    <input type="text" id="address" name="address" value="<%= profileUser.address || '' %>" placeholder="City, region, country">
+
+    <hr style="border:none; border-top:1px solid #e5e7eb; margin:8px 0;">
+    <p style="font-size:0.85rem; color:#6b7280;">Leave the password fields blank to keep your current password.</p>
+
+    <label for="newPassword">New Password</label>
+    <input type="password" id="newPassword" name="newPassword" minlength="6" placeholder="New password (optional)">
+
+    <label for="confirmNewPassword">Confirm New Password</label>
+    <input type="password" id="confirmNewPassword" name="confirmNewPassword" minlength="6" placeholder="Confirm new password">
+
+    <button type="submit" class="btn btn-primary" style="margin-top:10px;">Save Changes</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('profileImage').addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const el = document.getElementById('currentPhoto');
+    if (el.tagName === 'IMG') {
+      el.src = url;
+    } else {
+      const img = document.createElement('img');
+      img.src = url;
+      img.className = 'profile-photo';
+      img.id = 'currentPhoto';
+      el.replaceWith(img);
+    }
+  });
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,277 @@
+body {
+  font-size: 100%;
+  overflow-x: hidden;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 120px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all .25s ease;
+  z-index: 50;
+  text-transform: capitalize;
+}
+
+
+/* Change color of dropdown links on hover */
+.dropdown-menu a:hover {
+  background-color: #fa0909ff
+}
+
+/* Show the dropdown content on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Dropdown Menu Styles */
+
+.dropdown:hover>.dropdown-menu,
+.sub-dropdown:hover>.dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li {
+  list-style: none;
+}
+
+.dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: #374151;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.dropdown-menu li:last-child a {
+  border-bottom: none;
+}
+
+.dropdown-menu li a:hover {
+  background: #10b981;
+  color: white;
+  padding-left: 25px;
+}
+
+/* Sub-dropdown positioning */
+.sub-dropdown {
+  position: relative;
+}
+
+.sub-dropdown>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-left: 5px;
+}
+
+/* Chevron rotation on hover*/
+.dropdown:hover>a>i,
+.sub-dropdown:hover>a>i {
+  transform: rotate(180deg);
+}
+
+.sub-dropdown:hover>a>i {
+  transform: rotate(0deg);
+}
+
+li button:hover,
+nav a:hover,
+li a:hover,
+.dropdown:hover {
+  background-color: #10b981;
+}
+
+.group {
+  position: relative;
+}
+
+.service-menu {
+  background-color: #5910b9;
+}
+
+/* Styling for Scroll Buttons */
+.scroll-btn {
+  position: fixed;
+  right: 1.5rem;
+  background-color: #10b981;
+  /* Emerald 500 */
+  color: white;
+  border-radius: 9999px;
+  /* rounded-full */
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.scroll-btn.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#scrollTopBtn {
+  bottom: 5rem;
+}
+
+#scrollBottomBtn {
+  bottom: 2rem;
+}
+
+
+/* Ensure smooth scrolling when using the buttons */
+html {
+  scroll-behavior: smooth;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* Prevent overflow & scroll */
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* Search Overlay & Mobile Menu Transitions */
+#search-overlay,
+#mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#search-overlay.active,
+#mobile-menu.active {
+  max-height: 120vh;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+
+}
+
+/* Mobile menu scroll only */
+#mobile-menu {
+  max-height: 2vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* smooth iOS scrolling */
+}
+
+li {
+  padding: 7px 0;
+  /* Space between items */
+}
+
+/* Hide scroll buttons on small screens /
+@media (max-width: 768px) {
+  #scrollTopBtn,
+  #scrollBottomBtn {
+    display: none !important;
+  }
+}
+
+/* Default hidden state /
+#scrollTopBtn,
+#scrollBottomBtn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#scrollTopBtn.active,
+#scrollBottomBtn.active {
+  opacity: 1;
+  pointer-events: auto;
+}*/
+/* ================= HEADER ================= */
+header {
+  animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+#language-selector {
+
+  left: 90%;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  border: rgba(15, 213, 58, 0.8);
+  background: rgba(240, 31, 31, 0.8);
+  color: #05fa42;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#language-selector:hover {
+  background: rgba(240, 31, 31, 1);
+  color: #05fa42;
+  box-shadow: 0 0 10px rgba(240, 31, 31, 0.8);
+}
+
+#language-selector:focus {
+  outline: none;
+  border-color: #05fa42;
+  box-shadow: 0 0 15px rgba(5, 250, 66, 0.8);
+}
+
+.data {
+  background-color: #34495E;
+  height: 80px;
+  width: 100%;
+
+}
+
+textarea.form-input {
+  min-height: 120px;
+  resize: none;
+}
+
+.location {
+  width: 100%;
+  margin: auto;
+  padding: 20px 0;
+}
+
+.location iframe {
+  width: 100%;
+  height: 80vh;
+  border-radius: 0.5rem;
+}

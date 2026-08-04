@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+
+<h1>Messages</h1>
+<p style="color:#6b7280; margin-bottom:16px;">
+  Chat with the admin or with any other user.
+  <% if (totalUnread > 0) { %>
+    You have <strong><%= totalUnread %></strong> unread message<%= totalUnread === 1 ? '' : 's' %>.
+  <% } %>
+</p>
+
+<div class="card">
+  <% if (contacts.length === 0) { %>
+    <p class="empty-state">No other users to chat with yet.</p>
+  <% } else { %>
+    <div class="chat-contact-list">
+      <% contacts.forEach(c => { %>
+        <a href="/messages/<%= c.id %>" class="chat-contact-row">
+          <% if (c.profile_image) { %>
+            <img class="author-avatar-small" src="<%= c.profile_image %>" alt="<%= c.name %>">
+          <% } else { %>
+            <span class="author-avatar-small-placeholder"><%= c.name.charAt(0).toUpperCase() %></span>
+          <% } %>
+          <div class="chat-contact-info">
+            <div class="chat-contact-name">
+              <%= c.name %>
+              <span class="badge badge-<%= c.role %>"><%= c.role %></span>
+            </div>
+            <div class="chat-contact-preview">
+              <% if (c.lastMessage) { %>
+                <% if (c.lastMessage.body) { %>
+                  <%= c.lastMessage.body.length > 60 ? c.lastMessage.body.slice(0, 60) + '…' : c.lastMessage.body %>
+                <% } else if (c.lastMessage.attachment_type === 'voice') { %>
+                  🎤 Voice message
+                <% } else if (c.lastMessage.attachment_type === 'photo') { %>
+                  📷 Photo
+                <% } else { %>
+                  Say hello 👋
+                <% } %>
+              <% } else { %>
+                Say hello 👋
+              <% } %>
+            </div>
+          </div>
+          <% if (c.unread > 0) { %>
+            <span class="chat-unread-badge"><%= c.unread %></span>
+          <% } %>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+<style>
+  .chat-contact-list { display: flex; flex-direction: column; }
+  .chat-contact-row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 8px;
+    text-decoration: none; color: inherit; border-bottom: 1px solid #eef0f3;
+  }
+  .chat-contact-row:last-child { border-bottom: none; }
+  .chat-contact-row:hover { background: #f9fafb; }
+  .chat-contact-info { flex: 1; min-width: 0; }
+  .chat-contact-name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .chat-contact-preview { font-size: 0.85rem; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-unread-badge {
+    background: #2563eb; color: #fff; font-size: 0.75rem; font-weight: 700;
+    border-radius: 999px; min-width: 22px; height: 22px; display: flex;
+    align-items: center; justify-content: center; padding: 0 6px;
+  }
+</style>
+
+<%- include('../partials/footer') %>

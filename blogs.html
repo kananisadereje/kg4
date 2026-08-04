@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | Mayor's Office</title>
+    <link rel="stylesheet" href="all.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .top-bar {
+            background: #1a4a6e;
+            padding: 8px 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .top-bar a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .top-bar .vacancies-tenders {
+            display: flex;
+            gap: 15px;
+            margin-right: auto;
+        }
+
+        .top-bar .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .top-bar .contact-info {
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-bar .language-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .top-bar .language-selector a {
+            padding: 4px 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        /* Main Header */
+        .main-header {
+            background: #fff;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 70px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            padding: 10px 15px;
+            border: none;
+            outline: none;
+            width: 250px;
+        }
+
+        .search-box button {
+            background: #1a4a6e;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: #fff;
+            border-top: 1px solid #eee;
+            border-bottom: 2px solid #1a4a6e;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0 40px;
+            margin: 0;
+        }
+
+        .main-nav li {
+            position: relative;
+        }
+
+        .main-nav a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            background: #1a4a6e;
+            color: #fff;
+        }
+
+        .main-nav li:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .dropdown a {
+            padding: 12px 20px;
+            color: #333;
+        }
+
+        .dropdown a:hover {
+            background: #f0f0f0;
+            color: #1a4a6e;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a4a6e 0%, #2d6a9e 100%);
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 40px;
+            background: #fff;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+
+        .breadcrumb a {
+            color: #1a4a6e;
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: #666;
+        }
+
+        /* Page Title */
+        .page-title {
+            padding: 20px 40px;
+            border-bottom: 2px solid #1a4a6e;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            font-size: 28px;
+            color: #1a4a6e;
+        }
+
+        /* Blog Grid Container */
+        .blogs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 40px;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .blog-card-content {
+            padding: 20px;
+        }
+
+        .blog-card-date {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .blog-card-title {
+            font-size: 18px;
+            color: #1a4a6e;
+            margin-bottom: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .blog-card-category {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .blog-card-excerpt {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .blog-card-link {
+            display: inline-block;
+            color: #1a4a6e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .blog-card-link:hover {
+            color: #2d6a9e;
+        }
+
+        .blog-card-link::after {
+            content: ' \2192';
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover {
+            background: #1a4a6e;
+            color: #fff;
+            border-color: #1a4a6e;
+        }
+
+        .pagination .current {
+            background: #1a4a6e;
+            color: #fff;
+            border-color: #1a4a6e;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a4a6e;
+            color: #fff;
+            padding: 50px 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.2);
+            text-align: center;
+            line-height: 35px;
+            border-radius: 50%;
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+            .main-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                display: none;
+            }
+            .mobile-menu-toggle {
+                display: block;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="vacancies-tenders">
+            <a href="vacancies.html">Vacancies</a>
+            <a href="tenders.html">Tenders</a>
+        </div>
+        <div class="social-links">
+            <a href="https://facebook.com/MayorOfficeAA" target="_blank">Facebook</a>
+            <a href="https://twitter.com/AdanechAbiebie" target="_blank">Twitter</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+        </div>
+        <div class="contact-info">
+            <a href="mailto:Info@aacmo.gov.et">Info@aacmo.gov.et</a>
+            <a href="tel:0118126815">0118126815</a>
+        </div>
+        <div class="language-selector">
+            <a href="?lang=en">English</a>
+            <a href="?lang=am">አማርኛ</a>
+            <a href="?lang=om">Afaan Oromo</a>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="logo">
+            <img src="https://addismayor.gov.et/uploads/Setting/mayors-office-2024-01-18-65a9005d7757f.png" alt="Mayor's Office Logo">
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search here...">
+            <button type="button">Search</button>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <button class="mobile-menu-toggle">☰</button>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="blogs.html" class="active">News</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="galleries.html">The new face of Addis</a></li>
+            <li>
+                <a href="#">City Administration</a>
+                <div class="dropdown">
+                    <a href="coordinators.html">Deputy Mayors</a>
+                    <a href="cabinets.html">Cabinet Members</a>
+                    <a href="cityprojects.html">Addis Ababa Mega Projects</a>
+                    <a href="aboutus.html">About Us</a>
+                    <a href="history.html">Our History</a>
+                    <a href="events.html">Events</a>
+                    <a href="publications.html">Publications</a>
+                </div>
+            </li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>News</h1>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><span>/</span></li>
+            <li><span>News</span></li>
+        </ul>
+    </div>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <h1>News</h1>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="blogs-container">
+        <div class="blog-grid">
+            <!-- Blog Post 1 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69e08d38db972.1227.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 16, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt"></p>
+                    <a class="blog-card-link" href="blogs/detail/572.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 2 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69de091e848f9.1220.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 14, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt"></p>
+                    <a class="blog-card-link" href="blogs/detail/571.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 3 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69de06e4a05a8.1212.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 14, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt"></p>
+                    <a class="blog-card-link" href="blogs/detail/570.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 4 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69d7685a71cda.1207.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 09, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt">On the occasion of the upcoming Easter holiday,</p>
+                    <a class="blog-card-link" href="blogs/detail/569.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 5 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69d7674ea873e.1198.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 09, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt"></p>
+                    <a class="blog-card-link" href="blogs/detail/568.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 6 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69d3a9c36412a.1190.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 06, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt"></p>
+                    <a class="blog-card-link" href="blogs/detail/567.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 7 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69d3a53bf25c4.1182.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 06, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt">Delivered in record time, the Kazanchis Sports Par...</p>
+                    <a class="blog-card-link" href="blogs/detail/566.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 8 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69d3a27ca136a.1177.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 06, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt"></p>
+                    <a class="blog-card-link" href="blogs/detail/565.html">Continue Reading</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 9 -->
+            <article class="blog-card">
+                <img class="blog-card-image" src="https://addismayor.gov.et/uploads/Blog/69d39fedddbe7.1176.jpg" alt="Blog Image">
+                <div class="blog-card-content">
+                    <div class="blog-card-date">April 06, 2026</div>
+                    <div class="blog-card-category">Current Affairs</div>
+                    <h2 class="blog-card-title"></h2>
+                    <p class="blog-card-excerpt">he House of People's Representatives has adopted t...</p>
+                    <a class="blog-card-link" href="blogs/detail/564.html">Continue Reading</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <span>&laquo;</span>
+            <span class="current">1</span>
+            <a href="?page=2">2</a>
+            <a href="?page=3">3</a>
+            <a href="?page=4">4</a>
+            <a href="?page=5">5</a>
+            <a href="?page=6">6</a>
+            <a href="?page=7">7</a>
+            <a href="?page=8">8</a>
+            <a href="?page=9">9</a>
+            <a href="?page=10">10</a>
+            <span>...</span>
+            <a href="?page=45">45</a>
+            <a href="?page=46">46</a>
+            <a href="?page=2">&raquo;</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <img src="https://addismayor.gov.et/uploads/Setting/mayors-office-2024-01-18-65a9005d77f4a.png" alt="Mayor's Office Logo" style="height: 50px; margin-bottom: 15px;">
+                <h3>Mayor Office, Addis Ababa</h3>
+                <div class="footer-social">
+                    <a href="https://facebook.com/MayorOfficeAA">Facebook</a>
+                    <a href="https://twitter.com/AdanechAbiebie">Twitter</a>
+                    <a href="https://youtube.com">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="coordinators.html">Deputy Mayors</a></li>
+                    <li><a href="cabinets.html">Cabinet Members</a></li>
+                    <li><a href="cityprojects.html">Addis Ababa Mega Projects</a></li>
+                    <li><a href="history.html">Our History</a></li>
+                    <li><a href="publications.html">Publications</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li><a href="publications.html">Publications</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Addis Ababa, Ethiopia</p>
+                <p><a href="mailto:Info@aacmo.gov.et">Info@aacmo.gov.et</a></p>
+                <p><a href="tel:0118126815">0118126815</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Mayor's Office 2026. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            const nav = document.querySelector('.main-nav ul');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Search functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const query = document.querySelector('.search-box input').value;
+            if (query) {
+                window.location.href = 'search.html?q=' + encodeURIComponent(query);
+            }
+        });
+    </script>
+</body>
+</html>

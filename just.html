@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justice and Peace Sector - Gefersa Gujee</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Background */
+        .hero-bg {
+            background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M30 10 L50 30 L30 50 L10 30 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        /* Card Effects */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Sector Cards */
+        .sector-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid #7c3aed;
+            transition: all 0.3s ease;
+        }
+
+        .sector-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #7c3aed, #4c1d95);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .sector-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .sector-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(124, 58, 237, 0.2);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            max-height: 700px;
+        }
+
+        /* Hamburger */
+        .hamburger-line {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Stats Card */
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #7c3aed;
+        }
+
+        /* Form Styles */
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: #7c3aed;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #4c1d95;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #7c3aed;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #7c3aed;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        /* Section Padding */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 50px 0;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #ede9fe;
+            color: #4c1d95;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tab Navigation */
+        .tab-button {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            color: #7c3aed;
+            border-bottom-color: #7c3aed;
+        }
+
+        .tab-button:hover {
+            color: #7c3aed;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Service Icons */
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #7c3aed, #4c1d95);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 8px;
+            bottom: -30px;
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #7c3aed;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #7c3aed;
+        }
+
+        /* Counter Animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-count {
+            animation: countUp 0.5s ease;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50">
+  <div class="wrapper"><!-- Header & Navigation -->
+   <header class="bg-white shadow-md sticky top-0 z-50">
+    <nav class="container mx-auto px-4 py-4">
+     <div class="flex justify-between items-center"><!-- Logo/Brand -->
+      <div class="flex items-center space-x-3">
+       <div class="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center"><i class="fas fa-balance-scale text-white text-xl"></i>
+       </div>
+       <div>
+        <h1 id="site-title" class="text-xl font-bold text-purple-700">Justice and Peace Sector</h1>
+        <p class="text-xs text-gray-500">Gefersa Gujee Sub-City</p>
+       </div>
+      </div><!-- Desktop Navigation -->
+      <div class="hidden md:flex space-x-6 items-center"><a href="#home" class="hover:text-purple-700 font-medium transition">Home</a> <a href="#sectors" class="hover:text-purple-700 font-medium transition">Sectors</a> <a href="#about" class="hover:text-purple-700 font-medium transition">About</a> <a href="#services" class="hover:text-purple-700 font-medium transition">Services</a> <a href="#contact" class="bg-purple-700 text-white px-6 py-2 rounded-full hover:bg-purple-900 transition">Contact Us</a>
+      </div><!-- Mobile Menu Button -->
+      <div class="md:hidden hamburger" id="hamburger">
+       <div class="hamburger-line bg-gray-800"></div>
+       <div class="hamburger-line bg-gray-800"></div>
+       <div class="hamburger-line bg-gray-800"></div>
+      </div>
+     </div><!-- Mobile Navigation -->
+     <div class="mobile-menu md:hidden" id="mobileMenu">
+      <div class="pt-4 pb-2 space-y-2"><a href="#home" class="block py-2 px-4 hover:bg-purple-50 rounded transition">Home</a> <a href="#sectors" class="block py-2 px-4 hover:bg-purple-50 rounded transition">Sectors</a> <a href="#about" class="block py-2 px-4 hover:bg-purple-50 rounded transition">About</a> <a href="#services" class="block py-2 px-4 hover:bg-purple-50 rounded transition">Services</a> <a href="#contact" class="block py-2 px-4 bg-purple-700 text-white rounded transition">Contact Us</a>
+      </div>
+     </div>
+    </nav>
+   </header><!-- Hero Section -->
+   <section id="home" class="hero-bg text-white section-padding">
+    <div class="container mx-auto px-4 text-center relative z-10">
+     <div class="max-w-4xl mx-auto">
+      <h2 id="hero-heading" class="text-5xl md:text-6xl font-bold mb-6">Justice, Peace, and Security for All</h2>
+      <p id="hero-subtitle" class="text-xl md:text-2xl mb-8">Comprehensive legal services, conflict resolution, community safety, and judicial excellence serving Gefersa Gujee Sub-City</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center"><button id="cta-button" class="btn-primary text-lg">Explore Our Sectors</button> <button class="btn-secondary text-lg">Report an Issue</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Statistics Section -->
+   <section class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="stats-card"><i class="fas fa-gavel text-4xl text-purple-700 mb-3"></i>
+       <div class="stat-number" data-target="2847">
+        0
+       </div>
+       <p class="text-gray-600 font-medium">Cases Resolved</p>
+       <p class="text-xs text-gray-500 mt-1">This year</p>
+      </div>
+      <div class="stats-card"><i class="fas fa-handshake text-4xl text-purple-700 mb-3"></i>
+       <div class="stat-number" data-target="1523">
+        0
+       </div>
+       <p class="text-gray-600 font-medium">Mediations</p>
+       <p class="text-xs text-gray-500 mt-1">Successful resolutions</p>
+      </div>
+      <div class="stats-card"><i class="fas fa-shield-alt text-4xl text-purple-700 mb-3"></i>
+       <div class="stat-number" data-target="98">
+        0
+       </div>
+       <p class="text-gray-600 font-medium">Safety Rate (%)</p>
+       <p class="text-xs text-gray-500 mt-1">Community security</p>
+      </div>
+      <div class="stats-card"><i class="fas fa-users text-4xl text-purple-700 mb-3"></i>
+       <div class="stat-number" data-target="12450">
+        0
+       </div>
+       <p class="text-gray-600 font-medium">Citizens Served</p>
+       <p class="text-xs text-gray-500 mt-1">Total beneficiaries</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Four Sectors Section -->
+   <section id="sectors" class="section-padding bg-gray-50">
+    <div class="container mx-auto px-4">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Four Sectors</h2>
+      <p class="text-lg text-gray-600">Comprehensive services across administration, peace, security, and justice</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8"><!-- Administration Sector -->
+      <div class="sector-card">
+       <div class="flex items-start space-x-4 mb-6">
+        <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-file-alt text-white text-2xl"></i>
+        </div>
+        <div>
+         <h3 id="administration-title" class="text-2xl font-bold text-gray-800 mb-2">Administration Sector</h3>
+         <p class="text-purple-700 font-semibold text-sm">Legal &amp; Administrative Services</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mb-6">Manages legal documentation, administrative processes, record-keeping, and coordination of justice sector operations for efficient public service delivery.</p>
+       <div class="space-y-3">
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Document Management:</strong> Legal records, case files, and administrative documents</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Coordination:</strong> Inter-departmental communication and process management</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Public Services:</strong> Licensing, permits, and administrative assistance</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Reporting:</strong> Statistics, analytics, and performance monitoring</p>
+        </div>
+       </div>
+       <div class="mt-6"><button class="btn-primary w-full">Learn More</button>
+       </div>
+      </div><!-- Peace Sector -->
+      <div class="sector-card">
+       <div class="flex items-start space-x-4 mb-6">
+        <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-dove text-white text-2xl"></i>
+        </div>
+        <div>
+         <h3 id="peace-title" class="text-2xl font-bold text-gray-800 mb-2">Peace Sector</h3>
+         <p class="text-purple-700 font-semibold text-sm">Conflict Resolution &amp; Mediation</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mb-6">Facilitates peaceful conflict resolution through mediation, community dialogue, traditional reconciliation methods, and preventive peacebuilding initiatives.</p>
+       <div class="space-y-3">
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Mediation Services:</strong> Dispute resolution between individuals and groups</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Community Dialogue:</strong> Forums for peaceful discussion and reconciliation</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Traditional Justice:</strong> Support for elders' councils and cultural mediation</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Prevention Programs:</strong> Peace education and early intervention initiatives</p>
+        </div>
+       </div>
+       <div class="mt-6"><button class="btn-primary w-full">Learn More</button>
+       </div>
+      </div><!-- Militia Sector -->
+      <div class="sector-card">
+       <div class="flex items-start space-x-4 mb-6">
+        <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-shield-alt text-white text-2xl"></i>
+        </div>
+        <div>
+         <h3 id="militia-title" class="text-2xl font-bold text-gray-800 mb-2">Militia Sector</h3>
+         <p class="text-purple-700 font-semibold text-sm">Community Security &amp; Protection</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mb-6">Ensures community safety through local security forces, neighborhood watch programs, emergency response coordination, and crime prevention initiatives.</p>
+       <div class="space-y-3">
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Community Patrols:</strong> Regular security presence in neighborhoods</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Emergency Response:</strong> Rapid deployment for security incidents</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Crime Prevention:</strong> Awareness programs and safety education</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Coordination:</strong> Collaboration with police and federal security</p>
+        </div>
+       </div>
+       <div class="mt-6"><button class="btn-primary w-full">Learn More</button>
+       </div>
+      </div><!-- Court Sector -->
+      <div class="sector-card">
+       <div class="flex items-start space-x-4 mb-6">
+        <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-gavel text-white text-2xl"></i>
+        </div>
+        <div>
+         <h3 id="court-title" class="text-2xl font-bold text-gray-800 mb-2">Court Sector</h3>
+         <p class="text-purple-700 font-semibold text-sm">Judicial Services &amp; Legal Process</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mb-6">Administers justice through fair and impartial judicial proceedings, handles civil and criminal cases, and ensures access to legal representation and court services.</p>
+       <div class="space-y-3">
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Case Processing:</strong> Efficient handling of civil and criminal matters</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Legal Aid:</strong> Support for citizens requiring legal assistance</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Court Administration:</strong> Scheduling, record-keeping, and case management</p>
+        </div>
+        <div class="flex items-start space-x-3"><i class="fas fa-check-circle text-purple-700 mt-1"></i>
+         <p class="text-gray-700"><strong>Justice Access:</strong> Ensuring fair and timely legal proceedings</p>
+        </div>
+       </div>
+       <div class="mt-6"><button class="btn-primary w-full">Learn More</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+     <div class="max-w-4xl mx-auto text-center mb-12">
+      <h2 id="about-title" class="text-4xl font-bold text-gray-800 mb-6">About Justice and Peace Sector</h2>
+      <p class="text-lg text-gray-600 leading-relaxed">The Justice and Peace Sector serves as the cornerstone of legal, security, and conflict resolution services in Gefersa Gujee Sub-City. Through our four integrated sectors—Administration, Peace, Militia, and Court—we provide comprehensive support to ensure justice, maintain peace, and protect our community.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-purple-50 p-8 rounded-xl">
+       <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center mb-4 mx-auto"><i class="fas fa-bullseye text-white text-2xl"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-3 text-center">Our Mission</h3>
+       <p class="text-gray-600 text-center">To ensure justice, peace, and security for all residents through fair legal processes, effective conflict resolution, and community protection.</p>
+      </div>
+      <div class="bg-purple-50 p-8 rounded-xl">
+       <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center mb-4 mx-auto"><i class="fas fa-eye text-white text-2xl"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-3 text-center">Our Vision</h3>
+       <p class="text-gray-600 text-center">A safe, just, and peaceful community where conflicts are resolved peacefully, rights are protected, and every citizen has access to justice.</p>
+      </div>
+      <div class="bg-purple-50 p-8 rounded-xl">
+       <div class="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center mb-4 mx-auto"><i class="fas fa-gem text-white text-2xl"></i>
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-3 text-center">Our Values</h3>
+       <p class="text-gray-600 text-center">Fairness, integrity, transparency, community engagement, cultural sensitivity, and commitment to upholding the rule of law.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="services" class="section-padding bg-gray-50">
+    <div class="container mx-auto px-4">
+     <div class="text-center mb-12">
+      <h2 id="services-title" class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+      <p class="text-lg text-gray-600">Comprehensive legal, peace, security, and judicial services</p>
+     </div><!-- Tabbed Services -->
+     <div class="max-w-5xl mx-auto">
+      <div class="flex flex-wrap justify-center border-b-2 border-gray-200 mb-8"><button class="tab-button active" data-tab="all">All Services</button> <button class="tab-button" data-tab="legal">Legal Services</button> <button class="tab-button" data-tab="peace">Peace Services</button> <button class="tab-button" data-tab="security">Security Services</button>
+      </div><!-- All Services Tab -->
+      <div id="tab-all" class="tab-content active">
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-file-contract text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Legal Documentation</h3>
+         <p class="text-gray-600 mb-3">Contract preparation, notarization, and legal document processing services.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-users text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Conflict Mediation</h3>
+         <p class="text-gray-600 mb-3">Professional mediation services for disputes and conflicts resolution.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-user-shield text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Security Patrols</h3>
+         <p class="text-gray-600 mb-3">Community patrol services and neighborhood watch coordination.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-balance-scale-right text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Court Proceedings</h3>
+         <p class="text-gray-600 mb-3">Civil and criminal case hearings with fair judicial process.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-hands-helping text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Legal Aid</h3>
+         <p class="text-gray-600 mb-3">Free legal assistance and representation for eligible citizens.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Emergency Response</h3>
+         <p class="text-gray-600 mb-3">24/7 emergency security response and incident management.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+       </div>
+      </div><!-- Legal Services Tab -->
+      <div id="tab-legal" class="tab-content">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-file-contract text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Legal Documentation</h3>
+         <p class="text-gray-600 mb-3">Contract preparation, notarization, and legal document processing services.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-balance-scale-right text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Court Proceedings</h3>
+         <p class="text-gray-600 mb-3">Civil and criminal case hearings with fair judicial process.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-hands-helping text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Legal Aid</h3>
+         <p class="text-gray-600 mb-3">Free legal assistance and representation for eligible citizens.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+       </div>
+      </div><!-- Peace Services Tab -->
+      <div id="tab-peace" class="tab-content">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-users text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Conflict Mediation</h3>
+         <p class="text-gray-600 mb-3">Professional mediation services for disputes and conflicts resolution.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-comment-dots text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Community Dialogue</h3>
+         <p class="text-gray-600 mb-3">Facilitated forums for peaceful discussion and reconciliation.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+       </div>
+      </div><!-- Security Services Tab -->
+      <div id="tab-security" class="tab-content">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-user-shield text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Security Patrols</h3>
+         <p class="text-gray-600 mb-3">Community patrol services and neighborhood watch coordination.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+        <div class="hover-card bg-white p-6 rounded-xl shadow-md">
+         <div class="service-icon"><i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+         </div>
+         <h3 class="text-xl font-bold text-gray-800 mb-2">Emergency Response</h3>
+         <p class="text-gray-600 mb-3">24/7 emergency security response and incident management.</p><a href="#contact" class="text-purple-700 font-semibold hover:text-purple-900">Request Service →</a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+     <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+       <h2 id="contact-title" class="text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+       <p class="text-lg text-gray-600">Reach out to our justice and peace team for assistance</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"><!-- Contact Info -->
+       <div class="space-y-6">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-purple-700 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-white"></i>
+         </div>
+         <div>
+          <h4 class="font-bold text-gray-800 mb-1">Office Location</h4>
+          <p class="text-gray-600">Gefersa Gujee Sub-City<br>
+           Justice and Peace Sector<br>
+           Addis Ababa, Ethiopia</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-purple-700 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-white"></i>
+         </div>
+         <div>
+          <h4 class="font-bold text-gray-800 mb-1">Phone Numbers</h4>
+          <p class="text-gray-600">Main: +251 11 345 6789<br>
+           Emergency: +251 11 999 8888</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-purple-700 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-white"></i>
+         </div>
+         <div>
+          <h4 class="font-bold text-gray-800 mb-1">Email Address</h4>
+          <p class="text-gray-600">justice@gefersagujee.gov.et<br>
+           peace@gefersagujee.gov.et</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-purple-700 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-white"></i>
+         </div>
+         <div>
+          <h4 class="font-bold text-gray-800 mb-1">Working Hours</h4>
+          <p class="text-gray-600">Monday - Friday: 8:00 AM - 5:00 PM<br>
+           Emergency Services: 24/7</p>
+         </div>
+        </div>
+       </div><!-- Contact Form -->
+       <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+        <form id="contactForm">
+         <div class="mb-4"><label for="name" class="block text-gray-700 font-semibold mb-2">Full Name *</label> <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+         </div>
+         <div class="mb-4"><label for="email" class="block text-gray-700 font-semibold mb-2">Email Address *</label> <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+         </div>
+         <div class="mb-4"><label for="phone" class="block text-gray-700 font-semibold mb-2">Phone Number</label> <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number">
+         </div>
+         <div class="mb-4"><label for="sector" class="block text-gray-700 font-semibold mb-2">Related Sector *</label> <select id="sector" class="form-input" required> <option value="">Select a sector</option> <option value="administration">Administration Sector</option> <option value="peace">Peace Sector</option> <option value="militia">Militia Sector</option> <option value="court">Court Sector</option> <option value="general">General Inquiry</option> </select>
+         </div>
+         <div class="mb-6"><label for="message" class="block text-gray-700 font-semibold mb-2">Message *</label> <textarea id="message" rows="4" class="form-input" placeholder="Describe your inquiry or concern..." required></textarea>
+         </div><button type="submit" class="btn-primary w-full"> <i class="fas fa-paper-plane mr-2"></i> Send Message </button>
+         <div class="success-message" id="successMessage"><i class="fas fa-check-circle mr-2"></i> Thank you! Your message has been received. We'll respond within 24 hours.
+         </div>
+        </form>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center space-x-3 mb-4">
+        <div class="w-10 h-10 bg-purple-700 rounded-full flex items-center justify-center"><i class="fas fa-balance-scale text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold">Justice &amp; Peace</h3>
+       </div>
+       <p class="text-gray-400">Serving justice, building peace, and ensuring security for Gefersa Gujee Sub-City.</p>
+      </div>
+      <div>
+       <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+       <ul class="space-y-2">
+        <li><a href="#sectors" class="text-gray-400 hover:text-purple-400 transition">Our Sectors</a></li>
+        <li><a href="#about" class="text-gray-400 hover:text-purple-400 transition">About Us</a></li>
+        <li><a href="#services" class="text-gray-400 hover:text-purple-400 transition">Services</a></li>
+        <li><a href="#contact" class="text-gray-400 hover:text-purple-400 transition">Contact</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-lg font-bold mb-4">Four Sectors</h4>
+       <ul class="space-y-2">
+        <li><a href="#sectors" class="text-gray-400 hover:text-purple-400 transition">Administration</a></li>
+        <li><a href="#sectors" class="text-gray-400 hover:text-purple-400 transition">Peace</a></li>
+        <li><a href="#sectors" class="text-gray-400 hover:text-purple-400 transition">Militia</a></li>
+        <li><a href="#sectors" class="text-gray-400 hover:text-purple-400 transition">Court</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-lg font-bold mb-4">Follow Us</h4>
+       <div class="flex space-x-4"><a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-purple-700 transition"> <i class="fab fa-facebook-f"></i> </a> <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-purple-700 transition"> <i class="fab fa-twitter"></i> </a> <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-purple-700 transition"> <i class="fab fa-linkedin-in"></i> </a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+      <p>© 2024 Justice and Peace Sector - Gefersa Gujee Sub-City. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: "Justice and Peace Sector",
+            hero_heading: "Justice, Peace, and Security for All",
+            hero_subtitle: "Comprehensive legal services, conflict resolution, community safety, and judicial excellence serving Gefersa Gujee Sub-City",
+            cta_button_text: "Explore Our Sectors",
+            administration_title: "Administration Sector",
+            peace_title: "Peace Sector",
+            militia_title: "Militia Sector",
+            court_title: "Court Sector",
+            about_title: "About Justice and Peace Sector",
+            services_title: "Our Services",
+            contact_title: "Contact Us",
+            primary_color: "#7c3aed",
+            secondary_color: "#4c1d95",
+            background_color: "#f9fafb"
+        };
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = document.querySelectorAll('#mobileMenu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for counter animation
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        if (counter.textContent === '0') {
+                            animateCounter(counter);
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats-card').parentElement.parentElement;
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // CTA Button Scroll
+        const ctaButton = document.getElementById('cta-button');
+        ctaButton.addEventListener('click', () => {
+            document.getElementById('sectors').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Tab Navigation
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(`tab-${targetTab}`).classList.add('active');
+            });
+        });
+
+        // Contact Form Handling
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate form
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const sector = document.getElementById('sector').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !sector || !message) {
+                return;
+            }
+
+            // Show success message
+            successMessage.classList.add('show');
+
+            // Reset form
+            contactForm.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // Config Change Handler
+        async function onConfigChange(config) {
+            const siteTitle = config.site_title || defaultConfig.site_title;
+            const heroHeading = config.hero_heading || defaultConfig.hero_heading;
+            const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+            const ctaButtonText = config.cta_button_text || defaultConfig.cta_button_text;
+            const administrationTitle = config.administration_title || defaultConfig.administration_title;
+            const peaceTitle = config.peace_title || defaultConfig.peace_title;
+            const militiaTitle = config.militia_title || defaultConfig.militia_title;
+            const courtTitle = config.court_title || defaultConfig.court_title;
+            const aboutTitle = config.about_title || defaultConfig.about_title;
+            const servicesTitle = config.services_title || defaultConfig.services_title;
+            const contactTitle = config.contact_title || defaultConfig.contact_title;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+
+            // Update text content
+            const siteTitleEl = document.getElementById('site-title');
+            if (siteTitleEl) siteTitleEl.textContent = siteTitle;
+
+            const heroHeadingEl = document.getElementById('hero-heading');
+            if (heroHeadingEl) heroHeadingEl.textContent = heroHeading;
+
+            const heroSubtitleEl = document.getElementById('hero-subtitle');
+            if (heroSubtitleEl) heroSubtitleEl.textContent = heroSubtitle;
+
+            const ctaButtonEl = document.getElementById('cta-button');
+            if (ctaButtonEl) ctaButtonEl.textContent = ctaButtonText;
+
+            const administrationTitleEl = document.getElementById('administration-title');
+            if (administrationTitleEl) administrationTitleEl.textContent = administrationTitle;
+
+            const peaceTitleEl = document.getElementById('peace-title');
+            if (peaceTitleEl) peaceTitleEl.textContent = peaceTitle;
+
+            const militiaTitleEl = document.getElementById('militia-title');
+            if (militiaTitleEl) militiaTitleEl.textContent = militiaTitle;
+
+            const courtTitleEl = document.getElementById('court-title');
+            if (courtTitleEl) courtTitleEl.textContent = courtTitle;
+
+            const aboutTitleEl = document.getElementById('about-title');
+            if (aboutTitleEl) aboutTitleEl.textContent = aboutTitle;
+
+            const servicesTitleEl = document.getElementById('services-title');
+            if (servicesTitleEl) servicesTitleEl.textContent = servicesTitle;
+
+            const contactTitleEl = document.getElementById('contact-title');
+            if (contactTitleEl) contactTitleEl.textContent = contactTitle;
+
+            // Update colors
+            document.querySelectorAll('.btn-primary').forEach(btn => {
+                btn.style.backgroundColor = primaryColor;
+            });
+
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                stat.style.color = primaryColor;
+            });
+
+            document.body.style.backgroundColor = backgroundColor;
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["site_title", config.site_title || defaultConfig.site_title],
+                    ["hero_heading", config.hero_heading || defaultConfig.hero_heading],
+                    ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                    ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
+                    ["administration_title", config.administration_title || defaultConfig.administration_title],
+                    ["peace_title", config.peace_title || defaultConfig.peace_title],
+                    ["militia_title", config.militia_title || defaultConfig.militia_title],
+                    ["court_title", config.court_title || defaultConfig.court_title],
+                    ["about_title", config.about_title || defaultConfig.about_title],
+                    ["services_title", config.services_title || defaultConfig.services_title],
+                    ["contact_title", config.contact_title || defaultConfig.contact_title]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9acd7eece7f7e191',t:'MTc2NTU0NTM4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

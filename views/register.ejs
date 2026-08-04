@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<div class="card auth-box">
+  <h1>Create an Account</h1>
+  <form action="/register" method="POST">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone (optional, for contact)</label>
+    <input type="text" id="phone" name="phone" placeholder="e.g. +251 9xx xxx xxx">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" minlength="6" required>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" minlength="6" required>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+  <p class="link-line">Already have an account? <a href="/login">Login here</a></p>
+</div>
+
+<%- include('partials/footer') %>

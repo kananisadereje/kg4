@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Sh.jpg">
+    <title> Our Leaders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="all.css">
+    <link rel="stylesheet" href="leader.css">
+    <style>
+        /* Animations for Team Cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .stagger-1 {
+            animation-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            animation-delay: 0.4s;
+        }
+
+        /* Ensure the overlay appears on hover since tailwind group-hover was missing opacity-100 */
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50  text-gray-800 font-sans ">
+    <!-- Top Bar -->
+    <div class="data mx-auto bg-green border-b border-gray-200 text-xs py-2">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="os.jpg" alt="Oromia Admin StateLogo"
+                class=" h-16 w-16 rounded-full object-cover border-2 border-emerald-500 ">
+            <p data-key="admin_state" class="text-xs sm:text-base font-bold text-white text-center flex-grow uppercase">
+                Oromia
+                Administration State</p>
+            <div class="flex items-center space-x-5">
+                <div id="datetime" class="text-xs sm:text-sm text-white">
+                    <span id="dayname"></span> <span id="daynum"></span> <span id="month"></span> <span
+                        id="year"></span>,
+                    <span id="hours"></span>:<span id="minutes"></span>:<span id="seconds"></span>
+                    <span id="period"></span>
+
+                </div>
+                <!--<i class="fa-solid fa-globe"></i>-->
+
+                <select id="language-selector"
+                    class="bg-white border border-white rounded px-2 py-1 cursor-pointer outline-none focus:ring-1 focus:ring-emerald-500">
+                    <option value="en">English</option>
+                    <option value="om">Afaan Oromo</option>
+                    <option value="am">Amharic</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <!-- Header & Navigation Section -->
+    <header class="shadow-md bg-white sticky top-0 z-30">
+
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <img src="sh.jpg" alt="logo" class="h-14 w-14 rounded-full object-cover border-2 border-emerald-500">
+            <a href="" class="flex items-center gap-3"></a>
+
+            <span data-key="city_admin"
+                class=" sm:block font-bold text-emerald-800 text-sm uppercase tracking-tight">Shaggar City
+                Administration Gafarsaa Gujee sub-city</span>
+
+
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="index" class="hover:text-emerald-600 font-medium uppercase" data-key="nav_home">HOME</a>
+
+                <!-- About Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_about">
+                        ABOUT
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about" data-key="nav_about">About Us</a></li>
+                        <li><a href="message" data-key="nav_message">Messages from leaders</a></li>
+                        <li><a href="history" data-key="nav_history">Our History</a></li>
+                        <li><a href="service" data-key="nav_ser"> Our Service</a></li>
+
+                    </ul>
+                </div>
+                <!-- Administration Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="nav_admin">
+                        ADMINISTRATION
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_woreda">Woreda <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="egdu-woreda.html" data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda.html" data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda.html" data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda.html" data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+                        <li class="sub-dropdown">
+                            <a href="#" class="justify-between" data-key="nav_sector">Clustered Offices <i
+                                    class="fa-solid fa-chevron-right text-[10px]"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="Administration-Cluster.html" data-key="adc">Administration Cluster</a></li>
+                                <li><a href="Agriculture-Cluster.html" data-key="agc">Agriculture Cluster</a></li>
+                                <li><a href="Economic-Cluster.html" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster.html" data-key="asc">Administration and service cluster</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li><a href="leader" data-key="nav_leader">Our Leaders</a></li>
+                    </ul>
+                </div>
+
+                <!-- E-Service Dropdown -->
+                <div class="relative dropdown group">
+                    <a href="#" class="dropdown-toggle flex items-center hover:text-emerald-600 font-medium uppercase"
+                        data-key="project">
+                        project
+                        <i
+                            class="fa-solid fa-chevron-down text-xs ml-2 transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="project" data-key="project">project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </div>
+
+
+
+                <a href="news" class="hover:text-emerald-600 font-medium text-sm uppercase" data-key="nav_news">NEWS</a>
+                <a href="contact" class="hover:text-emerald-600 font-medium text-sm uppercase"
+                    data-key="nav_contact">CONTACT</a>
+
+                <a href="#" id="search-btn" class="p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                    aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i> </a>
+
+            </div>
+
+            <!-- Action Icons -->
+
+            <button id="menu-btn" class="md:hidden p-2 hover:bg-gray-10 rounded-full text-gray-600"
+                aria-label="Toggle Menu">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP SEARCH OVERLAY -->
+        <div id="search-overlay"
+            class="absolute left-0 top-full w-full bg-white border-b border-gray-200 px-6 py-10 shadow-2xl z-40">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-key="g_search">General
+                        Search</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <form onsubmit="return handleSearch(event, 'desktop-input')" class="relative">
+                    <input id="desktop-input" type="text" placeholder="Type to search..." data-key="t_search"
+                        class="w-full border border-gray-300 rounded-lg py-3 px-5 outline-none focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button type="submit" class="absolute right-4 top-3.5 text-emerald-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU top-0 left-0 h-[calc(110vh-160px)] md:hidden bg-white w-full border-t border-gray-100 shadow-xl overflow-y-auto -->
+
+        <div id="mobile-menu" class=" top-0 left-0 w-full
+         h-[calc(110vh-160px)]
+         overflow-y-auto
+         bg-white shadow-lg p-8
+         z-50 md:hidden transition-all duration-300 ">
+            <div class="p-4 bg-gray-50 border-b">
+                <form onsubmit="return handleSearch(event, 'mobile-input')" class="relative">
+                    <input id="mobile-input" type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 rounded-lg py-2 px-4 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="absolute right-3 top-2.5 text-gray-400"><i
+                            class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <ul class="p-4 space-y-1">
+                <li><a href="index" class="block py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase"
+                        data-key="nav_home">home</a></li>
+
+                <!-- About Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-about')" data-key="nav_about"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        About Us<i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-about" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="about" class="block py-2 text-sm text-gray-600" data-key="nav_about">About Us</a>
+                        </li>
+                        <li><a href="message" class="block py-2 text-sm text-gray-600" data-key="nav_message">Messages
+                                from leaders</a></li>
+                        <li><a href="history" class="block py-2 text-sm text-gray-600" data-key="nav_history">Our
+                                History</a></li>
+                        <li><a href="service" class="block py-2 text-sm text-gray-600" data-key="nav_ser"> Our
+                                Service</a></li>
+
+                    </ul>
+                </li>
+                <!-- Admin Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-admin')" data-key="nav_admin"
+                        class="w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50 uppercase">
+                        <span>Administration</span>
+                        <i class="fa-solid fa-chevron-down text-xs ml-2"></i>
+                    </button>
+                    <ul id="mob-admin" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li>
+                            <button onclick="toggleMobileSub('mob-woreda')" data-key="nav_woreda"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600">
+                                Woreda <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-woreda" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="egdu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="eg">Egdu</a></li>
+                                <li><a href="gudu-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="gu">Gudu</a></li>
+                                <li><a href="guje-woreda" class="block py-2 text-xs text-gray-500"
+                                        data-key="guj">Guje</a></li>
+                                <li><a href="kolobo-woreda" class="block py-2 text-xs text-emerald-600 font-bold"
+                                        data-key="kol">Kolobo</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <button onclick="toggleMobileSub('mob-sec')"
+                                class="w-full flex justify-between items-center py-2 text-sm text-gray-600 "
+                                data-key="nav_sector">
+                                Clustered Offices <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <ul id="mob-sec" class="hidden pl-4 border-l-2 border-emerald-200">
+                                <li><a href="Administration-Cluster" data-key="adc">Administrative Cluster</a></li>
+                                <li><a href="Agriculture-Cluster" data-key="agc">Agricultural Cluster</a></li>
+                                <li><a href="Economic-Cluster" data-key="ecc">Economic Cluster</a></li>
+                                <li><a href="Service-Cluster" data-key="asc">Administration and service cluster</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="leader" class="block py-2 text-sm text-gray-600" data-key="nav_leader">Our
+                                Leaders</a></li>
+                    </ul>
+                </li>
+
+                <!-- E-Services Mobile -->
+                <li>
+                    <button onclick="toggleMobileSub('mob-eservices')" data-key="project"
+                        class="uppercase w-full flex justify-between items-center py-3 text-gray-700 font-semibold border-b border-gray-50">
+                        Project <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mob-eservices" class="hidden pl-4 bg-gray-50 rounded py-2">
+                        <li><a href="project" data-key="project">Project</a></li>
+                        <li><a href="publication" data-key="publication">Publications</a></li>
+                        <li><a href="https://eservice.shaggarcity.et/" data-key="es">E-Service</a></li>
+                    </ul>
+                </li>
+
+
+
+                <li><a href="news" class="block py-3 text-gray-700 font-semibold uppercase" data-key="nav_news">News</a>
+                </li>
+                <li><a href="contact" class="block py-3 text-gray-700 font-semibold uppercase"
+                        data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Meet Our Team Leaders</h1>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="team-grid ">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="adminstration subcity.jpg" alt="H.E. Bontu">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mrs. Bontu Wekgari</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Sub-City Leader</p>
+                        <a href="#" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+
+                </div>
+
+
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="tefar.jpg" alt="Mr. Tiratu Beyene">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Tefari Negatu</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of the
+                            Sub-City Party</p>
+                        <a href="#" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="adminstration city deputy.jpg" alt="Mr. Hacalu Lechisa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"> Mr. Hachalu Lechisa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Sub-City Deputy
+                            Leader</p>
+                        <a href="#" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+
+
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="wandu.jpg" alt="Dr. Jemalu Jember">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Wandu Negash </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4"> Head of the
+                            Sub-City Construction Party</p>
+                        <a href="#" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="yirg.jpg" alt="Mr. Tilahun Worku">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Engr. Yirdaw Negash</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of the
+                            Sub-City Political Branch</p>
+                        <a href="#" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Member of Office Leader</h1>
+            <div class="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+        </div>
+    </section>
+    <section class="team-section">
+        <div class="container">
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="admistration head.jpg" alt="Mr. Bahaayiluu Asiraat Taaddasaa  ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Bahaayiluu Asiraat Taaddasaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of
+                            Administration Office</p>
+                        <a href="administrationoffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="constraction head.jpg" alt="Mr. Caalaa Gulummaa Badhaadhaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Caalaa Gulummaa Badhaadhaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of
+                            Construction Office</p>
+                        <a href="constructionOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="plan head.png" alt="Mrs. Alemu Worku Hordofa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Dr. Alemu Worku Hordofa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Planning and
+                            Development Office Leader</p>
+                        <a href="PlanOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="technology head.jpg" alt="Mr. Shimellis Kebebe Gurmuu ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Shimellis Kebebe Gurmuu </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of the Science
+                            and Technology Office</p>
+                        <a href="Science_TechnologyOffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="health head.png" alt="Mr. Raggaasaa Taaddasaa Mangistuu ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Raggaasaa Taaddasaa Mangistuu </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of the Health
+                            Office</p>
+                        <a href="HealthOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="abara manaqophessa.jpg" alt=". Abara Manaqophessa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Abarraa Garramawuu Dafarshaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Planning
+                            Housing Office </p>
+                        <a href="house.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+
+
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="sport head.jpg" alt="Mr. Daawit Urgahaa Magarsaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Daawit Urgahaa Magarsaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Youth and
+                            Sports Office </p>
+                        <a href="sportOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="women children logo.png" alt=" Mrs. Faantayee Beenyaa Dheeressaa ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mrs. Faantayee Beenyaa Dheeressaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Women and
+                            Children's Affairs Office</p>
+                        <a href="women_childrenaffairsoffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="pshrd head.png" alt="Mr. Darajjee Dirbabaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Darajjee Dirbabaa Dheeressaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of PSHRDB
+                            Office </p>
+                        <a href="pshrdOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="finance head.png" alt="Mr.  Araarsaa Caalaa Raggasaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Araarsaa Caalaa Raggasaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Finance
+                            Office</p>
+                        <a href="financeOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="education head.png" alt="Mrs. Alaminesh Barkeessaa Lamuu">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mrs. Alaminesh Barkeessaa Lamuu </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Education
+                            Office</p>
+                        <a href="EducationOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Sh.jpg" alt="Mr. Baayisaa Abbabaa Boonsaa  ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Baayisaa Abbabaa Boonsaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of
+                            Administration and Security Office</p>
+                        <a href="security.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="communication head.jpg" alt="Honorable Mrs. Daraartuu Kabbadaa Ittaanaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mrs. Daraartuu Kabbadaa Ittaanaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of
+                            Communication Office</p>
+                        <a href="communicationOffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Sh.jpg" alt="Honorable Mr. Luluu Fiixee Oljirraa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Luluu Fiixee Oljirraa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of cadestral
+                            Office </p>
+                        <a href="cadastraOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="trade logo.jpg" alt="Mr. Biraanuu Jaagamaa Guddisaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Biraanuu Jaagamaa Guddisaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Trade
+                            Office </p>
+                        <a href="TradeOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="transport logo.jpg" alt="Mr. Tasfaayee Warquu Hordofaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Tasfaayee Warquu Hordofaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of
+                            Transportation Office</p>
+                        <a href="TransportOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="bmdm logo.jpg" alt="Mr. Yoobsan Geetaachoo Caalaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Yoobsan Geetaachoo Caalaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">head of the Housing
+                            Development, Administration and Transfer Office</p>
+                        <a href="MBDM.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="chuo logo.jpg" alt="Mr. Lateeraa Taaffasaa Daggafaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Lateeraa Taaffasaa Daggafaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4"> Head of Employment
+                            Creation and Skills Office</p>
+                        <a href="chuoOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="lafa logo.png" alt="Mrs. Gulummaa Aangessaa Iddeessaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Gulummaa Aangessaa Iddeessaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Land Office
+                        </p>
+                        <a href="landOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="ateno head.jpg" alt="Mr Girmaa Lataa Lammii">
+                    </div>
+                    <div class=" team-info p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"><a href="#">Mr. Girmaa Lataa Lammii </a></h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4"> Head of
+                            Environmental Protection Authority Office</p>
+                        <a href="atenoOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="agriculture head.jpg" alt="Mr. Robera Asaffaa Muusaa">
+                    </div>
+                    <div class="team-info p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"><a href="#">Mr. Rooberraa Asaffaa Muusaa </a>
+                        </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of
+                            Agricultural Office</p>
+                        <a href="agriculturalOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="revenue logo.jpg" alt="Mr. Guuttataa Alamuu Araarsaa ">
+                    </div>
+                    <div class="team-info p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"><a href="#">Mr. Guuttataa Alamuu Araarsaa </a>
+                        </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4"> Head of Revenues
+                            Office</p>
+                        <a href="revenuesOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="busa logo.jpg" alt="Mr. Hayiluu Tsaggaayee Aggizee">
+                    </div>
+                    <div class="team-info p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"><a href="#">Mr. Hayiluu Tsaggaayee Aggizee </a>
+                        </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Busa Gonofa
+                            Office</p>
+                        <a href="BusaGonofaOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="militia logo.png" alt="Mr. Geetuu Dinquu Magarsaa">
+                    </div>
+                    <div class="team-info p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"><a href="#">Mr. Geetuu Dinquu Magarsaa </a>
+                        </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Militia
+                            Office </p>
+                        <a href="MilitiaOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="social head.jpg" alt="Mr mekonnen yaie">
+                    </div>
+                    <div class="team-info p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"><a href="#">Mr. Gaaddisaa Buttullee Iddeesa
+                            </a></h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Social
+                            Affairs Office</p>
+                        <a href="socialOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Cooperative head.jpg" alt="Mr. Dheeressaa  Gamsiisaa Tamunii ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Dheeressaa Gamsiisaa Tamunii </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Cooperative
+                            Expansion Office</p>
+                        <a href="CooperativeOffice.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="road logistic logo.png" alt="Mr. Camadaa Baqqalaa Baay'isaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"> Mr. Camadaa Baqqalaa Baay'isaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Road and
+                            Logistic Office</p>
+                        <a href="Road-LogisticOffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="culture logo.jpg" alt="Mrs. Ayyaantuu Ejersoo Fufaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mrs.Ayyaantuu Ejersoo Fufaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Culture and
+                            Tourism Office</p>
+                        <a href="Culture-tourismOffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="water_mineral head.jpg" alt="Mr. Badhaadhaa Fiqaaduu Waaqtolaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Badhaadhaa Fiqaaduu Waaqtolaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4"> Head of the Water,
+                            Mineral and Energy Office</p>
+                        <a href="water_mineralOffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="GRS logo.PNG" alt="Mr. Tilahun Worku">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Baqqalaa Bantii Eebbaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of the Civil
+                            Registration Agency Office</p>
+                        <a href="civil_registrationoffice.html" class="text-black-600 font-bold hover:underline">View
+                            More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="page-header">
+        <div class="container">
+            <h1>Member of woreda Leader</h1>
+            <div class="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+        </div>
+    </section>
+    <section class="team-section">
+        <div class="container">
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Sh.jpg" alt="Mr. Katamaa Tasfaayee Wamii  ">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Katamaa Tasfaayee Wamii </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Gafarsa
+                            Eegduu Woreda</p>
+                        <a href="egdu-woreda.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="sport head.jpg" alt="Mr. Biqilaa Waaqjiraa Fayyisaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2"> Mr. Biqilaa Waaqjiraa Fayyisaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Gudu Woreda
+                        </p>
+                        <a href="gudu-woreda.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Sh.jpg" alt="Mr. Addunya Dirribaa Magarsaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mrs. Addunya Dirribaa Magarsaa </h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4">Head of Guje Woreda
+                        </p>
+                        <a href="guje-woreda.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Sh.jpg" alt="Mr. Kaasuu Addunyaa Baqqalaa">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h5 class="text-xl font-bold text-gray-900 mb-2">Mr. Kaasuu Addunyaa Baqqalaa</h5>
+                        <p class="text-emerald-600 font-medium text-sm uppercase tracking-wide mb-4"> Head of Kolob
+                            Woreda</p>
+                        <a href="kolobo-woreda.html" class="text-black-600 font-bold hover:underline">View More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8" id="bottom">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-8">
+
+                <!-- Section 1: About Shaggar -->
+                <div class="footer-section">
+                    <img src="Sh.jpg" alt="Shaggar City Logo" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_title">Shaggar</h3>
+                    <p class="text-gray-400 text-sm" data-key="footer_shaggar">Shaggar is a new generation city that
+                        preserves the cultural, identity, symbol and values ​​of people with development.</p>
+                </div>
+
+                <!-- Section 2: Useful Links -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="footer_links_title">Useful Links
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="index" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_home">HOME</a>
+                        <a href="about" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_about">ABOUT</a>
+                        <a href="service" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_ser">OUR SERVICE</a>
+                        <a href="contact" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_contact">CONTACT</a>
+                    </div>
+                </div>
+
+                <!-- Section 3: E-Services -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400 uppercase" data-key="footer_explore">Explore
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="project" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="project">project</a>
+                        <a href="history" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_history">Our history</a>
+                        <a href="leader" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="nav_leader">Our leader</a>
+                        <a href="privacy" class="text-gray-400 hover:text-white transition duration-200 uppercase"
+                            data-key="privacy">privacy policy</a>
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact Us -->
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400" data-key="nav_contact">Contact Us</h3>
+                    <div class="space-y-3 text-gray-400 ">
+                        <p><i class="fa-solid fa-location-dot mr-2 text-emerald-500"></i> Gefersa Guje, Shaggar, Oromia
+                        </p>
+                        <p><i class="fa-solid fa-phone mr-2 text-emerald-500"></i> +25919010101</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-emerald-500"></i> info@gefarsaguje.et</p>
+                        <p><i class="fa-solid fa-globe mr-2 text-emerald-500"></i> gefarsagujesub-city.et</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Social Media & Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="social-media flex space-x-4 mb-4 md:mb-0">
+                    <h3 class="font-semibold text-lg mr-2 hidden sm:block" data-key="follow_us">Follow Us:</h3>
+                    <a href="https://www.facebook.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"
+                        class="social-icon bg-emerald-600 hover:bg-emerald-500 w-10 h-10 rounded-full flex items-center justify-center transition"
+                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="copyright-text text-gray-500 text-sm">
+                    &copy; <span id="currentYear"></span> Gefersa Gujee - Sub-City. All rights reserved. | Developed
+                    <a href="https://kananisadereje.netlify.app/"
+                        class="text-white hover:text-emerald-200 ml-1">kananisa D.</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Consolidated and Completed JavaScript -->
+    <script src="all.js">
+
+    </script>
+    <script src="lang.js"></script>
+    <!-------
+    <script>
+        // --- Search Overlay Logic ---
+        const searchBtn = document.getElementById('search-btn');
+        const searchOverlay = document.getElementById('search-overlay');
+        const closeSearch = document.getElementById('close-search');
+        const desktopInput = document.getElementById('desktop-input');
+
+        searchBtn.onclick = () => {
+            searchOverlay.classList.toggle('active');
+            if(searchOverlay.classList.contains('active')) {
+                setTimeout(() => desktopInput.focus(), 200);
+            }
+        };
+
+        closeSearch.onclick = () => searchOverlay.classList.remove('active');
+
+        // --- Mobile Menu Logic ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.onclick = () => {
+            mobileMenu.classList.toggle('active');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+        };
+
+        function toggleMobileSub(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // --- Validation Logic ---
+        function handleSearch(event, inputId) {
+            event.preventDefault();
+            const query = document.getElementById(inputId).value.trim();
+            
+            if (query === "") {
+                showModal("Please enter a keyword to search.", "warning");
+                return false;
+            }
+            
+            showModal(`Searching for: "${query}"... Redirecting to results page.`, "success");
+            
+            document.getElementById(inputId).value = "";
+            searchOverlay.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            menuIcon.classList.add('fa-bars');
+            menuIcon.classList.remove('fa-xmark');
+            
+            return true;
+        }
+
+        function showModal(msg, type = "info") {
+            const modal = document.getElementById('customAlert');
+            const icon = document.getElementById('alertIcon');
+            document.getElementById('alertMessage').innerText = msg;
+            
+            if(type === 'warning') {
+                icon.className = "fas fa-exclamation-triangle text-2xl text-amber-500";
+                icon.parentElement.className = "w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4";
+            } else {
+                icon.className = "fas fa-check-circle text-2xl text-emerald-600";
+                icon.parentElement.className = "w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4";
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAlert() {
+            document.getElementById('customAlert').classList.add('hidden');
+            document.getElementById('customAlert').classList.remove('flex');
+        }
+
+        // Keyboard accessibility
+        window.addEventListener('keydown', (e) => {
+            if(e.key === "Escape") {
+                searchOverlay.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                closeAlert();
+            }
+        });
+    </script>-->
+</body>
+
+</html>
