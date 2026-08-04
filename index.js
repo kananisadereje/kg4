@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const session = require('express-session');
+const pgSession = require('connect-pg-simple')(session);
 const flash = require('connect-flash');
 const methodOverride = require('method-override');
 
@@ -28,6 +29,10 @@ app.use(methodOverride('_method'));
 
 // Sessions + flash messages
 app.use(session({
+  store: new pgSession({
+    pool: db.pool,
+    tableName: 'session'
+  }),
   secret: process.env.SESSION_SECRET || 'dev_secret_change_me',
   resave: false,
   saveUninitialized: false,

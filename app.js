@@ -5,6 +5,7 @@ const session = require('express-session');
 const pgSession = require('connect-pg-simple')(session);
 const flash = require('connect-flash');
 const methodOverride = require('method-override');
+const passport = require('./config/passport');
 
 const initDb = require('./config/initDb');
 const db = require('./config/db');
@@ -57,6 +58,7 @@ app.use(session({
   cookie: { maxAge: 1000 * 60 * 60 * 8 } // 8 hours
 }));
 app.use(flash());
+app.use(passport.initialize());
 
 // Make current user + flash messages available in every view
 app.use((req, res, next) => {

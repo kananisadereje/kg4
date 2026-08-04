@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<div class="card auth-box">
+  <h1>Verify Your Email</h1>
+  <p>A 6‑digit verification code has been sent to <strong><%= email %></strong>. Please enter it below to activate your account.</p>
+  <form action="/verify-email" method="POST">
+    <label for="otp">Verification Code</label>
+    <input type="text" id="otp" name="otp" pattern="\d{6}" maxlength="6" required placeholder="123456" style="font-size:1.2rem;letter-spacing:4px;text-align:center;">
+    <button type="submit" class="btn btn-primary">Verify</button>
+  </form>
+  <p class="link-line"><a href="/resend-verification" onclick="event.preventDefault();document.getElementById('resendForm').submit();">Resend Code</a></p>
+  <form id="resendForm" action="/resend-verification" method="POST" style="display:none;"></form>
+  <p class="link-line"><a href="/login">Back to login</a></p>
+</div>
+
+<%- include('partials/footer') %>

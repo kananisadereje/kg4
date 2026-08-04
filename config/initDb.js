@@ -77,7 +77,11 @@ async function initDb() {
       id SERIAL PRIMARY KEY,
       name VARCHAR(100) NOT NULL,
       email VARCHAR(150) NOT NULL UNIQUE,
-      password VARCHAR(255) NOT NULL,
+      password VARCHAR(255),
+      google_id VARCHAR(100),
+      is_verified BOOLEAN NOT NULL DEFAULT FALSE,
+      email_otp VARCHAR(10),
+      email_otp_expires TIMESTAMP,
       role VARCHAR(20) NOT NULL DEFAULT 'user',
       status VARCHAR(20) NOT NULL DEFAULT 'active',
       phone VARCHAR(30),
@@ -106,6 +110,13 @@ async function initDb() {
   await safeAlter(client, "ALTER TABLE users ADD COLUMN occupation VARCHAR(255)");
   await safeAlter(client, "ALTER TABLE users ADD COLUMN reset_token VARCHAR(255)");
   await safeAlter(client, "ALTER TABLE users ADD COLUMN reset_token_expires TIMESTAMP");
+  // Google OAuth + email OTP columns
+  await safeAlter(client, "ALTER TABLE users ADD COLUMN google_id VARCHAR(100)");
+  await safeAlter(client, "ALTER TABLE users ADD COLUMN is_verified BOOLEAN NOT NULL DEFAULT FALSE");
+  await safeAlter(client, "ALTER TABLE users ADD COLUMN email_otp VARCHAR(10)");
+  await safeAlter(client, "ALTER TABLE users ADD COLUMN email_otp_expires TIMESTAMP");
+  // Make password nullable for Google-only accounts
+  await safeAlter(client, "ALTER TABLE users ALTER COLUMN password DROP NOT NULL");
 
   // ---- posts ----
   await client.query(`

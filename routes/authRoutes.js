@@ -1,18 +1,20 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
-const crypto = require('crypto');
+const passport = require('passport');
 const db = require('../config/db');
 const { redirectIfLoggedIn, setNoCacheHeaders } = require('../middleware/auth');
+const { sendVerificationOTP, sendPasswordResetOTP } = require('../utils/mailer');
+const { generateOTP, otpExpiry } = require('../utils/otp');
 
-// GET register page
+// ─────────────────────────────────────────────────
+//  REGISTER
+// ─────────────────────────────────────────────────
+
 router.get('/register', redirectIfLoggedIn, (req, res) => {
   res.render('register', { title: 'Register' });
 });
 
-// POST register - always creates a "user" role account.
-// Admin accounts are NOT self-registerable here for security;
-// they are seeded via config/initDb.js or created by an existing admin.
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, confirmPassword, phone } = req.body;
@@ -37,13 +39,25 @@ router.post('/register', async (req, res) => {
     }
 
     const hashed = await bcrypt.hash(password, 10);
+    const otp = generateOTP();
+    const expires = otpExpiry(10);
+
     await db.query(
-      "INSERT INTO users (name, email, password, phone, role, status) VALUES (?, ?, ?, ?, 'user', 'active')",
-      [name, email, hashed, phone || null]
+      `INSERT INTO users (name, email, password, phone, role, status, is_verified, email_otp, email_otp_expires)
+       VALUES (?, ?, ?, ?, 'user', 'active', false, ?, ?)`,
+      [name, email, hashed, phone || null, otp, expires]
     );
 
-    req.flash('success', 'Registration successful. Please log in.');
-    res.redirect('/login');
+    // Send verification OTP email
+    try {
+      await sendVerificationOTP(email, name, otp);
+    } catch (mailErr) {
+      console.error('Email send failed (registration OTP):', mailErr.message);
+    }
+
+    req.session.pendingVerifyEmail = email;
+    req.flash('success', 'Account created! Check your email for a 6-digit verification code.');
+    res.redirect('/verify-email');
   } catch (err) {
     console.error(err);
     req.flash('error', 'Something went wrong during registration.');
@@ -51,12 +65,87 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// GET login page
+// ─────────────────────────────────────────────────
+//  EMAIL VERIFICATION (OTP)
+// ─────────────────────────────────────────────────
+
+router.get('/verify-email', (req, res) => {
+  const email = req.session.pendingVerifyEmail;
+  if (!email) return res.redirect('/register');
+  res.render('verify-email', { title: 'Verify Your Email', email });
+});
+
+router.post('/verify-email', async (req, res) => {
+  try {
+    const email = req.session.pendingVerifyEmail;
+    if (!email) return res.redirect('/register');
+
+    const otp = (req.body.otp || '').trim();
+
+    const [rows] = await db.query(
+      'SELECT * FROM users WHERE email = ? AND email_otp = ? AND email_otp_expires > NOW()',
+      [email, otp]
+    );
+
+    if (rows.length === 0) {
+      req.flash('error', 'Invalid or expired code. Please try again or request a new one.');
+      return res.redirect('/verify-email');
+    }
+
+    await db.query(
+      'UPDATE users SET is_verified = true, email_otp = NULL, email_otp_expires = NULL WHERE id = ?',
+      [rows[0].id]
+    );
+
+    delete req.session.pendingVerifyEmail;
+    req.flash('success', 'Email verified! You can now log in.');
+    res.redirect('/login');
+  } catch (err) {
+    console.error(err);
+    req.flash('error', 'Something went wrong. Please try again.');
+    res.redirect('/verify-email');
+  }
+});
+
+router.post('/resend-verification', async (req, res) => {
+  try {
+    const email = req.session.pendingVerifyEmail;
+    if (!email) return res.redirect('/register');
+
+    const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+    if (rows.length === 0) return res.redirect('/register');
+
+    const otp = generateOTP();
+    const expires = otpExpiry(10);
+
+    await db.query(
+      'UPDATE users SET email_otp = ?, email_otp_expires = ? WHERE id = ?',
+      [otp, expires, rows[0].id]
+    );
+
+    try {
+      await sendVerificationOTP(email, rows[0].name, otp);
+    } catch (mailErr) {
+      console.error('Email resend failed:', mailErr.message);
+    }
+
+    req.flash('success', 'A new verification code has been sent to your email.');
+    res.redirect('/verify-email');
+  } catch (err) {
+    console.error(err);
+    req.flash('error', 'Could not resend code. Please try again.');
+    res.redirect('/verify-email');
+  }
+});
+
+// ─────────────────────────────────────────────────
+//  LOGIN
+// ─────────────────────────────────────────────────
+
 router.get('/login', redirectIfLoggedIn, (req, res) => {
   res.render('login', { title: 'Login' });
 });
 
-// POST login - works for both admin and user; role decides redirect
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -74,6 +163,31 @@ router.post('/login', async (req, res) => {
       return res.redirect('/login');
     }
 
+    // Account exists but has no password (Google-only account)
+    if (!user.password) {
+      req.flash('error', 'This account uses Google login. Please sign in with Google below.');
+      return res.redirect('/login');
+    }
+
+    // Account exists but email not verified
+    if (!user.is_verified) {
+      // Resend a fresh OTP so the user can verify
+      const otp = generateOTP();
+      const expires = otpExpiry(10);
+      await db.query(
+        'UPDATE users SET email_otp = ?, email_otp_expires = ? WHERE id = ?',
+        [otp, expires, user.id]
+      );
+      try {
+        await sendVerificationOTP(email, user.name, otp);
+      } catch (mailErr) {
+        console.error('Email send failed (login check):', mailErr.message);
+      }
+      req.session.pendingVerifyEmail = email;
+      req.flash('error', 'Please verify your email first. A new code has been sent to you.');
+      return res.redirect('/verify-email');
+    }
+
     const match = await bcrypt.compare(password, user.password);
     if (!match) {
       req.flash('error', 'Invalid email or password.');
@@ -84,7 +198,7 @@ router.post('/login', async (req, res) => {
       id: user.id,
       name: user.name,
       email: user.email,
-      role: user.role
+      role: user.role,
     };
 
     res.redirect(user.role === 'admin' ? '/admin/dashboard' : '/user/dashboard');
@@ -95,16 +209,49 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// GET forgot-password page
+// ─────────────────────────────────────────────────
+//  GOOGLE OAUTH
+// ─────────────────────────────────────────────────
+
+router.get('/auth/google', (req, res, next) => {
+  if (!passport.googleOAuthEnabled) {
+    req.flash('error', 'Google login is not configured yet.');
+    return res.redirect('/login');
+  }
+
+  passport.authenticate('google', { scope: ['profile', 'email'], session: false })(req, res, next);
+});
+
+router.get('/auth/google/callback', (req, res, next) => {
+  if (!passport.googleOAuthEnabled) {
+    req.flash('error', 'Google login is not configured yet.');
+    return res.redirect('/login');
+  }
+
+  passport.authenticate('google', { session: false, failureRedirect: '/login?error=google_failed' })(req, res, next);
+}, (req, res) => {
+  const user = req.user;
+  if (!user) {
+    req.flash('error', 'Google login failed. Please try again.');
+    return res.redirect('/login');
+  }
+  req.session.user = {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role || 'user',
+  };
+  res.redirect(user.role === 'admin' ? '/admin/dashboard' : '/user/dashboard');
+});
+
+// ─────────────────────────────────────────────────
+//  FORGOT PASSWORD (OTP via email)
+// ─────────────────────────────────────────────────
+
 router.get('/forgot-password', redirectIfLoggedIn, (req, res) => {
   res.render('forgot-password', { title: 'Forgot Password' });
 });
 
-// POST forgot-password - generates a reset link.
-// NOTE: this project has no email service configured, so instead of emailing
-// the link we show it directly on the confirmation page. In production,
-// replace that with an actual email send (e.g. nodemailer) and stop
-// displaying the link on screen.
 router.post('/forgot-password', async (req, res) => {
   try {
     const email = (req.body.email || '').trim();
@@ -113,26 +260,39 @@ router.post('/forgot-password', async (req, res) => {
       return res.redirect('/forgot-password');
     }
 
-    const [rows] = await db.query('SELECT id FROM users WHERE email = ?', [email]);
+    const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
 
-    // Always show the same generic confirmation, whether or not the email
-    // exists, so this form can't be used to check which emails are registered.
+    // Always show the same message to prevent email enumeration
     if (rows.length === 0) {
-      req.flash('success', 'If an account exists for that email, a reset link has been generated.');
+      req.flash('success', 'If an account exists for that email, a reset code has been sent.');
       return res.redirect('/forgot-password');
     }
 
-    const token = crypto.randomBytes(32).toString('hex');
-    const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+    const user = rows[0];
 
-    await db.query('UPDATE users SET reset_token = ?, reset_token_expires = ? WHERE id = ?', [
-      token,
-      expires,
-      rows[0].id,
-    ]);
+    // Google-only accounts have no password to reset
+    if (!user.password) {
+      req.flash('error', 'This account uses Google login. Please sign in with Google.');
+      return res.redirect('/login');
+    }
 
-    const resetLink = `${req.protocol}://${req.get('host')}/reset-password/${token}`;
-    res.render('forgot-password-sent', { title: 'Reset Link Generated', resetLink });
+    const otp = generateOTP();
+    const expires = otpExpiry(10);
+
+    await db.query(
+      'UPDATE users SET email_otp = ?, email_otp_expires = ? WHERE id = ?',
+      [otp, expires, user.id]
+    );
+
+    try {
+      await sendPasswordResetOTP(email, user.name, otp);
+    } catch (mailErr) {
+      console.error('Email send failed (password reset OTP):', mailErr.message);
+    }
+
+    req.session.resetEmail = email;
+    req.flash('success', 'A 6-digit reset code has been sent to your email.');
+    res.redirect('/reset-password-otp');
   } catch (err) {
     console.error(err);
     req.flash('error', 'Something went wrong. Please try again.');
@@ -140,69 +300,97 @@ router.post('/forgot-password', async (req, res) => {
   }
 });
 
-// GET reset-password page - validates the token before showing the form.
-router.get('/reset-password/:token', redirectIfLoggedIn, async (req, res) => {
-  try {
-    const [rows] = await db.query(
-      'SELECT id FROM users WHERE reset_token = ? AND reset_token_expires > NOW()',
-      [req.params.token]
-    );
-    if (rows.length === 0) {
-      req.flash('error', 'This reset link is invalid or has expired. Please request a new one.');
-      return res.redirect('/forgot-password');
-    }
-    res.render('reset-password', { title: 'Reset Password', token: req.params.token });
-  } catch (err) {
-    console.error(err);
-    req.flash('error', 'Something went wrong. Please try again.');
-    res.redirect('/forgot-password');
-  }
+// ─────────────────────────────────────────────────
+//  RESET PASSWORD VIA OTP
+// ─────────────────────────────────────────────────
+
+router.get('/reset-password-otp', redirectIfLoggedIn, (req, res) => {
+  const email = req.session.resetEmail;
+  if (!email) return res.redirect('/forgot-password');
+  res.render('reset-password-otp', { title: 'Reset Password', email });
 });
 
-// POST reset-password - validates token + password, then updates it.
-router.post('/reset-password/:token', async (req, res) => {
+router.post('/reset-password-otp', async (req, res) => {
   try {
-    const { password, confirmPassword } = req.body;
-    const token = req.params.token;
+    const email = req.session.resetEmail;
+    if (!email) return res.redirect('/forgot-password');
 
-    const [rows] = await db.query(
-      'SELECT id FROM users WHERE reset_token = ? AND reset_token_expires > NOW()',
-      [token]
-    );
-    if (rows.length === 0) {
-      req.flash('error', 'This reset link is invalid or has expired. Please request a new one.');
-      return res.redirect('/forgot-password');
-    }
+    const { otp, password, confirmPassword } = req.body;
 
-    if (!password || !confirmPassword) {
-      req.flash('error', 'Please fill in both password fields.');
-      return res.redirect(`/reset-password/${token}`);
+    if (!otp || !password || !confirmPassword) {
+      req.flash('error', 'All fields are required.');
+      return res.redirect('/reset-password-otp');
     }
     if (password !== confirmPassword) {
       req.flash('error', 'Passwords do not match.');
-      return res.redirect(`/reset-password/${token}`);
+      return res.redirect('/reset-password-otp');
     }
     if (password.length < 6) {
       req.flash('error', 'Password must be at least 6 characters.');
-      return res.redirect(`/reset-password/${token}`);
+      return res.redirect('/reset-password-otp');
+    }
+
+    const [rows] = await db.query(
+      'SELECT * FROM users WHERE email = ? AND email_otp = ? AND email_otp_expires > NOW()',
+      [email, otp.trim()]
+    );
+
+    if (rows.length === 0) {
+      req.flash('error', 'Invalid or expired code. Please request a new one.');
+      return res.redirect('/reset-password-otp');
     }
 
     const hashed = await bcrypt.hash(password, 10);
     await db.query(
-      'UPDATE users SET password = ?, reset_token = NULL, reset_token_expires = NULL WHERE id = ?',
+      'UPDATE users SET password = ?, email_otp = NULL, email_otp_expires = NULL WHERE id = ?',
       [hashed, rows[0].id]
     );
 
-    req.flash('success', 'Password reset. Please log in with your new password.');
+    delete req.session.resetEmail;
+    req.flash('success', 'Password reset successfully! Please log in with your new password.');
     res.redirect('/login');
   } catch (err) {
     console.error(err);
     req.flash('error', 'Something went wrong. Please try again.');
-    res.redirect('/forgot-password');
+    res.redirect('/reset-password-otp');
   }
 });
 
-// Logout
+router.post('/resend-reset-otp', async (req, res) => {
+  try {
+    const email = req.session.resetEmail;
+    if (!email) return res.redirect('/forgot-password');
+
+    const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+    if (rows.length === 0) return res.redirect('/forgot-password');
+
+    const otp = generateOTP();
+    const expires = otpExpiry(10);
+
+    await db.query(
+      'UPDATE users SET email_otp = ?, email_otp_expires = ? WHERE id = ?',
+      [otp, expires, rows[0].id]
+    );
+
+    try {
+      await sendPasswordResetOTP(email, rows[0].name, otp);
+    } catch (mailErr) {
+      console.error('Email resend failed (reset OTP):', mailErr.message);
+    }
+
+    req.flash('success', 'A new reset code has been sent to your email.');
+    res.redirect('/reset-password-otp');
+  } catch (err) {
+    console.error(err);
+    req.flash('error', 'Could not resend code. Please try again.');
+    res.redirect('/reset-password-otp');
+  }
+});
+
+// ─────────────────────────────────────────────────
+//  LOGOUT
+// ─────────────────────────────────────────────────
+
 router.get('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
